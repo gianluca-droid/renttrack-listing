@@ -81,6 +81,34 @@ a{text-decoration:none;color:inherit}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 
 /* ══════════════════════════════════════════
+   SHOWCASE PAGE STYLES
+══════════════════════════════════════════ */
+.sc-page{max-width:720px;margin:0 auto;padding:0 16px 80px;animation:fadeIn .4s ease}
+.sc-hero{padding:32px 0 24px;text-align:center}
+.sc-avatar{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--purple));display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 16px;box-shadow:0 8px 24px rgba(0,200,255,.25)}
+.sc-name{font-size:24px;font-weight:800;color:var(--text);letter-spacing:-.5px;margin-bottom:6px}
+.sc-bio{color:var(--sub);font-size:15px;line-height:1.6;max-width:480px;margin:0 auto 8px}
+.sc-slug{display:inline-flex;align-items:center;gap:5px;background:rgba(0,200,255,.08);border:1px solid rgba(0,200,255,.18);border-radius:99px;padding:4px 14px;font-size:12px;color:var(--cyan);font-weight:600;margin-top:6px}
+.sc-divider{border:none;border-top:1px solid rgba(255,255,255,.07);margin:0 0 24px}
+.sc-section-title{font-size:13px;font-weight:700;color:var(--sub);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:16px}
+.sc-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:420px){.sc-grid{grid-template-columns:1fr}}
+.sc-card{background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s,border-color .2s;animation:fadeUp .4s ease both}
+.sc-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.4);border-color:rgba(0,200,255,.25)}
+.sc-card-img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:40px}
+.sc-card-img img{width:100%;height:100%;object-fit:cover;display:block}
+.sc-card-body{padding:14px}
+.sc-card-price{font-size:18px;font-weight:900;background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:-.5px;margin-bottom:4px}
+.sc-card-title{font-size:14px;font-weight:700;color:var(--text);margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc-card-loc{font-size:12px;color:var(--muted);margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc-avail{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;border-radius:99px;padding:3px 10px}
+.sc-avail.ok{background:rgba(0,212,140,.1);color:var(--green);border:1px solid rgba(0,212,140,.25)}
+.sc-avail.no{background:rgba(251,191,36,.08);color:#FBBF24;border:1px solid rgba(251,191,36,.2)}
+.sc-empty{text-align:center;padding:48px 24px;color:var(--sub)}
+.sc-empty-icon{font-size:56px;margin-bottom:16px}
+.sc-branding{margin-top:32px;padding:20px;background:linear-gradient(135deg,rgba(124,92,252,.07),rgba(0,200,255,.07));border:1px solid rgba(124,92,252,.18);border-radius:18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+
+/* ══════════════════════════════════════════
    LANDING PAGE STYLES
 ══════════════════════════════════════════ */
 .landing{position:relative;min-height:100vh;overflow:hidden;display:flex;flex-direction:column}
@@ -270,8 +298,11 @@ const PLAY_URL = "https://play.google.com/store/apps/details?id=com.gianlucadelf
 
 const params = new URLSearchParams(window.location.search);
 const id = params.get("id");
+const showcaseSlug = params.get("showcase");
 
 async function init() {
+  // Priorità: showcase > id singolo > landing
+  if (showcaseSlug) { await showShowcase(showcaseSlug); return; }
   if (!id) { showLanding(); return; }
   try {
     const [lr, pr] = await Promise.all([
@@ -395,7 +426,144 @@ function renderError(msg) {
   </div>`;
 }
 
-/* ── LANDING PAGE ── */
+/* ── VETRINA PROPRIETARIO ─────────────────────────────────────── */
+
+async function fetchShowcaseProfile(slug) {
+  const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/get_showcase_profile`, {
+    method: "POST",
+    headers: { ...HEADERS, "Content-Type": "application/json" },
+    body: JSON.stringify({ p_slug: slug })
+  });
+  if (!r.ok) throw new Error(`profile ${r.status}`);
+  const data = await r.json();
+  return Array.isArray(data) ? data[0] ?? null : data ?? null;
+}
+
+async function fetchShowcaseListings(slug) {
+  const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/get_showcase_listings`, {
+    method: "POST",
+    headers: { ...HEADERS, "Content-Type": "application/json" },
+    body: JSON.stringify({ p_slug: slug })
+  });
+  if (!r.ok) throw new Error(`listings ${r.status}`);
+  const data = await r.json();
+  return Array.isArray(data) ? data : [];
+}
+
+async function showShowcase(slug) {
+  try {
+    const [profile, listings] = await Promise.all([
+      fetchShowcaseProfile(slug),
+      fetchShowcaseListings(slug)
+    ]);
+    if (!profile) { show(renderShowcaseNotFound()); return; }
+    const displayName = profile.display_name || profile.displayName || "Vetrina";
+    document.title = `${displayName} — Vetrina RentTrack`;
+    if (!listings || listings.length === 0) {
+      show(renderShowcaseEmpty(profile));
+    } else {
+      show(renderShowcase(profile, listings));
+    }
+  } catch(e) {
+    show(renderError("Errore nel caricamento della vetrina."));
+  }
+}
+
+function renderShowcase(profile, listings) {
+  const name = esc(profile.display_name || profile.displayName || "Proprietario");
+  const bio  = profile.bio ? `<p class="sc-bio">${esc(profile.bio)}</p>` : "";
+  const slug = esc(profile.slug || showcaseSlug);
+
+  const cards = listings.map((l, i) => {
+    // Fix 1: usa listing_id (campo RPC), fallback a id, skip se manca
+    const listingId = l.listing_id || l.id;
+    if (!listingId) return "";
+
+    const price = l.price_monthly
+      ? `€${Math.round(Math.abs(l.price_monthly)).toLocaleString("it-IT")}/mese`
+      : "";
+    // Fix 3: esc() su loc (city/zone sono input utente)
+    const loc = [l.city, l.zone].filter(Boolean).map(esc).join(" · ");
+    // Fix 2: main_photo_url (campo RPC), fallback a cover_url / coverUrl
+    const cover = l.main_photo_url || l.cover_url || l.coverUrl || "";
+    // Fix 5: badge solo se is_available è booleano esplicito (la RPC attuale non lo restituisce)
+    const availBadge = l.is_available === true
+      ? `<span class="sc-avail ok">✅ Disponibile</span>`
+      : l.is_available === false
+        ? `<span class="sc-avail no">🔒 Occupato</span>`
+        : "";  // undefined/null → nessun badge
+    const delay = `animation-delay:${i * 0.06}s`;
+
+    const imgHtml = cover
+      ? `<div class="sc-card-img"><img src="${esc(cover)}" alt="${esc(l.title)}" loading="lazy"/></div>`
+      : `<div class="sc-card-img">🏠</div>`;
+
+    // Fix 4: encodeURIComponent sull'id nel href
+    return `<a class="sc-card" href="/?id=${encodeURIComponent(String(listingId))}" style="${delay}">
+      ${imgHtml}
+      <div class="sc-card-body">
+        ${price ? `<div class="sc-card-price">${price}</div>` : ""}
+        <div class="sc-card-title">${esc(l.title)}</div>
+        ${loc ? `<div class="sc-card-loc">📍 ${loc}</div>` : ""}
+        ${availBadge}
+      </div>
+    </a>`;
+  }).join("");
+
+
+  return `<div class="sc-page">
+    <div class="sc-hero">
+      <div class="sc-avatar">🏠</div>
+      <h1 class="sc-name">${name}</h1>
+      ${bio}
+      <div class="sc-slug">🔗 renttrack.it/?showcase=${slug}</div>
+    </div>
+    <hr class="sc-divider"/>
+    <p class="sc-section-title">${listings.length} ${listings.length === 1 ? "immobile disponibile" : "immobili disponibili"}</p>
+    <div class="sc-grid">${cards}</div>
+    <div class="sc-branding">
+      <p class="l-brand-logo">🏠 RentTrack</p>
+      <p class="l-brand-sub">Gestisci i tuoi affitti semplicemente</p>
+      <a class="l-brand-cta" href="${PLAY_URL}" target="_blank">📲 Scarica gratis su Android</a>
+    </div>
+  </div>`;
+}
+
+function renderShowcaseEmpty(profile) {
+  const name = esc(profile.display_name || profile.displayName || "Proprietario");
+  const bio  = profile.bio ? `<p class="sc-bio">${esc(profile.bio)}</p>` : "";
+  return `<div class="sc-page">
+    <div class="sc-hero">
+      <div class="sc-avatar">🏠</div>
+      <h1 class="sc-name">${name}</h1>
+      ${bio}
+    </div>
+    <hr class="sc-divider"/>
+    <div class="sc-empty">
+      <div class="sc-empty-icon">📭</div>
+      <p>Nessun annuncio disponibile al momento.</p>
+    </div>
+    <div class="sc-branding">
+      <p class="l-brand-logo">🏠 RentTrack</p>
+      <p class="l-brand-sub">Gestisci i tuoi affitti semplicemente</p>
+      <a class="l-brand-cta" href="${PLAY_URL}" target="_blank">📲 Scarica gratis su Android</a>
+    </div>
+  </div>`;
+}
+
+function renderShowcaseNotFound() {
+  return `<div class="l-center">
+    <div class="l-center-icon">🔍</div>
+    <h1>Vetrina non trovata</h1>
+    <p>Il link che hai seguito non corrisponde a nessuna vetrina attiva.</p>
+    <div class="l-branding" style="max-width:300px;width:100%;margin-top:8px">
+      <p class="l-brand-logo">🏠 RentTrack</p>
+      <p class="l-brand-sub">Gestisci i tuoi affitti semplicemente</p>
+      <a class="l-brand-cta" href="${PLAY_URL}" target="_blank">📲 Scarica gratis</a>
+    </div>
+  </div>`;
+}
+
 function showLanding() {
   document.getElementById("loading").classList.add("hidden");
   const app = document.getElementById("app");
