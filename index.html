@@ -83,16 +83,16 @@ a{text-decoration:none;color:inherit}
 /* ══════════════════════════════════════════
    SHOWCASE PAGE STYLES
 ══════════════════════════════════════════ */
-.sc-page{max-width:720px;margin:0 auto;padding:0 16px 80px;animation:fadeIn .4s ease}
-.sc-hero{padding:32px 0 24px;text-align:center}
-.sc-avatar{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--purple));display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 16px;box-shadow:0 8px 24px rgba(0,200,255,.25)}
-.sc-name{font-size:24px;font-weight:800;color:var(--text);letter-spacing:-.5px;margin-bottom:6px}
-.sc-bio{color:var(--sub);font-size:15px;line-height:1.6;max-width:480px;margin:0 auto 8px}
-.sc-slug{display:inline-flex;align-items:center;gap:5px;background:rgba(0,200,255,.08);border:1px solid rgba(0,200,255,.18);border-radius:99px;padding:4px 14px;font-size:12px;color:var(--cyan);font-weight:600;margin-top:6px}
+.sc-page{max-width:960px;margin:0 auto;padding:0 20px 72px;animation:fadeIn .4s ease}
+.sc-hero{padding:40px 0 32px;text-align:center;border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:28px}
+.sc-hero-eyebrow{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);opacity:.8;margin-bottom:10px}
+.sc-name{font-size:clamp(28px,5vw,40px);font-weight:900;color:var(--text);letter-spacing:-1px;margin-bottom:4px}
+.sc-bio{color:var(--sub);font-size:14px;line-height:1.6;max-width:480px;margin:12px auto 0}
+.sc-slug{font-size:11px;color:var(--muted);opacity:.6;margin-top:10px;font-family:monospace;letter-spacing:.2px}
 .sc-divider{border:none;border-top:1px solid rgba(255,255,255,.07);margin:0 0 24px}
 .sc-section-title{font-size:13px;font-weight:700;color:var(--sub);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:16px}
-.sc-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:420px){.sc-grid{grid-template-columns:1fr}}
+.sc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,300px));justify-content:center;gap:16px}
+@media(max-width:480px){.sc-grid{grid-template-columns:1fr;justify-content:stretch}}
 .sc-card{background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s,border-color .2s;animation:fadeUp .4s ease both}
 .sc-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.4);border-color:rgba(0,200,255,.25)}
 .sc-card-img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:40px}
@@ -106,7 +106,7 @@ a{text-decoration:none;color:inherit}
 .sc-avail.no{background:rgba(251,191,36,.08);color:#FBBF24;border:1px solid rgba(251,191,36,.2)}
 .sc-empty{text-align:center;padding:48px 24px;color:var(--sub)}
 .sc-empty-icon{font-size:56px;margin-bottom:16px}
-.sc-branding{margin-top:32px;padding:20px;background:linear-gradient(135deg,rgba(124,92,252,.07),rgba(0,200,255,.07));border:1px solid rgba(124,92,252,.18);border-radius:18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.sc-branding{margin-top:40px;padding:16px 0 0;border-top:1px solid rgba(255,255,255,.07);text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;opacity:.7}
 
 /* ══════════════════════════════════════════
    LANDING PAGE STYLES
@@ -496,7 +496,7 @@ function renderShowcase(profile, listings) {
 
     const imgHtml = cover
       ? `<div class="sc-card-img"><img src="${esc(cover)}" alt="${esc(l.title)}" loading="lazy"/></div>`
-      : `<div class="sc-card-img">🏠</div>`;
+      : `<div class="sc-card-img" style="color:var(--muted);font-size:13px">—</div>`;
 
     // Fix 4: encodeURIComponent sull'id nel href
     return `<a class="sc-card" href="/?id=${encodeURIComponent(String(listingId))}" style="${delay}">
@@ -504,7 +504,7 @@ function renderShowcase(profile, listings) {
       <div class="sc-card-body">
         ${price ? `<div class="sc-card-price">${price}</div>` : ""}
         <div class="sc-card-title">${esc(l.title)}</div>
-        ${loc ? `<div class="sc-card-loc">📍 ${loc}</div>` : ""}
+        ${loc ? `<div class="sc-card-loc">${loc}</div>` : ""}
         ${availBadge}
       </div>
     </a>`;
@@ -513,18 +513,15 @@ function renderShowcase(profile, listings) {
 
   return `<div class="sc-page">
     <div class="sc-hero">
-      <div class="sc-avatar">🏠</div>
+      <p class="sc-hero-eyebrow">Vetrina Proprietario</p>
       <h1 class="sc-name">${name}</h1>
+      <p class="sc-section-title">${listings.length} ${listings.length === 1 ? "immobile disponibile" : "immobili disponibili"}</p>
       ${bio}
-      <div class="sc-slug">🔗 renttrack.it/?showcase=${slug}</div>
+      <p class="sc-slug">renttrack.it/?showcase=${slug}</p>
     </div>
-    <hr class="sc-divider"/>
-    <p class="sc-section-title">${listings.length} ${listings.length === 1 ? "immobile disponibile" : "immobili disponibili"}</p>
     <div class="sc-grid">${cards}</div>
     <div class="sc-branding">
-      <p class="l-brand-logo">🏠 RentTrack</p>
-      <p class="l-brand-sub">Gestisci i tuoi affitti semplicemente</p>
-      <a class="l-brand-cta" href="${PLAY_URL}" target="_blank">📲 Scarica gratis su Android</a>
+      <p class="l-brand-sub">Vetrina powered by <a href="${PLAY_URL}" target="_blank" style="color:var(--cyan);font-weight:700;text-decoration:none">RentTrack</a> &middot; <a href="${PLAY_URL}" target="_blank" style="color:var(--muted);font-weight:600;text-decoration:none;font-size:11px">Scarica l&rsquo;app</a></p>
     </div>
   </div>`;
 }
@@ -534,19 +531,15 @@ function renderShowcaseEmpty(profile) {
   const bio  = profile.bio ? `<p class="sc-bio">${esc(profile.bio)}</p>` : "";
   return `<div class="sc-page">
     <div class="sc-hero">
-      <div class="sc-avatar">🏠</div>
+      <p class="sc-hero-eyebrow">Vetrina Proprietario</p>
       <h1 class="sc-name">${name}</h1>
       ${bio}
     </div>
-    <hr class="sc-divider"/>
     <div class="sc-empty">
-      <div class="sc-empty-icon">📭</div>
       <p>Nessun annuncio disponibile al momento.</p>
     </div>
     <div class="sc-branding">
-      <p class="l-brand-logo">🏠 RentTrack</p>
-      <p class="l-brand-sub">Gestisci i tuoi affitti semplicemente</p>
-      <a class="l-brand-cta" href="${PLAY_URL}" target="_blank">📲 Scarica gratis su Android</a>
+      <p class="l-brand-sub">Vetrina powered by <a href="${PLAY_URL}" target="_blank" style="color:var(--cyan);font-weight:700;text-decoration:none">RentTrack</a></p>
     </div>
   </div>`;
 }
