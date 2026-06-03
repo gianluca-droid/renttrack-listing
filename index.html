@@ -38,7 +38,8 @@ a{text-decoration:none;color:inherit}
 .l-hero{position:relative;width:100%;height:300px;overflow:hidden;background:linear-gradient(135deg,#0D1B35,#122040)}
 .l-hero img{width:100%;height:100%;object-fit:cover}
 .l-hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(8,14,28,.2) 0%,rgba(8,14,28,.9) 100%)}
-.l-hero-placeholder{width:100%;height:260px;display:flex;align-items:center;justify-content:center;font-size:80px;background:linear-gradient(135deg,#0D1B35,#122040)}
+.l-hero-placeholder{width:100%;height:260px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0D1B35,#122040)}
+.l-hero-placeholder img{width:92px;height:92px;border-radius:24px;box-shadow:0 14px 40px rgba(0,200,255,.25)}
 .photo-badge{position:absolute;bottom:16px;right:16px;background:rgba(0,0,0,.65);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:5px 12px;font-size:12px;font-weight:600;color:#fff;display:flex;align-items:center;gap:5px}
 .l-content{padding:20px 16px 120px;max-width:640px;margin:0 auto}
 .l-price{font-size:32px;font-weight:900;background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:-1px;margin-bottom:4px}
@@ -69,7 +70,8 @@ a{text-decoration:none;color:inherit}
 .l-sticky-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:15px;border-radius:14px;font-size:14px;font-weight:700;transition:transform .15s}
 .l-sticky-btn:active{transform:scale(.97)}
 .l-branding{margin-top:8px;padding:20px;background:linear-gradient(135deg,rgba(124,92,252,.08),rgba(0,200,255,.08));border:1px solid rgba(124,92,252,.2);border-radius:18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
-.l-brand-logo{font-size:13px;font-weight:700;color:var(--cyan-soft)}
+.l-brand-logo{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:800;color:var(--cyan-soft)}
+.l-brand-logo img{width:26px;height:26px;border-radius:7px;box-shadow:0 4px 14px rgba(0,200,255,.22)}
 .l-brand-sub{color:var(--muted);font-size:12px}
 .l-brand-cta{display:inline-flex;align-items:center;gap:7px;padding:10px 20px;background:linear-gradient(135deg,var(--cyan),var(--purple));color:#fff;border-radius:10px;font-size:13px;font-weight:700;margin-top:4px;transition:transform .15s,box-shadow .15s}
 .l-brand-cta:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(124,92,252,.4)}
@@ -127,7 +129,7 @@ a{text-decoration:none;color:inherit}
 /* NAV — sticky glass */
 .lp-nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:14px 24px;max-width:960px;margin:0 auto;width:100%;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);background:rgba(8,14,28,.75);border-bottom:1px solid rgba(255,255,255,.06)}
 .lp-logo{display:flex;align-items:center;gap:10px}
-.lp-logo-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--cyan),var(--purple));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 4px 16px rgba(0,200,255,.25)}
+.lp-logo-mark{width:38px;height:38px;border-radius:10px;display:block;box-shadow:0 4px 16px rgba(0,200,255,.25)}
 .lp-logo-name{font-size:17px;font-weight:800;color:var(--text);letter-spacing:-.5px}
 .lp-nav-cta{padding:8px 18px;background:linear-gradient(135deg,var(--cyan),var(--purple));color:#fff;border-radius:99px;font-size:13px;font-weight:700;transition:transform .15s,box-shadow .15s;white-space:nowrap}
 .lp-nav-cta:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(124,92,252,.45)}
@@ -386,7 +388,7 @@ function renderListing(l, photos) {
   return `
     ${cover
       ? `<div class="l-hero"><img src="${esc(cover)}" alt="${esc(l.title)}"/><div class="l-hero-overlay"></div>${photoBadge}</div>`
-      : `<div class="l-hero-placeholder">🏠</div>`}
+      : `<div class="l-hero-placeholder"><img src="assets/renttrack-logo.png" alt="RentTrack"/></div>`}
     <div class="l-content">
       ${price ? `<p class="l-price">${price}</p>` : ""}
       <h1 class="l-title">${esc(l.title)}</h1>
@@ -397,7 +399,7 @@ function renderListing(l, photos) {
       ${desc}
       ${contactCard}
       <div class="l-branding">
-        <p class="l-brand-logo">🏠 RentTrack</p>
+        <p class="l-brand-logo"><img src="assets/renttrack-logo.png" alt=""/> <span>RentTrack</span></p>
         <p class="l-brand-sub">L'app italiana per gestire affitti semplicemente</p>
         <a class="l-brand-cta" href="${PLAY_URL}" target="_blank">📲 Scarica gratis su Android</a>
       </div>
@@ -411,7 +413,7 @@ function renderUnavailable() {
     <h1>Annuncio non disponibile</h1>
     <p>Questo annuncio è stato disattivato dal proprietario.</p>
     <div class="l-branding" style="max-width:300px;width:100%;margin-top:8px">
-      <p class="l-brand-logo">🏠 RentTrack</p>
+      <p class="l-brand-logo"><img src="assets/renttrack-logo.png" alt=""/> <span>RentTrack</span></p>
       <p class="l-brand-sub">Gestisci i tuoi affitti semplicemente</p>
       <a class="l-brand-cta" href="${PLAY_URL}" target="_blank">📲 Scarica gratis</a>
     </div>
@@ -550,7 +552,7 @@ function renderShowcaseNotFound() {
     <h1>Vetrina non trovata</h1>
     <p>Il link che hai seguito non corrisponde a nessuna vetrina attiva.</p>
     <div class="l-branding" style="max-width:300px;width:100%;margin-top:8px">
-      <p class="l-brand-logo">🏠 RentTrack</p>
+      <p class="l-brand-logo"><img src="assets/renttrack-logo.png" alt=""/> <span>RentTrack</span></p>
       <p class="l-brand-sub">Gestisci i tuoi affitti semplicemente</p>
       <a class="l-brand-cta" href="${PLAY_URL}" target="_blank">📲 Scarica gratis</a>
     </div>
@@ -573,10 +575,7 @@ function showLanding() {
 
       <!-- NAV sticky glass -->
       <nav class="lp-nav">
-        <div class="lp-logo">
-          <div class="lp-logo-icon">🏠</div>
-          <span class="lp-logo-name">RentTrack</span>
-        </div>
+        <div class="lp-logo"> <img class="lp-logo-mark" src="assets/renttrack-logo.png" alt="RentTrack logo"/> <span class="lp-logo-name">RentTrack</span> </div>
         <a class="lp-nav-cta" href="${PLAY_URL}" target="_blank">⭐ Prova Pro</a>
       </nav>
 
