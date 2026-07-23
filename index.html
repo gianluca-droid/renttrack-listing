@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="it">
 <head>
 <meta charset="UTF-8"/>
@@ -276,6 +276,12 @@ a{text-decoration:none;color:inherit}
 .hc-val.amber{color:#FBBF24}
 .hc-chip{display:inline-flex;align-items:center;gap:4px;background:rgba(0,212,140,.1);border:1px solid rgba(0,212,140,.25);border-radius:99px;padding:3px 8px;font-size:11px;font-weight:600;color:var(--green)}
 @media(max-width:899px){.lp-hero-text{width:100%}.lp-hero-visual{display:none}}
+
+/* Language Selector */
+.lang-selector{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.lang-btn{background:transparent;border:1px solid transparent;border-radius:6px;padding:4px 8px;font-size:11px;cursor:pointer;color:var(--muted);transition:all 0.2s;font-family:'Inter',sans-serif;font-weight:600;letter-spacing:.3px}
+.lang-btn:hover{background:rgba(255,255,255,.07);color:var(--sub)}
+.lang-btn.active{background:rgba(0,200,255,.12);border-color:rgba(0,200,255,.35);color:var(--text)}
 </style>
 </head>
 <body>
@@ -293,6 +299,251 @@ a{text-decoration:none;color:inherit}
 </div>
 
 <script>
+// ══ LANGUAGE SYSTEM ══════════════════════════
+const LP = {
+  it:{
+    nav_cta:"⭐ Prova Pro",
+    badge:"✨ App italiana per proprietari · Android",
+    h1:"Smetti di perdere tempo",h1a:"con i tuoi affitti",
+    sub:"Cedolini, pagamenti e scadenze — automatici.<br>L'unica app italiana pensata per il proprietario di casa.",
+    t1:"✅ Gratis per sempre",t2:"🔒 Dati in Europa",t3:"🇮🇹 100% Made in Italy",t4:"⭐ 7 giorni Pro gratis",
+    dh:"📊 Dashboard RentTrack",
+    dr1:["Entrate mensili","€ 1.850"],dr2:["Immobili gestiti","3 proprietà"],
+    dr3:["Pagamenti ricevuti","✓ 3/3 pagato"],dr4:["Prossima scadenza","⏰ tra 5 giorni"],dr5:["Cedolini inviati","↑ 3 questo mese"],
+    s1:"per gestire<br>un immobile",s2:"per iniziare,<br>senza scadenze",s3:"Made in Italy,<br>GDPR compliant",s4:"compatibile,<br>nessun browser",
+    p1:"Stanco di gestire tutto su fogli Excel?",p2:"Dimentichi le scadenze dei canoni?",p3:"Perdi ore a generare cedolini a mano?",
+    fl:"⚡ Funzionalità",ft:"Tutto ciò che serve.<br>Niente di superfluo.",
+    fs:"RentTrack si occupa dei compiti ripetitivi al posto tuo. Tu pensi agli immobili, l'app pensa al resto.",
+    f1h:"Cedolini automatici",f1p:"Genera avvisi mensili in un tap. Invia PDF via WhatsApp o email.",
+    f2h:"Traccia i pagamenti",f2p:"Registra incassi e morosità. Storico completo per ogni inquilino.",
+    f3h:"Report finanziari",f3p:"Bilancio entrate/uscite, grafici e export CSV/Excel con un click.",
+    f4h:"Annunci con QR",f4p:"Pubblica annunci con foto, link e QR Code. Annunci Pro in cima.",
+    f5h:"Notifiche scadenze",f5p:"Ti avvisiamo prima delle scadenze cedolini e contratti. Zero dimenticanze.",
+    f6h:"Archivio documenti",f6p:"Carica contratti, ricevute e documenti degli inquilini. Sempre accessibili.",
+    tl:"💬 Recensioni",tt:"Chi lo usa, non torna a Excel",
+    pl:"💎 Prezzi",pt:"Gratis per sempre,<br>Pro quando vuoi",ps:"Inizia gratis senza limiti di tempo. Sblocca le funzioni avanzate con Pro.",
+    fb:"GRATUITO",ff:"€0<span>/sempre</span>",
+    ff1:"Fino a 3 immobili",ff2:"Gestione inquilini e cedolini",ff3:"Annunci con QR Code",
+    fn1:"Invio avvisi al locatario",fn2:"Report finanziari completi",fn3:"Export CSV/Excel",fn4:"Archivio documenti",
+    ps_:"🏆 Risparmia 33%",pya:"Annuale",pmo:"Mensile",
+    pyp:"€39,99<span style='-webkit-text-fill-color:var(--muted)'>/anno</span>",pys:"≈ €3,33/mese · 7 giorni gratis",
+    pmp:"€4,99<span>/mese</span>",pms:"Disdici quando vuoi",
+    pf1:"Immobili illimitati",pf2:"Invio avvisi al locatario",pf3:"Report finanziari completi",
+    pf4:"Export CSV & Excel",pf5:"Archivio documenti",pf6:"⭐ Annunci in cima alla vetrina",pf7:"QR e link senza branding",
+    pn:"💳 Pagamento sicuro via Google Play · <strong>Nessun addebito oggi</strong> · Disdici quando vuoi",
+    fal:"❓ FAQ",fat:"Hai qualche dubbio?",
+    q1:"È davvero gratis?",a1:"Sì, la versione Free è completamente gratuita e senza limiti di tempo. Puoi gestire fino a 3 immobili senza pagare nulla. Il piano Pro aggiunge funzionalità avanzate ed è opzionale.",
+    q2:"I miei dati sono al sicuro?",a2:"Assolutamente. I dati sono cifrati e conservati su server europei (GDPR-compliant). Non condividiamo nulla con terze parti. Puoi eliminare il tuo account in qualsiasi momento.",
+    q3:"Posso provare Pro prima di acquistare?",a3:"Sì! Ogni nuovo abbonamento Pro include 7 giorni di prova gratuita. Puoi disdire prima della scadenza senza alcun addebito.",
+    q4:"Funziona solo su Android?",a4:"Al momento RentTrack è disponibile solo su Android (minimo Android 8.0). Gli annunci sono visitabili da qualsiasi browser tramite link o QR Code.",
+    cta:"📲 Scarica gratis su Google Play",sup:"Supporto",copy:"© 2025 RentTrack · Tutti i diritti riservati"
+  },
+  en:{
+    nav_cta:"⭐ Try Pro",
+    badge:"✨ App for landlords · Android",
+    h1:"Stop wasting time",h1a:"on your rentals",
+    sub:"Rent notices, payments and deadlines — automated.<br>The only app built for landlords.",
+    t1:"✅ Free forever",t2:"🔒 Data in Europe",t3:"🇮🇹 Made in Italy",t4:"⭐ 7-day Pro trial",
+    dh:"📊 RentTrack Dashboard",
+    dr1:["Monthly income","€ 1,850"],dr2:["Properties managed","3 units"],
+    dr3:["Payments received","✓ 3/3 paid"],dr4:["Next deadline","⏰ in 5 days"],dr5:["Notices sent","↑ 3 this month"],
+    s1:"to manage<br>a property",s2:"to get started,<br>no expiry",s3:"Made in Italy,<br>GDPR compliant",s4:"compatible,<br>no browser needed",
+    p1:"Tired of managing everything in Excel?",p2:"Do you forget rent due dates?",p3:"Hours wasted generating rent notices manually?",
+    fl:"⚡ Features",ft:"Everything you need.<br>Nothing you don't.",
+    fs:"RentTrack handles the repetitive tasks for you. You focus on your properties, the app handles the rest.",
+    f1h:"Automatic rent notices",f1p:"Generate monthly payment notices in one tap. Send PDFs to tenants via WhatsApp or email.",
+    f2h:"Track payments",f2p:"Record income and arrears. Full payment history for every tenant.",
+    f3h:"Financial reports",f3p:"Income/expense balance, monthly charts and CSV/Excel export with one click.",
+    f4h:"Listings with QR",f4p:"Publish listings with photos, share links and QR codes. Pro listings on top.",
+    f5h:"Deadline alerts",f5p:"Get alerted before rent notices and contracts expire. Zero missed deadlines.",
+    f6h:"Document storage",f6p:"Upload contracts, receipts and tenant documents. Always accessible.",
+    tl:"💬 Reviews",tt:"Once you try it, you'll never go back to Excel",
+    pl:"💎 Pricing",pt:"Free forever,<br>Pro when you want",ps:"Start free with no time limit. Unlock advanced features with Pro.",
+    fb:"FREE",ff:"€0<span>/forever</span>",
+    ff1:"Up to 3 properties",ff2:"Tenant & notice management",ff3:"Listings with QR Code",
+    fn1:"Send notices to tenants",fn2:"Full financial reports",fn3:"CSV/Excel export",fn4:"Document storage",
+    ps_:"🏆 Save 33%",pya:"Annual",pmo:"Monthly",
+    pyp:"€39.99<span style='-webkit-text-fill-color:var(--muted)'>/year</span>",pys:"≈ €3.33/mo · 7-day free trial",
+    pmp:"€4.99<span>/mo</span>",pms:"Cancel anytime",
+    pf1:"Unlimited properties",pf2:"Send notices to tenants",pf3:"Full financial reports",
+    pf4:"CSV & Excel export",pf5:"Document storage",pf6:"⭐ Listings at top of showcase",pf7:"QR & link without branding",
+    pn:"💳 Secure payment via Google Play · <strong>No charge today</strong> · Cancel anytime",
+    fal:"❓ FAQ",fat:"Got questions?",
+    q1:"Is it really free?",a1:"Yes, the Free plan is completely free with no time limit. You can manage up to 3 properties without paying anything. Pro adds advanced features and is optional.",
+    q2:"Is my data safe?",a2:"Absolutely. Data is encrypted and stored on European servers (GDPR-compliant). We share nothing with third parties. You can delete your account at any time.",
+    q3:"Can I try Pro before purchasing?",a3:"Yes! Every new Pro subscription includes a 7-day free trial. You can cancel before it expires at no charge.",
+    q4:"Does it only work on Android?",a4:"Currently RentTrack is available only on Android (minimum Android 8.0). Listings can be viewed from any browser via link or QR Code.",
+    cta:"📲 Download free on Google Play",sup:"Support",copy:"© 2025 RentTrack · All rights reserved"
+  },
+  fr:{
+    nav_cta:"⭐ Essayer Pro",
+    badge:"✨ App pour propriétaires · Android",
+    h1:"Arrêtez de perdre du temps",h1a:"avec vos locations",
+    sub:"Quittances, paiements et échéances — automatiques.<br>L'app dédiée aux propriétaires immobiliers.",
+    t1:"✅ Gratuit pour toujours",t2:"🔒 Données en Europe",t3:"🇮🇹 Made in Italy",t4:"⭐ 7 jours Pro offerts",
+    dh:"📊 Tableau de bord RentTrack",
+    dr1:["Revenus mensuels","€ 1 850"],dr2:["Biens gérés","3 logements"],
+    dr3:["Paiements reçus","✓ 3/3 payé"],dr4:["Prochaine échéance","⏰ dans 5 jours"],dr5:["Quittances envoyées","↑ 3 ce mois"],
+    s1:"pour gérer<br>un bien",s2:"pour démarrer,<br>sans expiration",s3:"Made in Italy,<br>conforme RGPD",s4:"compatible,<br>sans navigateur",
+    p1:"Fatigué de tout gérer sur Excel ?",p2:"Oubliez-vous les échéances de loyer ?",p3:"Des heures perdues à générer des quittances manuellement ?",
+    fl:"⚡ Fonctionnalités",ft:"Tout ce qu'il vous faut.<br>Rien de superflu.",
+    fs:"RentTrack gère les tâches répétitives à votre place. Vous vous concentrez sur vos biens, l'app fait le reste.",
+    f1h:"Quittances automatiques",f1p:"Générez des avis de paiement mensuels en un tap. Envoyez des PDF aux locataires via WhatsApp ou email.",
+    f2h:"Suivi des paiements",f2p:"Enregistrez encaissements et impayés. Historique complet pour chaque locataire.",
+    f3h:"Rapports financiers",f3p:"Bilan recettes/dépenses, graphiques mensuels et export CSV/Excel en un clic.",
+    f4h:"Annonces avec QR",f4p:"Publiez des annonces avec photos, partagez des liens et QR codes. Annonces Pro en tête.",
+    f5h:"Alertes d'échéances",f5p:"Soyez alerté avant l'expiration des quittances et contrats. Zéro oubli.",
+    f6h:"Archivage de documents",f6p:"Téléchargez contrats, reçus et documents des locataires. Toujours accessibles.",
+    tl:"💬 Avis",tt:"Ceux qui l'utilisent ne retournent plus à Excel",
+    pl:"💎 Tarifs",pt:"Gratuit pour toujours,<br>Pro quand vous voulez",ps:"Commencez gratuitement sans limite de temps. Débloquez les fonctions avancées avec Pro.",
+    fb:"GRATUIT",ff:"€0<span>/toujours</span>",
+    ff1:"Jusqu'à 3 biens",ff2:"Gestion locataires et quittances",ff3:"Annonces avec QR Code",
+    fn1:"Envoi d'avis aux locataires",fn2:"Rapports financiers complets",fn3:"Export CSV/Excel",fn4:"Archivage de documents",
+    ps_:"🏆 Économisez 33%",pya:"Annuel",pmo:"Mensuel",
+    pyp:"€39,99<span style='-webkit-text-fill-color:var(--muted)'>/an</span>",pys:"≈ €3,33/mois · 7 jours offerts",
+    pmp:"€4,99<span>/mois</span>",pms:"Résiliez quand vous voulez",
+    pf1:"Biens illimités",pf2:"Envoi d'avis aux locataires",pf3:"Rapports financiers complets",
+    pf4:"Export CSV & Excel",pf5:"Archivage de documents",pf6:"⭐ Annonces en tête de vitrine",pf7:"QR et lien sans branding",
+    pn:"💳 Paiement sécurisé via Google Play · <strong>Aucun débit aujourd'hui</strong> · Résiliez quand vous voulez",
+    fal:"❓ FAQ",fat:"Des questions ?",
+    q1:"Est-ce vraiment gratuit ?",a1:"Oui, la version Free est entièrement gratuite et sans limite de temps. Vous pouvez gérer jusqu'à 3 biens sans rien payer. Le plan Pro ajoute des fonctionnalités avancées, optionnel.",
+    q2:"Mes données sont-elles sécurisées ?",a2:"Absolument. Les données sont chiffrées et stockées sur des serveurs européens (conformes RGPD). Nous ne partageons rien avec des tiers. Vous pouvez supprimer votre compte à tout moment.",
+    q3:"Puis-je essayer Pro avant d'acheter ?",a3:"Oui ! Chaque nouvel abonnement Pro inclut 7 jours d'essai gratuit. Vous pouvez annuler avant l'expiration sans frais.",
+    q4:"Fonctionne-t-il uniquement sur Android ?",a4:"Actuellement RentTrack est disponible uniquement sur Android (minimum Android 8.0). Les annonces sont accessibles depuis n'importe quel navigateur via lien ou QR Code.",
+    cta:"📲 Télécharger gratuitement sur Google Play",sup:"Support",copy:"© 2025 RentTrack · Tous droits réservés"
+  },
+  es:{
+    nav_cta:"⭐ Probar Pro",
+    badge:"✨ App para propietarios · Android",
+    h1:"Deja de perder tiempo",h1a:"con tus alquileres",
+    sub:"Recibos, pagos y vencimientos — automáticos.<br>La app pensada para propietarios inmobiliarios.",
+    t1:"✅ Gratis para siempre",t2:"🔒 Datos en Europa",t3:"🇮🇹 Made in Italy",t4:"⭐ 7 días Pro gratis",
+    dh:"📊 Panel RentTrack",
+    dr1:["Ingresos mensuales","€ 1.850"],dr2:["Inmuebles gestionados","3 propiedades"],
+    dr3:["Pagos recibidos","✓ 3/3 pagado"],dr4:["Próximo vencimiento","⏰ en 5 días"],dr5:["Recibos enviados","↑ 3 este mes"],
+    s1:"para gestionar<br>una propiedad",s2:"para empezar,<br>sin límite",s3:"Made in Italy,<br>cumple el RGPD",s4:"compatible,<br>sin navegador",
+    p1:"¿Cansado de gestionar todo en Excel?",p2:"¿Olvidas las fechas de cobro del alquiler?",p3:"¿Horas perdidas generando recibos manualmente?",
+    fl:"⚡ Funciones",ft:"Todo lo que necesitas.<br>Nada más.",
+    fs:"RentTrack se encarga de las tareas repetitivas. Tú te centras en tus inmuebles, la app hace el resto.",
+    f1h:"Recibos automáticos",f1p:"Genera avisos de pago mensuales con un toque. Envía PDF a inquilinos por WhatsApp o email.",
+    f2h:"Seguimiento de pagos",f2p:"Registra cobros e impagos. Historial completo de cada inquilino.",
+    f3h:"Informes financieros",f3p:"Balance ingresos/gastos, gráficos mensuales y exportación CSV/Excel en un clic.",
+    f4h:"Anuncios con QR",f4p:"Publica anuncios con fotos, comparte links y códigos QR. Anuncios Pro en primera posición.",
+    f5h:"Alertas de vencimiento",f5p:"La app te avisa antes de que venzan recibos y contratos. Cero olvidos.",
+    f6h:"Archivo de documentos",f6p:"Sube contratos, recibos y documentos de inquilinos. Siempre accesibles.",
+    tl:"💬 Opiniones",tt:"Quien lo usa, no vuelve a Excel",
+    pl:"💎 Precios",pt:"Gratis para siempre,<br>Pro cuando quieras",ps:"Empieza gratis sin límite de tiempo. Desbloquea funciones avanzadas con Pro.",
+    fb:"GRATUITO",ff:"€0<span>/siempre</span>",
+    ff1:"Hasta 3 inmuebles",ff2:"Gestión de inquilinos y recibos",ff3:"Anuncios con código QR",
+    fn1:"Envío de avisos a inquilinos",fn2:"Informes financieros completos",fn3:"Exportación CSV/Excel",fn4:"Archivo de documentos",
+    ps_:"🏆 Ahorra 33%",pya:"Anual",pmo:"Mensual",
+    pyp:"€39,99<span style='-webkit-text-fill-color:var(--muted)'>/año</span>",pys:"≈ €3,33/mes · 7 días gratis",
+    pmp:"€4,99<span>/mes</span>",pms:"Cancela cuando quieras",
+    pf1:"Inmuebles ilimitados",pf2:"Envío de avisos a inquilinos",pf3:"Informes financieros completos",
+    pf4:"Exportación CSV & Excel",pf5:"Archivo de documentos",pf6:"⭐ Anuncios en lo alto del escaparate",pf7:"QR y link sin marca",
+    pn:"💳 Pago seguro via Google Play · <strong>Sin cobro hoy</strong> · Cancela cuando quieras",
+    fal:"❓ FAQ",fat:"¿Tienes dudas?",
+    q1:"¿Es realmente gratis?",a1:"Sí, la versión Free es completamente gratuita y sin límite de tiempo. Puedes gestionar hasta 3 inmuebles sin pagar nada. Pro añade funciones avanzadas y es opcional.",
+    q2:"¿Están seguros mis datos?",a2:"Absolutamente. Los datos están cifrados y almacenados en servidores europeos (conformes con el RGPD). No compartimos nada con terceros. Puedes eliminar tu cuenta en cualquier momento.",
+    q3:"¿Puedo probar Pro antes de comprar?",a3:"¡Sí! Cada nueva suscripción Pro incluye 7 días de prueba gratuita. Puedes cancelar antes del vencimiento sin ningún cargo.",
+    q4:"¿Solo funciona en Android?",a4:"Actualmente RentTrack está disponible solo en Android (mínimo Android 8.0). Los anuncios se pueden visitar desde cualquier navegador mediante link o QR Code.",
+    cta:"📲 Descargar gratis en Google Play",sup:"Soporte",copy:"© 2025 RentTrack · Todos los derechos reservados"
+  },
+  pt:{
+    nav_cta:"⭐ Experimentar Pro",
+    badge:"✨ App para proprietários · Android",
+    h1:"Pare de perder tempo",h1a:"com seus aluguéis",
+    sub:"Recibos, pagamentos e vencimentos — automáticos.<br>O app feito para proprietários de imóveis.",
+    t1:"✅ Grátis para sempre",t2:"🔒 Dados na Europa",t3:"🇮🇹 Made in Italy",t4:"⭐ 7 dias Pro grátis",
+    dh:"📊 Painel RentTrack",
+    dr1:["Receitas mensais","€ 1.850"],dr2:["Imóveis geridos","3 imóveis"],
+    dr3:["Pagamentos recebidos","✓ 3/3 pago"],dr4:["Próximo vencimento","⏰ em 5 dias"],dr5:["Recibos enviados","↑ 3 este mês"],
+    s1:"para gerir<br>um imóvel",s2:"para começar,<br>sem prazo",s3:"Made in Italy,<br>conforme RGPD",s4:"compatível,<br>sem navegador",
+    p1:"Cansado de gerir tudo em Excel?",p2:"Esquece as datas de cobrança do aluguel?",p3:"Horas perdidas gerando recibos manualmente?",
+    fl:"⚡ Funcionalidades",ft:"Tudo o que precisa.<br>Nada a mais.",
+    fs:"O RentTrack cuida das tarefas repetitivas por você. Foque nos seus imóveis, o app faz o resto.",
+    f1h:"Recibos automáticos",f1p:"Gere avisos de pagamento mensais com um toque. Envie PDFs a inquilinos via WhatsApp ou email.",
+    f2h:"Rastreie pagamentos",f2p:"Registe receitas e atrasos. Histórico completo de cada inquilino.",
+    f3h:"Relatórios financeiros",f3p:"Balanço receitas/despesas, gráficos mensais e exportação CSV/Excel num clique.",
+    f4h:"Anúncios com QR",f4p:"Publique anúncios com fotos, partilhe links e QR codes. Anúncios Pro no topo.",
+    f5h:"Alertas de vencimento",f5p:"Receba alertas antes do vencimento de recibos e contratos. Zero esquecimentos.",
+    f6h:"Arquivo de documentos",f6p:"Carregue contratos, recibos e documentos dos inquilinos. Sempre acessíveis.",
+    tl:"💬 Avaliações",tt:"Quem usa, não volta ao Excel",
+    pl:"💎 Preços",pt2:"Grátis para sempre,<br>Pro quando quiser",ps:"Comece grátis sem limite de tempo. Desbloqueie funções avançadas com Pro.",
+    fb:"GRATUITO",ff:"€0<span>/sempre</span>",
+    ff1:"Até 3 imóveis",ff2:"Gestão de inquilinos e recibos",ff3:"Anúncios com QR Code",
+    fn1:"Envio de avisos a inquilinos",fn2:"Relatórios financeiros completos",fn3:"Exportação CSV/Excel",fn4:"Arquivo de documentos",
+    ps_:"🏆 Poupe 33%",pya:"Anual",pmo:"Mensal",
+    pyp:"€39,99<span style='-webkit-text-fill-color:var(--muted)'>/ano</span>",pys:"≈ €3,33/mês · 7 dias grátis",
+    pmp:"€4,99<span>/mês</span>",pms:"Cancele quando quiser",
+    pf1:"Imóveis ilimitados",pf2:"Envio de avisos a inquilinos",pf3:"Relatórios financeiros completos",
+    pf4:"Exportação CSV & Excel",pf5:"Arquivo de documentos",pf6:"⭐ Anúncios no topo da vitrine",pf7:"QR e link sem branding",
+    pn:"💳 Pagamento seguro via Google Play · <strong>Sem cobrança hoje</strong> · Cancele quando quiser",
+    fal:"❓ FAQ",fat:"Tem dúvidas?",
+    q1:"É mesmo grátis?",a1:"Sim, a versão Free é completamente gratuita e sem limite de tempo. Pode gerir até 3 imóveis sem pagar nada. O plano Pro adiciona funcionalidades avançadas e é opcional.",
+    q2:"Os meus dados estão seguros?",a2:"Com certeza. Os dados são cifrados e armazenados em servidores europeus (conformes com o RGPD). Não partilhamos nada com terceiros. Pode eliminar a sua conta a qualquer momento.",
+    q3:"Posso experimentar o Pro antes de comprar?",a3:"Sim! Cada nova subscrição Pro inclui 7 dias de avaliação gratuita. Pode cancelar antes do fim sem qualquer custo.",
+    q4:"Funciona apenas em Android?",a4:"Atualmente o RentTrack está disponível apenas em Android (mínimo Android 8.0). Os anúncios podem ser visualizados em qualquer navegador via link ou QR Code.",
+    cta:"📲 Transferir grátis no Google Play",sup:"Suporte",copy:"© 2025 RentTrack · Todos os direitos reservados"
+  },
+  de:{
+    nav_cta:"⭐ Pro testen",
+    badge:"✨ App für Vermieter · Android",
+    h1:"Hören Sie auf, Zeit zu verlieren",h1a:"mit Ihren Mietverhältnissen",
+    sub:"Mietzinsquittungen, Zahlungen und Fristen — automatisch.<br>Die App, die für Vermieter gemacht wurde.",
+    t1:"✅ Dauerhaft kostenlos",t2:"🔒 Daten in Europa",t3:"🇮🇹 Made in Italy",t4:"⭐ 7 Tage Pro gratis",
+    dh:"📊 RentTrack Dashboard",
+    dr1:["Monatliche Einnahmen","€ 1.850"],dr2:["Verwaltete Objekte","3 Objekte"],
+    dr3:["Erhaltene Zahlungen","✓ 3/3 bezahlt"],dr4:["Nächste Fälligkeit","⏰ in 5 Tagen"],dr5:["Gesendete Quittungen","↑ 3 diesen Monat"],
+    s1:"für die Verwaltung<br>eines Objekts",s2:"zum Starten,<br>kein Ablaufdatum",s3:"Made in Italy,<br>DSGVO-konform",s4:"kompatibel,<br>kein Browser nötig",
+    p1:"Müde, alles in Excel zu verwalten?",p2:"Vergessen Sie Mietfälligkeiten?",p3:"Stunden verschwendet, um Quittungen manuell zu erstellen?",
+    fl:"⚡ Funktionen",ft:"Alles was Sie brauchen.<br>Nichts Überflüssiges.",
+    fs:"RentTrack erledigt die Routineaufgaben für Sie. Sie kümmern sich um Ihre Objekte, die App erledigt den Rest.",
+    f1h:"Automatische Quittungen",f1p:"Erstellen Sie monatliche Zahlungsaufforderungen mit einem Tipp. PDFs per WhatsApp oder E-Mail senden.",
+    f2h:"Zahlungen verfolgen",f2p:"Einnahmen und Zahlungsrückstände erfassen. Vollständige Historie für jeden Mieter.",
+    f3h:"Finanzberichte",f3p:"Einnahmen-/Ausgabenbilanz, Monatsdiagramme und CSV/Excel-Export mit einem Klick.",
+    f4h:"Inserate mit QR",f4p:"Inserate mit Fotos veröffentlichen, Links und QR-Codes teilen. Pro-Inserate ganz oben.",
+    f5h:"Fälligkeitswarnungen",f5p:"Warnungen vor Ablauf von Quittungen und Verträgen. Kein Vergessen mehr.",
+    f6h:"Dokumentenarchiv",f6p:"Verträge, Quittungen und Mieterdokumente hochladen. Immer zugänglich.",
+    tl:"💬 Bewertungen",tt:"Wer es nutzt, kehrt nie zu Excel zurück",
+    pl:"💎 Preise",pt:"Dauerhaft kostenlos,<br>Pro wann Sie wollen",ps:"Starten Sie kostenlos ohne Zeitlimit. Schalten Sie erweiterte Funktionen mit Pro frei.",
+    fb:"KOSTENLOS",ff:"€0<span>/immer</span>",
+    ff1:"Bis zu 3 Objekte",ff2:"Mieter- und Quittungsverwaltung",ff3:"Inserate mit QR-Code",
+    fn1:"Zahlungsaufforderungen senden",fn2:"Vollständige Finanzberichte",fn3:"CSV/Excel-Export",fn4:"Dokumentenarchiv",
+    ps_:"🏆 33% sparen",pya:"Jährlich",pmo:"Monatlich",
+    pyp:"€39,99<span style='-webkit-text-fill-color:var(--muted)'>/Jahr</span>",pys:"≈ €3,33/Monat · 7 Tage kostenlos",
+    pmp:"€4,99<span>/Monat</span>",pms:"Jederzeit kündbar",
+    pf1:"Unbegrenzte Objekte",pf2:"Zahlungsaufforderungen senden",pf3:"Vollständige Finanzberichte",
+    pf4:"CSV & Excel-Export",pf5:"Dokumentenarchiv",pf6:"⭐ Inserate ganz oben in der Vitrine",pf7:"QR und Link ohne Branding",
+    pn:"💳 Sichere Zahlung via Google Play · <strong>Heute keine Abbuchung</strong> · Jederzeit kündbar",
+    fal:"❓ FAQ",fat:"Haben Sie Fragen?",
+    q1:"Ist es wirklich kostenlos?",a1:"Ja, die Free-Version ist komplett kostenlos und zeitlich unbegrenzt. Sie können bis zu 3 Objekte verwalten, ohne etwas zu bezahlen. Pro fügt erweiterte Funktionen hinzu und ist optional.",
+    q2:"Sind meine Daten sicher?",a2:"Absolut. Daten sind verschlüsselt und auf europäischen Servern gespeichert (DSGVO-konform). Wir teilen nichts mit Dritten. Sie können Ihr Konto jederzeit löschen.",
+    q3:"Kann ich Pro vor dem Kauf testen?",a3:"Ja! Jedes neue Pro-Abonnement beinhaltet 7 Tage kostenlose Testphase. Sie können vor Ablauf ohne Kosten kündigen.",
+    q4:"Funktioniert es nur auf Android?",a4:"Derzeit ist RentTrack nur auf Android verfügbar (mindestens Android 8.0). Inserate sind über jeden Browser via Link oder QR-Code abrufbar.",
+    cta:"📲 Kostenlos auf Google Play herunterladen",sup:"Support",copy:"© 2025 RentTrack · Alle Rechte vorbehalten"
+  }
+};
+
+let currentLang = localStorage.getItem("renttrack_lang") || navigator.language.slice(0,2).toLowerCase();
+if (!LP[currentLang]) currentLang = "it";
+document.documentElement.lang = currentLang;
+
+function tl(k){ const o=LP[currentLang]; return o[k]!==undefined?o[k]:LP.it[k]||k; }
+
+function setLang(lang){
+  currentLang = lang;
+  localStorage.setItem("renttrack_lang", lang);
+  document.documentElement.lang = lang;
+  showLanding();
+}
+
+function renderLS(){
+  const langs=[{c:"it",f:"🇮🇹"},{c:"en",f:"🇬🇧"},{c:"fr",f:"🇫🇷"},{c:"es",f:"🇪🇸"},{c:"pt",f:"🇵🇹"},{c:"de",f:"🇩🇪"}];
+  return '<div class="lang-selector">'+langs.map(l=>`<button class="lang-btn${l.c===currentLang?' active':''}" onclick="setLang('${l.c}')">${l.f} ${l.c.toUpperCase()}</button>`).join("")+'</div>';
+}
+
+// ═════════════════════════════════════════════
 const SUPABASE_URL = "https://zjqrtuposdrimzjoydgh.supabase.co";
 const ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpqcXJ0dXBvc2RyaW16am95ZGdoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgzMzE5MDMsImV4cCI6MjA5MzkwNzkwM30.dLvc0pPrfIXiBGJSDTnRtNU6FRppFPSr86pLwHD35j4";
 const HEADERS = { "apikey": ANON_KEY, "Authorization": `Bearer ${ANON_KEY}` };
@@ -563,193 +814,104 @@ function showLanding() {
   document.getElementById("loading").classList.add("hidden");
   const app = document.getElementById("app");
   app.classList.remove("hidden");
+  const T = LP[currentLang] || LP.it;
+  const pt = T.pt2 || T.pt;
   app.innerHTML = `
     <div class="landing">
-      <!-- BG -->
-      <div class="bg-orbs">
-        <div class="orb orb1"></div>
-        <div class="orb orb2"></div>
-        <div class="orb orb3"></div>
-      </div>
+      <div class="bg-orbs"><div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div></div>
       <div class="bg-grid"></div>
 
-      <!-- NAV sticky glass -->
+      <!-- NAV -->
       <nav class="lp-nav">
-        <div class="lp-logo"> <img class="lp-logo-mark" src="assets/renttrack-logo.png" alt="RentTrack logo"/> <span class="lp-logo-name">RentTrack</span> </div>
-        <a class="lp-nav-cta" href="${PLAY_URL}" target="_blank">⭐ Prova Pro</a>
+        <div class="lp-logo"><img class="lp-logo-mark" src="assets/renttrack-logo.png" alt="RentTrack logo"/><span class="lp-logo-name">RentTrack</span></div>
+        ${renderLS()}
+        <a class="lp-nav-cta" href="${PLAY_URL}" target="_blank">${T.nav_cta}</a>
       </nav>
 
       <!-- HERO -->
       <section class="lp-hero">
         <div class="lp-hero-text">
-          <div class="lp-badge">✨ App italiana per proprietari · Android</div>
-          <h1 class="lp-headline">
-            Smetti di perdere tempo<br>
-            <span class="lp-headline-accent">con i tuoi affitti</span>
-          </h1>
-          <p class="lp-sub">
-            Cedolini, pagamenti e scadenze — automatici.<br>
-            L'unica app italiana pensata per il proprietario di casa.
-          </p>
+          <div class="lp-badge">${T.badge}</div>
+          <h1 class="lp-headline">${T.h1}<br><span class="lp-headline-accent">${T.h1a}</span></h1>
+          <p class="lp-sub">${T.sub}</p>
           <div class="lp-trust-row">
-            <span class="lp-trust-pill">✅ Gratis per sempre</span>
-            <span class="lp-trust-pill">🔒 Dati in Europa</span>
-            <span class="lp-trust-pill">🇮🇹 100% Made in Italy</span>
-            <span class="lp-trust-pill">⭐ 7 giorni Pro gratis</span>
+            <span class="lp-trust-pill">${T.t1}</span>
+            <span class="lp-trust-pill">${T.t2}</span>
+            <span class="lp-trust-pill">${T.t3}</span>
+            <span class="lp-trust-pill">${T.t4}</span>
           </div>
         </div>
         <div class="lp-hero-visual">
           <div class="hero-card">
-            <div class="hc-header">📊 Dashboard RentTrack</div>
-            <div class="hc-row">
-              <span class="hc-label">Entrate mensili</span>
-              <span class="hc-val cyan">€ 1.850</span>
-            </div>
-            <div class="hc-row">
-              <span class="hc-label">Immobili gestiti</span>
-              <span class="hc-val">3 proprietà</span>
-            </div>
-            <div class="hc-row">
-              <span class="hc-label">Pagamenti ricevuti</span>
-              <span class="hc-val"><span class="hc-chip">✓ 3/3 pagato</span></span>
-            </div>
-            <div class="hc-row">
-              <span class="hc-label">Prossima scadenza</span>
-              <span class="hc-val amber">⏰ tra 5 giorni</span>
-            </div>
-            <div class="hc-row">
-              <span class="hc-label">Cedolini inviati</span>
-              <span class="hc-val green">↑ 3 questo mese</span>
-            </div>
+            <div class="hc-header">${T.dh}</div>
+            <div class="hc-row"><span class="hc-label">${T.dr1[0]}</span><span class="hc-val cyan">${T.dr1[1]}</span></div>
+            <div class="hc-row"><span class="hc-label">${T.dr2[0]}</span><span class="hc-val">${T.dr2[1]}</span></div>
+            <div class="hc-row"><span class="hc-label">${T.dr3[0]}</span><span class="hc-val"><span class="hc-chip">${T.dr3[1]}</span></span></div>
+            <div class="hc-row"><span class="hc-label">${T.dr4[0]}</span><span class="hc-val amber">${T.dr4[1]}</span></div>
+            <div class="hc-row"><span class="hc-label">${T.dr5[0]}</span><span class="hc-val green">${T.dr5[1]}</span></div>
           </div>
         </div>
       </section>
 
       <!-- STATS -->
       <div class="lp-stats anim-reveal">
-        <div class="stat-item">
-          <div class="stat-num">5 min</div>
-          <div class="stat-label">per gestire<br>un immobile</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-num">€0</div>
-          <div class="stat-label">per iniziare,<br>senza scadenze</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-num">100%</div>
-          <div class="stat-label">Made in Italy,<br>GDPR compliant</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-num">Android<br>8+</div>
-          <div class="stat-label">compatibile,<br>nessun browser</div>
-        </div>
+        <div class="stat-item"><div class="stat-num">5 min</div><div class="stat-label">${T.s1}</div></div>
+        <div class="stat-item"><div class="stat-num">€0</div><div class="stat-label">${T.s2}</div></div>
+        <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">${T.s3}</div></div>
+        <div class="stat-item"><div class="stat-num">Android<br>8+</div><div class="stat-label">${T.s4}</div></div>
       </div>
 
       <!-- PAIN POINTS -->
       <div class="lp-problems anim-reveal">
-        <div class="prob-card">
-          <div class="prob-emoji">😩</div>
-          <div class="prob-text">Stanco di gestire tutto su fogli Excel?</div>
-        </div>
-        <div class="prob-card">
-          <div class="prob-emoji">📅</div>
-          <div class="prob-text">Dimentichi le scadenze dei canoni?</div>
-        </div>
-        <div class="prob-card">
-          <div class="prob-emoji">📄</div>
-          <div class="prob-text">Perdi ore a generare cedolini a mano?</div>
-        </div>
+        <div class="prob-card"><div class="prob-emoji">😩</div><div class="prob-text">${T.p1}</div></div>
+        <div class="prob-card"><div class="prob-emoji">📅</div><div class="prob-text">${T.p2}</div></div>
+        <div class="prob-card"><div class="prob-emoji">📄</div><div class="prob-text">${T.p3}</div></div>
       </div>
 
       <!-- FEATURES -->
       <section class="lp-features anim-reveal" id="features">
-        <p class="lp-section-label">⚡ Funzionalità</p>
-        <h2 class="lp-section-title">Tutto ciò che serve.<br>Niente di superfluo.</h2>
-        <p class="lp-section-sub">RentTrack si occupa dei compiti ripetitivi al posto tuo. Tu pensi agli immobili, l'app pensa al resto.</p>
+        <p class="lp-section-label">${T.fl}</p>
+        <h2 class="lp-section-title">${T.ft}</h2>
+        <p class="lp-section-sub">${T.fs}</p>
         <div class="feat-grid">
-          <div class="feat-card">
-            <div class="feat-icon-wrap" style="background:rgba(0,200,255,.12)">📋</div>
-            <h3>Cedolini automatici</h3>
-            <p>Genera avvisi di pagamento mensili in un tap. Invia PDF agli inquilini via WhatsApp o email.</p>
-          </div>
-          <div class="feat-card">
-            <div class="feat-icon-wrap" style="background:rgba(0,212,140,.12)">💰</div>
-            <h3>Traccia i pagamenti</h3>
-            <p>Registra incassi, morosità e versamenti parziali. Storico completo per ogni inquilino.</p>
-          </div>
-          <div class="feat-card">
-            <div class="feat-icon-wrap" style="background:rgba(124,92,252,.12)">📊</div>
-            <h3>Report finanziari</h3>
-            <p>Bilancio entrate/uscite, grafici mensili ed export in CSV ed Excel con un click.</p>
-          </div>
-          <div class="feat-card">
-            <div class="feat-icon-wrap" style="background:rgba(251,191,36,.12)">📢</div>
-            <h3>Annunci con QR</h3>
-            <p>Pubblica annunci con foto, condividi link e QR Code. Annunci Pro in cima alla vetrina.</p>
-          </div>
-          <div class="feat-card">
-            <div class="feat-icon-wrap" style="background:rgba(248,113,113,.12)">🔔</div>
-            <h3>Notifiche scadenze</h3>
-            <p>L'app ti avvisa prima delle scadenze dei cedolini e dei contratti. Zero dimenticanze.</p>
-          </div>
-          <div class="feat-card">
-            <div class="feat-icon-wrap" style="background:rgba(99,102,241,.12)">📁</div>
-            <h3>Archivio documenti</h3>
-            <p>Carica contratti, ricevute e documenti degli inquilini. Sempre accessibili.</p>
-          </div>
+          <div class="feat-card"><div class="feat-icon-wrap" style="background:rgba(0,200,255,.12)">📋</div><h3>${T.f1h}</h3><p>${T.f1p}</p></div>
+          <div class="feat-card"><div class="feat-icon-wrap" style="background:rgba(0,212,140,.12)">💰</div><h3>${T.f2h}</h3><p>${T.f2p}</p></div>
+          <div class="feat-card"><div class="feat-icon-wrap" style="background:rgba(124,92,252,.12)">📊</div><h3>${T.f3h}</h3><p>${T.f3p}</p></div>
+          <div class="feat-card"><div class="feat-icon-wrap" style="background:rgba(251,191,36,.12)">📢</div><h3>${T.f4h}</h3><p>${T.f4p}</p></div>
+          <div class="feat-card"><div class="feat-icon-wrap" style="background:rgba(248,113,113,.12)">🔔</div><h3>${T.f5h}</h3><p>${T.f5p}</p></div>
+          <div class="feat-card"><div class="feat-icon-wrap" style="background:rgba(99,102,241,.12)">📁</div><h3>${T.f6h}</h3><p>${T.f6p}</p></div>
         </div>
       </section>
 
       <!-- TESTIMONIALS -->
       <section class="lp-testimonials anim-reveal">
-        <p class="lp-section-label">💬 Recensioni</p>
-        <h2 class="lp-section-title">Chi lo usa, non torna a Excel</h2>
+        <p class="lp-section-label">${T.tl}</p>
+        <h2 class="lp-section-title">${T.tt}</h2>
         <div class="testi-grid">
-          <div class="testi-card">
-            <div class="testi-stars">★★★★★</div>
-            <p class="testi-quote">"Finalmente ho smesso di usare Excel. Con RentTrack gestisco 2 appartamenti in 5 minuti al mese."</p>
-            <div>
-              <div class="testi-author">Marco R.</div>
-              <div class="testi-role">Proprietario · Torino</div>
-            </div>
-          </div>
-          <div class="testi-card">
-            <div class="testi-stars">★★★★★</div>
-            <p class="testi-quote">"I cedolini li genera da soli e li invia in un tap. Prima ci mettevo un'ora ogni mese."</p>
-            <div>
-              <div class="testi-author">Laura M.</div>
-              <div class="testi-role">Proprietaria · Milano</div>
-            </div>
-          </div>
-          <div class="testi-card">
-            <div class="testi-stars">★★★★★</div>
-            <p class="testi-quote">"Mi avvisa quando un inquilino è in ritardo. Semplice, precisa e completamente italiana."</p>
-            <div>
-              <div class="testi-author">Roberto F.</div>
-              <div class="testi-role">Proprietario · Roma</div>
-            </div>
-          </div>
+          <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-quote">"Finalmente ho smesso di usare Excel. Con RentTrack gestisco 2 appartamenti in 5 minuti al mese."</p><div><div class="testi-author">Marco R.</div><div class="testi-role">Proprietario · Torino</div></div></div>
+          <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-quote">"I cedolini li genera da soli e li invia in un tap. Prima ci mettevo un'ora ogni mese."</p><div><div class="testi-author">Laura M.</div><div class="testi-role">Proprietaria · Milano</div></div></div>
+          <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-quote">"Mi avvisa quando un inquilino è in ritardo. Semplice, precisa e completamente italiana."</p><div><div class="testi-author">Roberto F.</div><div class="testi-role">Proprietario · Roma</div></div></div>
         </div>
       </section>
 
       <!-- PRICING -->
       <section class="lp-pricing anim-reveal" id="pricing">
-        <p class="lp-section-label">💎 Prezzi</p>
-        <h2 class="lp-section-title">Gratis per sempre,<br>Pro quando vuoi</h2>
-        <p class="lp-section-sub">Inizia gratis senza limiti di tempo. Sblocca le funzioni avanzate con Pro.</p>
+        <p class="lp-section-label">${T.pl}</p>
+        <h2 class="lp-section-title">${pt}</h2>
+        <p class="lp-section-sub">${T.ps}</p>
         <div class="price-grid">
           <div class="price-card">
-            <span class="price-badge free">GRATUITO</span>
+            <span class="price-badge free">${T.fb}</span>
             <div class="price-name">Free</div>
-            <div class="price-amount">€0<span>/sempre</span></div>
+            <div class="price-amount">${T.ff}</div>
             <div class="price-features">
-              <div class="pf-item pf-yes"><span class="pf-check">✓</span> Fino a 3 immobili</div>
-              <div class="pf-item pf-yes"><span class="pf-check">✓</span> Gestione inquilini e cedolini</div>
-              <div class="pf-item pf-yes"><span class="pf-check">✓</span> Annunci con QR Code</div>
-              <div class="pf-item"><span class="pf-x">✗</span> Invio avvisi al locatario</div>
-              <div class="pf-item"><span class="pf-x">✗</span> Report finanziari completi</div>
-              <div class="pf-item"><span class="pf-x">✗</span> Export CSV/Excel</div>
-              <div class="pf-item"><span class="pf-x">✗</span> Archivio documenti</div>
+              <div class="pf-item pf-yes"><span class="pf-check">✓</span> ${T.ff1}</div>
+              <div class="pf-item pf-yes"><span class="pf-check">✓</span> ${T.ff2}</div>
+              <div class="pf-item pf-yes"><span class="pf-check">✓</span> ${T.ff3}</div>
+              <div class="pf-item"><span class="pf-x">✗</span> ${T.fn1}</div>
+              <div class="pf-item"><span class="pf-x">✗</span> ${T.fn2}</div>
+              <div class="pf-item"><span class="pf-x">✗</span> ${T.fn3}</div>
+              <div class="pf-item"><span class="pf-x">✗</span> ${T.fn4}</div>
             </div>
           </div>
           <div class="price-card pro">
@@ -757,78 +919,58 @@ function showLanding() {
             <div class="price-name" style="color:var(--cyan)">Pro</div>
             <div class="price-options">
               <div class="price-option annual">
-                <div class="po-top">
-                  <span class="po-label">Annuale</span>
-                  <span class="po-save">🏆 Risparmia 33%</span>
-                </div>
-                <div class="po-price" style="background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">€39,99<span style="-webkit-text-fill-color:var(--muted)">/anno</span></div>
-                <div class="po-sub">≈ €3,33/mese · 7 giorni gratis</div>
+                <div class="po-top"><span class="po-label">${T.pya}</span><span class="po-save">${T.ps_}</span></div>
+                <div class="po-price" style="background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">${T.pyp}</div>
+                <div class="po-sub">${T.pys}</div>
               </div>
               <div class="price-option monthly">
-                <div class="po-top">
-                  <span class="po-label">Mensile</span>
-                </div>
-                <div class="po-price">€4,99<span>/mese</span></div>
-                <div class="po-sub">Disdici quando vuoi</div>
+                <div class="po-top"><span class="po-label">${T.pmo}</span></div>
+                <div class="po-price">${T.pmp}</div>
+                <div class="po-sub">${T.pms}</div>
               </div>
             </div>
             <div class="price-features">
-              <div class="pf-item pf-yes"><span class="pf-check">✓</span> Immobili illimitati</div>
-              <div class="pf-item pf-yes"><span class="pf-check">✓</span> Invio avvisi al locatario</div>
-              <div class="pf-item pf-yes"><span class="pf-check">✓</span> Report finanziari completi</div>
-              <div class="pf-item pf-yes"><span class="pf-check">✓</span> Export CSV &amp; Excel</div>
-              <div class="pf-item pf-yes"><span class="pf-check">✓</span> Archivio documenti</div>
-              <div class="pf-item pf-yes"><span class="pf-check">✓</span> ⭐ Annunci in cima alla vetrina</div>
-              <div class="pf-item pf-yes"><span class="pf-check">✓</span> QR e link senza branding</div>
+              <div class="pf-item pf-yes"><span class="pf-check">✓</span> ${T.pf1}</div>
+              <div class="pf-item pf-yes"><span class="pf-check">✓</span> ${T.pf2}</div>
+              <div class="pf-item pf-yes"><span class="pf-check">✓</span> ${T.pf3}</div>
+              <div class="pf-item pf-yes"><span class="pf-check">✓</span> ${T.pf4}</div>
+              <div class="pf-item pf-yes"><span class="pf-check">✓</span> ${T.pf5}</div>
+              <div class="pf-item pf-yes"><span class="pf-check">✓</span> ${T.pf6}</div>
+              <div class="pf-item pf-yes"><span class="pf-check">✓</span> ${T.pf7}</div>
             </div>
           </div>
         </div>
-        <p class="price-anchor">💳 Pagamento sicuro via Google Play · <strong>Nessun addebito oggi</strong> · Disdici quando vuoi</p>
+        <p class="price-anchor">${T.pn}</p>
       </section>
 
       <!-- FAQ -->
       <section class="lp-faq anim-reveal">
-        <p class="lp-section-label">❓ FAQ</p>
-        <h2 class="lp-section-title">Hai qualche dubbio?</h2>
+        <p class="lp-section-label">${T.fal}</p>
+        <h2 class="lp-section-title">${T.fat}</h2>
         <div class="faq-list">
-          <div class="faq-item" onclick="toggleFaq(this)">
-            <div class="faq-q"><span>È davvero gratis?</span><span class="faq-arrow">+</span></div>
-            <div class="faq-a"><p class="faq-a-inner">Sì, la versione Free è completamente gratuita e senza limiti di tempo. Puoi gestire fino a 3 immobili senza pagare nulla. Il piano Pro aggiunge funzionalità avanzate ed è opzionale.</p></div>
-          </div>
-          <div class="faq-item" onclick="toggleFaq(this)">
-            <div class="faq-q"><span>I miei dati sono al sicuro?</span><span class="faq-arrow">+</span></div>
-            <div class="faq-a"><p class="faq-a-inner">Assolutamente. I dati sono cifrati e conservati su server europei (GDPR-compliant). Non condividiamo nulla con terze parti. Puoi eliminare il tuo account in qualsiasi momento.</p></div>
-          </div>
-          <div class="faq-item" onclick="toggleFaq(this)">
-            <div class="faq-q"><span>Posso provare Pro prima di acquistare?</span><span class="faq-arrow">+</span></div>
-            <div class="faq-a"><p class="faq-a-inner">Sì! Ogni nuovo abbonamento Pro include 7 giorni di prova gratuita. Puoi disdire prima della scadenza senza alcun addebito. Il pagamento è gestito da Google Play.</p></div>
-          </div>
-          <div class="faq-item" onclick="toggleFaq(this)">
-            <div class="faq-q"><span>Funziona solo su Android?</span><span class="faq-arrow">+</span></div>
-            <div class="faq-a"><p class="faq-a-inner">Al momento RentTrack è disponibile solo su Android (minimo Android 8.0). Gli annunci sono visitabili da qualsiasi browser tramite link o QR Code.</p></div>
-          </div>
+          <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q"><span>${T.q1}</span><span class="faq-arrow">+</span></div><div class="faq-a"><p class="faq-a-inner">${T.a1}</p></div></div>
+          <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q"><span>${T.q2}</span><span class="faq-arrow">+</span></div><div class="faq-a"><p class="faq-a-inner">${T.a2}</p></div></div>
+          <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q"><span>${T.q3}</span><span class="faq-arrow">+</span></div><div class="faq-a"><p class="faq-a-inner">${T.a3}</p></div></div>
+          <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q"><span>${T.q4}</span><span class="faq-arrow">+</span></div><div class="faq-a"><p class="faq-a-inner">${T.a4}</p></div></div>
         </div>
       </section>
 
       <!-- FINAL CTA -->
       <section class="lp-final-cta anim-reveal">
-        <a class="lp-btn-primary" href="${PLAY_URL}" target="_blank">
-          <span>📲</span> Scarica gratis su Google Play
-        </a>
+        <a class="lp-btn-primary" href="${PLAY_URL}" target="_blank"><span>📲</span> ${T.cta}</a>
       </section>
 
       <!-- FOOTER -->
       <footer class="lp-footer">
         <div class="lp-footer-links">
-          <a href="/privacy">Privacy Policy</a>
-          <a href="mailto:support@renttrack.it">Supporto</a>
+          <a href="/privacy.html">Privacy Policy</a>
+          <a href="mailto:support@renttrack.it">${T.sup}</a>
           <a href="${PLAY_URL}" target="_blank">Google Play</a>
         </div>
-        © 2025 RentTrack · Tutti i diritti riservati
+        ${T.copy}
       </footer>
     </div>`;
 
-  // Scroll animations
   const observer = new IntersectionObserver(entries => {
     entries.forEach(e => { if(e.isIntersecting) e.target.classList.add("visible"); });
   }, { threshold: 0.1 });

@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta name="theme-color" content="#0A1628"/>
-<meta name="description" content="Privacy Policy di RentTrack - Gestione Affitti"/>
+<meta name="description" content="Privacy Policy — RentTrack"/>
 <title>Privacy Policy — RentTrack</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
@@ -13,28 +13,26 @@
 body{font-family:'Inter',sans-serif;background:#0A1628;color:#CBD5E1;min-height:100vh;line-height:1.7}
 a{color:#67E8F9;text-decoration:none}
 a:hover{text-decoration:underline}
-
-header{background:linear-gradient(135deg,#0D1B2A,#112240);border-bottom:1px solid rgba(103,232,249,0.1);padding:20px 24px;display:flex;align-items:center;gap:12px}
-.header-icon{font-size:28px}
-.header-brand{font-size:20px;font-weight:900;background:linear-gradient(135deg,#67E8F9,#818CF8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.header-sub{color:#64748B;font-size:13px}
-
+header{background:linear-gradient(135deg,#0D1B2A,#112240);border-bottom:1px solid rgba(103,232,249,0.1);padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.header-left{display:flex;align-items:center;gap:12px}
+.header-icon{font-size:26px}
+.header-brand{font-size:19px;font-weight:900;background:linear-gradient(135deg,#67E8F9,#818CF8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.header-sub{color:#64748B;font-size:12px}
+.lang-selector{display:flex;gap:4px;flex-wrap:wrap}
+.lang-btn{background:transparent;border:1px solid transparent;border-radius:6px;padding:4px 8px;font-size:11px;cursor:pointer;color:#64748B;transition:all 0.2s;font-family:'Inter',sans-serif;font-weight:600;letter-spacing:.3px}
+.lang-btn:hover{background:rgba(255,255,255,.07);color:#94A3B8}
+.lang-btn.active{background:rgba(103,232,249,.12);border-color:rgba(103,232,249,.35);color:#F0F6FF}
 main{max-width:680px;margin:0 auto;padding:40px 24px 80px}
-
 h1{font-size:26px;font-weight:900;color:#F1F5F9;margin-bottom:6px}
 .last-updated{color:#475569;font-size:13px;margin-bottom:36px}
-
 h2{font-size:16px;font-weight:700;color:#67E8F9;margin:32px 0 10px;display:flex;align-items:center;gap:8px}
 p{color:#94A3B8;font-size:15px;margin-bottom:12px}
 ul{color:#94A3B8;font-size:15px;padding-left:20px;margin-bottom:12px}
 ul li{margin-bottom:6px}
-
 .card{background:#112240;border:1px solid rgba(103,232,249,0.1);border-radius:16px;padding:20px;margin-bottom:12px}
-
 .contact-box{background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.25);border-radius:16px;padding:20px;margin-top:32px;text-align:center}
 .contact-box p{color:#A5B4FC;margin-bottom:8px}
 .contact-box a{font-weight:700;font-size:16px;color:#67E8F9}
-
 footer{text-align:center;padding:24px;color:#334155;font-size:12px;border-top:1px solid rgba(103,232,249,0.06)}
 footer a{color:#475569}
 </style>
@@ -42,75 +40,243 @@ footer a{color:#475569}
 <body>
 
 <header>
-  <div class="header-icon">🏠</div>
-  <div>
-    <div class="header-brand">RentTrack</div>
-    <div class="header-sub">Gestione Affitti</div>
+  <div class="header-left">
+    <div class="header-icon">🏠</div>
+    <div>
+      <div class="header-brand">RentTrack</div>
+      <div class="header-sub" id="header-sub">Gestione Affitti</div>
+    </div>
   </div>
+  <div class="lang-selector" id="lang-sel"></div>
 </header>
 
-<main>
-  <h1>Privacy Policy</h1>
-  <p class="last-updated">Ultimo aggiornamento: maggio 2025</p>
+<main id="main-content"></main>
 
-  <p>La presente Privacy Policy descrive come <strong>RentTrack - Gestione Affitti</strong> raccoglie, utilizza e protegge i dati personali degli utenti, in conformità al Regolamento Europeo sulla Protezione dei Dati (GDPR - Reg. UE 2016/679).</p>
+<footer id="footer-content"></footer>
 
-  <h2>👤 Titolare del trattamento</h2>
-  <div class="card">
-    <p><strong>Gianluca Delfini</strong><br/>
-    Email: <a href="mailto:support@renttrack.it">support@renttrack.it</a><br/>
-    Sito web: <a href="https://renttrack.it">renttrack.it</a></p>
-  </div>
+<script>
+const PP = {
+  it:{
+    sub:"Gestione Affitti",
+    title:"Informativa sulla Privacy",
+    updated:"Ultimo aggiornamento: luglio 2025",
+    intro:"La presente Privacy Policy descrive come <strong>RentTrack - Gestione Affitti</strong> raccoglie, utilizza e protegge i dati personali degli utenti, in conformità al Regolamento Europeo sulla Protezione dei Dati (GDPR - Reg. UE 2016/679).",
+    s1:"👤 Titolare del trattamento",
+    s1c:"<strong>Gianluca Delfini</strong><br/>Email: <a href='mailto:support@renttrack.it'>support@renttrack.it</a><br/>Sito web: <a href='https://renttrack.it'>renttrack.it</a>",
+    s2:"📋 Dati raccolti",
+    s2p:"L'app raccoglie le seguenti categorie di dati:",
+    s2l:["<strong>Dati di account</strong>: indirizzo email e password (cifrata) per l'autenticazione","<strong>Dati sugli immobili</strong>: informazioni sulle proprietà gestite (nome, indirizzo, canone)","<strong>Dati sugli inquilini</strong>: nome, recapiti, storico pagamenti inseriti dall'utente","<strong>Annunci pubblicati</strong>: informazioni visibili pubblicamente se l'utente sceglie di pubblicare un annuncio","<strong>Dati di utilizzo</strong>: log tecnici anonimi per il funzionamento del servizio"],
+    s3:"🎯 Finalità del trattamento",
+    s3p:"I dati vengono utilizzati esclusivamente per:",
+    s3l:["Fornire il servizio di gestione affitti","Autenticare l'utente in modo sicuro","Pubblicare annunci immobiliari su richiesta dell'utente","Inviare notifiche relative al proprio account"],
+    s4:"🔒 Conservazione e sicurezza",
+    s4p1:"I dati sono conservati su <strong>Supabase</strong> (infrastruttura cloud europea), protetti con cifratura TLS in transito e a riposo. L'accesso è limitato al solo utente autenticato tramite token JWT.",
+    s4p2:"I dati vengono conservati per tutta la durata dell'utilizzo del servizio e cancellati su richiesta dell'utente.",
+    s5:"🌍 Trasferimento dati",
+    s5p:"I dati possono essere trattati su server situati nell'Unione Europea. Non vengono ceduti a terze parti per finalità commerciali.",
+    s6:"✅ Diritti dell'utente",
+    s6p:"In base al GDPR, l'utente ha diritto a:",
+    s6l:["Accedere ai propri dati personali","Rettificare dati inesatti","Richiedere la cancellazione dei dati (\"diritto all'oblio\")","Opporsi al trattamento","Portabilità dei dati"],
+    s6e:"Per esercitare questi diritti contattare: <a href='mailto:support@renttrack.it'>support@renttrack.it</a>",
+    s7:"🔔 Modifiche alla Privacy Policy",
+    s7p:"Il Titolare si riserva il diritto di modificare la presente policy. Le modifiche saranno comunicate tramite aggiornamento della data in cima a questa pagina.",
+    cq:"Per qualsiasi domanda sulla privacy:",
+    back:"← Torna a RentTrack",
+    copy:"© 2025 RentTrack - Gestione Affitti"
+  },
+  en:{
+    sub:"Rental Management",
+    title:"Privacy Policy",
+    updated:"Last updated: July 2025",
+    intro:"This Privacy Policy describes how <strong>RentTrack - Rental Management</strong> collects, uses and protects users' personal data, in compliance with the European General Data Protection Regulation (GDPR - EU Reg. 2016/679).",
+    s1:"👤 Data Controller",
+    s1c:"<strong>Gianluca Delfini</strong><br/>Email: <a href='mailto:support@renttrack.it'>support@renttrack.it</a><br/>Website: <a href='https://renttrack.it'>renttrack.it</a>",
+    s2:"📋 Data We Collect",
+    s2p:"The app collects the following categories of data:",
+    s2l:["<strong>Account data</strong>: email address and password (encrypted) for authentication","<strong>Property data</strong>: information about managed properties (name, address, rent)","<strong>Tenant data</strong>: name, contact details, payment history entered by the user","<strong>Published listings</strong>: publicly visible information if the user chooses to publish a listing","<strong>Usage data</strong>: anonymous technical logs for service operation"],
+    s3:"🎯 Purpose of Processing",
+    s3p:"Data is used exclusively to:",
+    s3l:["Provide the rental management service","Authenticate users securely","Publish property listings at the user's request","Send account-related notifications"],
+    s4:"🔒 Storage and Security",
+    s4p1:"Data is stored on <strong>Supabase</strong> (European cloud infrastructure), protected with TLS encryption in transit and at rest. Access is limited to the authenticated user via JWT token.",
+    s4p2:"Data is retained for the duration of the service and deleted upon user request.",
+    s5:"🌍 Data Transfer",
+    s5p:"Data may be processed on servers located within the European Union. It is never shared with third parties for commercial purposes.",
+    s6:"✅ User Rights",
+    s6p:"Under GDPR, users have the right to:",
+    s6l:["Access their personal data","Rectify inaccurate data","Request data deletion (\"right to be forgotten\")","Object to processing","Data portability"],
+    s6e:"To exercise these rights contact: <a href='mailto:support@renttrack.it'>support@renttrack.it</a>",
+    s7:"🔔 Changes to This Policy",
+    s7p:"We reserve the right to modify this policy. Changes will be communicated by updating the date at the top of this page.",
+    cq:"For any privacy questions:",
+    back:"← Back to RentTrack",
+    copy:"© 2025 RentTrack - Rental Management"
+  },
+  fr:{
+    sub:"Gestion Locative",
+    title:"Politique de Confidentialité",
+    updated:"Dernière mise à jour : juillet 2025",
+    intro:"Cette Politique de Confidentialité décrit comment <strong>RentTrack - Gestion Locative</strong> collecte, utilise et protège les données personnelles des utilisateurs, conformément au Règlement Général sur la Protection des Données (RGPD - Rég. UE 2016/679).",
+    s1:"👤 Responsable du traitement",
+    s1c:"<strong>Gianluca Delfini</strong><br/>Email : <a href='mailto:support@renttrack.it'>support@renttrack.it</a><br/>Site web : <a href='https://renttrack.it'>renttrack.it</a>",
+    s2:"📋 Données collectées",
+    s2p:"L'application collecte les catégories de données suivantes :",
+    s2l:["<strong>Données de compte</strong> : adresse email et mot de passe (chiffré) pour l'authentification","<strong>Données immobilières</strong> : informations sur les biens gérés (nom, adresse, loyer)","<strong>Données des locataires</strong> : nom, coordonnées, historique des paiements saisis par l'utilisateur","<strong>Annonces publiées</strong> : informations publiques si l'utilisateur choisit de publier une annonce","<strong>Données d'utilisation</strong> : journaux techniques anonymes pour le fonctionnement du service"],
+    s3:"🎯 Finalités du traitement",
+    s3p:"Les données sont utilisées exclusivement pour :",
+    s3l:["Fournir le service de gestion locative","Authentifier l'utilisateur de manière sécurisée","Publier des annonces immobilières à la demande de l'utilisateur","Envoyer des notifications liées au compte"],
+    s4:"🔒 Conservation et sécurité",
+    s4p1:"Les données sont stockées sur <strong>Supabase</strong> (infrastructure cloud européenne), protégées par chiffrement TLS en transit et au repos. L'accès est limité à l'utilisateur authentifié via token JWT.",
+    s4p2:"Les données sont conservées pendant toute la durée d'utilisation du service et supprimées sur demande de l'utilisateur.",
+    s5:"🌍 Transfert de données",
+    s5p:"Les données peuvent être traitées sur des serveurs situés dans l'Union Européenne. Elles ne sont jamais cédées à des tiers à des fins commerciales.",
+    s6:"✅ Droits de l'utilisateur",
+    s6p:"En vertu du RGPD, l'utilisateur a le droit de :",
+    s6l:["Accéder à ses données personnelles","Rectifier des données inexactes","Demander la suppression des données (\"droit à l'oubli\")","S'opposer au traitement","Portabilité des données"],
+    s6e:"Pour exercer ces droits, contactez : <a href='mailto:support@renttrack.it'>support@renttrack.it</a>",
+    s7:"🔔 Modifications de la Politique",
+    s7p:"Nous nous réservons le droit de modifier cette politique. Les modifications seront communiquées en mettant à jour la date en haut de cette page.",
+    cq:"Pour toute question sur la confidentialité :",
+    back:"← Retour à RentTrack",
+    copy:"© 2025 RentTrack - Gestion Locative"
+  },
+  es:{
+    sub:"Gestión de Alquileres",
+    title:"Política de Privacidad",
+    updated:"Última actualización: julio 2025",
+    intro:"Esta Política de Privacidad describe cómo <strong>RentTrack - Gestión de Alquileres</strong> recopila, utiliza y protege los datos personales de los usuarios, de conformidad con el Reglamento General de Protección de Datos (RGPD - Reg. UE 2016/679).",
+    s1:"👤 Responsable del tratamiento",
+    s1c:"<strong>Gianluca Delfini</strong><br/>Email: <a href='mailto:support@renttrack.it'>support@renttrack.it</a><br/>Sitio web: <a href='https://renttrack.it'>renttrack.it</a>",
+    s2:"📋 Datos que recopilamos",
+    s2p:"La app recopila las siguientes categorías de datos:",
+    s2l:["<strong>Datos de cuenta</strong>: dirección de email y contraseña (cifrada) para la autenticación","<strong>Datos de inmuebles</strong>: información sobre las propiedades gestionadas (nombre, dirección, alquiler)","<strong>Datos de inquilinos</strong>: nombre, datos de contacto, historial de pagos introducidos por el usuario","<strong>Anuncios publicados</strong>: información visible públicamente si el usuario elige publicar un anuncio","<strong>Datos de uso</strong>: registros técnicos anónimos para el funcionamiento del servicio"],
+    s3:"🎯 Finalidad del tratamiento",
+    s3p:"Los datos se utilizan exclusivamente para:",
+    s3l:["Proporcionar el servicio de gestión de alquileres","Autenticar al usuario de forma segura","Publicar anuncios inmobiliarios a solicitud del usuario","Enviar notificaciones relacionadas con la cuenta"],
+    s4:"🔒 Almacenamiento y seguridad",
+    s4p1:"Los datos se almacenan en <strong>Supabase</strong> (infraestructura cloud europea), protegidos con cifrado TLS en tránsito y en reposo. El acceso está limitado al usuario autenticado mediante token JWT.",
+    s4p2:"Los datos se conservan durante todo el período de uso del servicio y se eliminan a petición del usuario.",
+    s5:"🌍 Transferencia de datos",
+    s5p:"Los datos pueden tratarse en servidores ubicados en la Unión Europea. No se ceden a terceros con fines comerciales.",
+    s6:"✅ Derechos del usuario",
+    s6p:"En virtud del RGPD, el usuario tiene derecho a:",
+    s6l:["Acceder a sus datos personales","Rectificar datos inexactos","Solicitar la eliminación de datos (\"derecho al olvido\")","Oponerse al tratamiento","Portabilidad de datos"],
+    s6e:"Para ejercer estos derechos, contacte: <a href='mailto:support@renttrack.it'>support@renttrack.it</a>",
+    s7:"🔔 Cambios en la Política",
+    s7p:"Nos reservamos el derecho de modificar esta política. Los cambios se comunicarán actualizando la fecha en la parte superior de esta página.",
+    cq:"Para cualquier pregunta sobre privacidad:",
+    back:"← Volver a RentTrack",
+    copy:"© 2025 RentTrack - Gestión de Alquileres"
+  },
+  pt:{
+    sub:"Gestão de Arrendamentos",
+    title:"Política de Privacidade",
+    updated:"Última atualização: julho de 2025",
+    intro:"Esta Política de Privacidade descreve como o <strong>RentTrack - Gestão de Arrendamentos</strong> recolhe, utiliza e protege os dados pessoais dos utilizadores, em conformidade com o Regulamento Geral sobre a Proteção de Dados (RGPD - Reg. UE 2016/679).",
+    s1:"👤 Responsável pelo tratamento",
+    s1c:"<strong>Gianluca Delfini</strong><br/>Email: <a href='mailto:support@renttrack.it'>support@renttrack.it</a><br/>Website: <a href='https://renttrack.it'>renttrack.it</a>",
+    s2:"📋 Dados recolhidos",
+    s2p:"A app recolhe as seguintes categorias de dados:",
+    s2l:["<strong>Dados de conta</strong>: endereço de email e palavra-passe (cifrada) para autenticação","<strong>Dados de imóveis</strong>: informações sobre os imóveis geridos (nome, morada, renda)","<strong>Dados de inquilinos</strong>: nome, contactos, histórico de pagamentos inseridos pelo utilizador","<strong>Anúncios publicados</strong>: informações visíveis publicamente se o utilizador optar por publicar um anúncio","<strong>Dados de utilização</strong>: registos técnicos anónimos para o funcionamento do serviço"],
+    s3:"🎯 Finalidade do tratamento",
+    s3p:"Os dados são utilizados exclusivamente para:",
+    s3l:["Fornecer o serviço de gestão de arrendamentos","Autenticar o utilizador de forma segura","Publicar anúncios imobiliários a pedido do utilizador","Enviar notificações relacionadas com a conta"],
+    s4:"🔒 Armazenamento e segurança",
+    s4p1:"Os dados são armazenados no <strong>Supabase</strong> (infraestrutura cloud europeia), protegidos com encriptação TLS em trânsito e em repouso. O acesso é limitado ao utilizador autenticado via token JWT.",
+    s4p2:"Os dados são conservados durante todo o período de utilização do serviço e eliminados a pedido do utilizador.",
+    s5:"🌍 Transferência de dados",
+    s5p:"Os dados podem ser tratados em servidores localizados na União Europeia. Não são cedidos a terceiros para fins comerciais.",
+    s6:"✅ Direitos do utilizador",
+    s6p:"Ao abrigo do RGPD, o utilizador tem direito a:",
+    s6l:["Aceder aos seus dados pessoais","Retificar dados inexatos","Solicitar a eliminação de dados (\"direito ao esquecimento\")","Opor-se ao tratamento","Portabilidade dos dados"],
+    s6e:"Para exercer estes direitos, contacte: <a href='mailto:support@renttrack.it'>support@renttrack.it</a>",
+    s7:"🔔 Alterações à Política",
+    s7p:"Reservamo-nos o direito de modificar esta política. As alterações serão comunicadas através da atualização da data no topo desta página.",
+    cq:"Para qualquer questão sobre privacidade:",
+    back:"← Voltar ao RentTrack",
+    copy:"© 2025 RentTrack - Gestão de Arrendamentos"
+  },
+  de:{
+    sub:"Mietverwaltung",
+    title:"Datenschutzerklärung",
+    updated:"Zuletzt aktualisiert: Juli 2025",
+    intro:"Diese Datenschutzerklärung beschreibt, wie <strong>RentTrack - Mietverwaltung</strong> personenbezogene Daten der Nutzer erhebt, verwendet und schützt, in Übereinstimmung mit der Datenschutz-Grundverordnung (DSGVO - EU-Verordnung 2016/679).",
+    s1:"👤 Verantwortlicher",
+    s1c:"<strong>Gianluca Delfini</strong><br/>E-Mail: <a href='mailto:support@renttrack.it'>support@renttrack.it</a><br/>Website: <a href='https://renttrack.it'>renttrack.it</a>",
+    s2:"📋 Erhobene Daten",
+    s2p:"Die App erhebt folgende Datenkategorien:",
+    s2l:["<strong>Kontodaten</strong>: E-Mail-Adresse und Passwort (verschlüsselt) zur Authentifizierung","<strong>Objektdaten</strong>: Informationen zu verwalteten Immobilien (Name, Adresse, Miete)","<strong>Mieterdaten</strong>: Name, Kontaktdaten, vom Nutzer eingetragener Zahlungsverlauf","<strong>Veröffentlichte Inserate</strong>: öffentlich sichtbare Informationen, wenn der Nutzer ein Inserat veröffentlicht","<strong>Nutzungsdaten</strong>: anonyme technische Protokolle für den Dienstbetrieb"],
+    s3:"🎯 Zweck der Verarbeitung",
+    s3p:"Daten werden ausschließlich verwendet für:",
+    s3l:["Bereitstellung des Mietverwaltungsdienstes","Sichere Authentifizierung des Nutzers","Veröffentlichung von Immobilieneraten auf Nutzerwunsch","Versand kontobezogener Benachrichtigungen"],
+    s4:"🔒 Speicherung und Sicherheit",
+    s4p1:"Daten werden auf <strong>Supabase</strong> (europäische Cloud-Infrastruktur) gespeichert, geschützt durch TLS-Verschlüsselung bei Übertragung und Speicherung. Der Zugriff ist auf den authentifizierten Nutzer via JWT-Token beschränkt.",
+    s4p2:"Daten werden für die gesamte Nutzungsdauer aufbewahrt und auf Anfrage des Nutzers gelöscht.",
+    s5:"🌍 Datenübermittlung",
+    s5p:"Daten können auf Servern innerhalb der Europäischen Union verarbeitet werden. Sie werden nicht zu kommerziellen Zwecken an Dritte weitergegeben.",
+    s6:"✅ Nutzerrechte",
+    s6p:"Gemäß DSGVO hat der Nutzer das Recht auf:",
+    s6l:["Auskunft über seine personenbezogenen Daten","Berichtigung unrichtiger Daten","Löschung der Daten (\"Recht auf Vergessenwerden\")","Widerspruch gegen die Verarbeitung","Datenübertragbarkeit"],
+    s6e:"Zur Ausübung dieser Rechte kontaktieren Sie: <a href='mailto:support@renttrack.it'>support@renttrack.it</a>",
+    s7:"🔔 Änderungen dieser Erklärung",
+    s7p:"Wir behalten uns das Recht vor, diese Erklärung zu ändern. Änderungen werden durch Aktualisierung des Datums oben auf dieser Seite mitgeteilt.",
+    cq:"Bei Datenschutzfragen:",
+    back:"← Zurück zu RentTrack",
+    copy:"© 2025 RentTrack - Mietverwaltung"
+  }
+};
 
-  <h2>📋 Dati raccolti</h2>
-  <p>L'app raccoglie le seguenti categorie di dati:</p>
-  <ul>
-    <li><strong>Dati di account</strong>: indirizzo email e password (cifrata) per l'autenticazione</li>
-    <li><strong>Dati sugli immobili</strong>: informazioni sulle proprietà gestite (nome, indirizzo, canone)</li>
-    <li><strong>Dati sugli inquilini</strong>: nome, recapiti, storico pagamenti inseriti dall'utente</li>
-    <li><strong>Annunci pubblicati</strong>: informazioni visibili pubblicamente se l'utente sceglie di pubblicare un annuncio</li>
-    <li><strong>Dati di utilizzo</strong>: log tecnici anonimi per il funzionamento del servizio</li>
-  </ul>
+let lang = localStorage.getItem("renttrack_lang") || navigator.language.slice(0,2).toLowerCase();
+if (!PP[lang]) lang = "it";
+document.documentElement.lang = lang;
 
-  <h2>🎯 Finalità del trattamento</h2>
-  <p>I dati vengono utilizzati esclusivamente per:</p>
-  <ul>
-    <li>Fornire il servizio di gestione affitti</li>
-    <li>Autenticare l'utente in modo sicuro</li>
-    <li>Pubblicare annunci immobiliari su richiesta dell'utente</li>
-    <li>Inviare notifiche relative al proprio account</li>
-  </ul>
+function setLang(l){
+  lang = l;
+  localStorage.setItem("renttrack_lang", l);
+  document.documentElement.lang = l;
+  render();
+}
 
-  <h2>🔒 Conservazione e sicurezza</h2>
-  <p>I dati sono conservati su <strong>Supabase</strong> (infrastruttura cloud europea), protetti con cifratura TLS in transito e a riposo. L'accesso è limitato al solo utente autenticato tramite token JWT.</p>
-  <p>I dati vengono conservati per tutta la durata dell'utilizzo del servizio e cancellati su richiesta dell'utente.</p>
+function renderSel(){
+  const ls=[{c:"it",f:"🇮🇹"},{c:"en",f:"🇬🇧"},{c:"fr",f:"🇫🇷"},{c:"es",f:"🇪🇸"},{c:"pt",f:"🇵🇹"},{c:"de",f:"🇩🇪"}];
+  document.getElementById("lang-sel").innerHTML = ls.map(l=>`<button class="lang-btn${l.c===lang?' active':''}" onclick="setLang('${l.c}')">${l.f} ${l.c.toUpperCase()}</button>`).join("");
+}
 
-  <h2>🌍 Trasferimento dati</h2>
-  <p>I dati possono essere trattati su server situati nell'Unione Europea. Non vengono ceduti a terze parti per finalità commerciali.</p>
+function render(){
+  const T = PP[lang] || PP.it;
+  document.getElementById("header-sub").textContent = T.sub;
+  document.getElementById("main-content").innerHTML = `
+    <h1>${T.title}</h1>
+    <p class="last-updated">${T.updated}</p>
+    <p>${T.intro}</p>
+    <h2>${T.s1}</h2>
+    <div class="card"><p>${T.s1c}</p></div>
+    <h2>${T.s2}</h2>
+    <p>${T.s2p}</p>
+    <ul>${T.s2l.map(i=>`<li>${i}</li>`).join("")}</ul>
+    <h2>${T.s3}</h2>
+    <p>${T.s3p}</p>
+    <ul>${T.s3l.map(i=>`<li>${i}</li>`).join("")}</ul>
+    <h2>${T.s4}</h2>
+    <p>${T.s4p1}</p>
+    <p>${T.s4p2}</p>
+    <h2>${T.s5}</h2>
+    <p>${T.s5p}</p>
+    <h2>${T.s6}</h2>
+    <p>${T.s6p}</p>
+    <ul>${T.s6l.map(i=>`<li>${i}</li>`).join("")}</ul>
+    <p>${T.s6e}</p>
+    <h2>${T.s7}</h2>
+    <p>${T.s7p}</p>
+    <div class="contact-box"><p>${T.cq}</p><a href="mailto:support@renttrack.it">support@renttrack.it</a></div>
+  `;
+  document.getElementById("footer-content").innerHTML = `
+    <a href="https://renttrack.it">${T.back}</a> &nbsp;·&nbsp; ${T.copy}
+  `;
+  renderSel();
+}
 
-  <h2>✅ Diritti dell'utente</h2>
-  <p>In base al GDPR, l'utente ha diritto a:</p>
-  <ul>
-    <li>Accedere ai propri dati personali</li>
-    <li>Rettificare dati inesatti</li>
-    <li>Richiedere la cancellazione dei dati ("diritto all'oblio")</li>
-    <li>Opporsi al trattamento</li>
-    <li>Portabilità dei dati</li>
-  </ul>
-  <p>Per esercitare questi diritti contattare: <a href="mailto:support@renttrack.it">support@renttrack.it</a></p>
-
-  <h2>🔔 Modifiche alla Privacy Policy</h2>
-  <p>Il Titolare si riserva il diritto di modificare la presente policy. Le modifiche saranno comunicate tramite aggiornamento della data in cima a questa pagina.</p>
-
-  <div class="contact-box">
-    <p>Per qualsiasi domanda sulla privacy:</p>
-    <a href="mailto:support@renttrack.it">support@renttrack.it</a>
-  </div>
-</main>
-
-<footer>
-  <a href="https://renttrack.it">← Torna a RentTrack</a> &nbsp;·&nbsp; © 2025 RentTrack - Gestione Affitti
-</footer>
-
+render();
+</script>
 </body>
 </html>
