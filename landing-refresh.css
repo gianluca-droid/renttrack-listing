@@ -1,0 +1,75 @@
+/* Colori condivisi con la PWA. I link ?id= e ?showcase= conservano il proprio layout. */
+body:has(.landing){background:#f5f7f3}
+.landing{--bg:#f5f7f3;--surface:#fff;--card:#fff;--border:#dce5dc;--cyan:#126c60;--cyan-soft:#286d59;--purple:#57764e;--green:#277347;--text:#24352d;--muted:#627269;--sub:#54675b;background:var(--bg);color:var(--text)}
+.landing .bg-orbs,.landing .bg-grid{display:none}
+.landing .lp-nav{max-width:1100px;background:#fffffff2;border-color:#e0e7dd;gap:20px;padding:16px 28px;border-radius:0 0 18px 18px}
+.landing .lp-logo-name{font-size:21px}.landing .lp-logo-mark{box-shadow:none}
+.landing .lp-nav-cta{background:#126c60;color:white;box-shadow:none;font-size:14px;padding:11px 17px}
+.landing .lp-nav-cta:hover{background:#0c554c;box-shadow:none;transform:none}
+.landing .lang-selector{justify-content:center;gap:3px}
+.landing .lang-btn{font-size:13px;min-height:38px;padding:8px;color:#5f7265}
+.landing .lang-btn:hover{background:#eaf2e6;color:#325f3d}
+.landing .lang-btn.active{background:#e5f1e4;border-color:#bfd6b8;color:#356b40}
+.landing .lp-hero{max-width:980px;padding:58px 28px 38px}
+.landing .lp-badge{background:#e9f2e6;border-color:#d0e1c9;color:#4c7650;font-size:14px;margin-bottom:24px;animation:none}
+.landing .lp-headline{font-size:clamp(36px,6vw,62px);font-weight:750;letter-spacing:-2.3px;line-height:1.12;animation:none}
+.landing .lp-headline-accent{background:none;-webkit-text-fill-color:var(--cyan);color:var(--cyan)}
+.landing .lp-sub{font-size:18px;max-width:650px;margin:0 auto 27px;animation:none}
+.landing .lp-hero-actions{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.landing .lp-btn-primary,.landing .lp-btn-secondary{display:inline-flex;justify-content:center;align-items:center;text-align:center;gap:8px;font-size:16px;font-weight:600;line-height:1.45;padding:14px 22px;min-height:48px;border-radius:13px;transition:background .15s;box-shadow:none;white-space:normal}
+.landing .lp-btn-primary{background:#126c60;color:#fff;border:1px solid #126c60}
+.landing .lp-btn-primary:before{display:none}
+.landing .lp-btn-primary:hover{background:#0c554c;box-shadow:none;transform:none}
+.landing .lp-btn-secondary{background:#fff;color:#3c6347;border:1px solid #cbdac8}
+.landing .lp-btn-secondary:hover{background:#eff5e9}
+.landing .lp-public-link{display:block;width:fit-content;margin:18px auto 26px;color:#407246;font-size:14px;font-weight:550;line-height:1.5;text-decoration:underline;text-underline-offset:4px}
+.landing .lp-trust-row{animation:none}.landing .lp-trust-pill{background:#fff;border-color:#e1e8da;color:#687962;font-size:13px}
+.landing .lp-hero-visual{max-width:520px;width:100%}
+.landing .hero-card{background:#fff;border-color:#dbe7d3;box-shadow:0 15px 45px #3451270a}
+.landing .hc-header{color:#365e3d;border-color:#e6eddf}
+.landing .hc-demo-note{font-size:12px;color:#74866a;margin:0 0 13px}
+.landing .hc-label{color:#647b58}.landing .hc-val{color:#4f7040}
+.landing .hc-val.cyan,.landing .hc-val.green{color:#357247}.landing .hc-val.amber{color:#8a6b28}
+.landing .hc-chip{background:#eaf4df;color:#4c783b;border-color:#cbdfb9}
+.landing .hc-row{border-color:#edf2e6}
+.landing .lp-stats{max-width:930px;padding-bottom:48px}
+.landing .stat-item{background:#fff;border-color:#dfe9d6;backdrop-filter:none}
+.landing .stat-item:hover{background:#f7fbf0}
+.landing .stat-num{color:#397049;background:none;-webkit-text-fill-color:#397049;font-size:clamp(22px,4vw,29px)}
+.landing .stat-label{font-size:14px;color:#687f5d;line-height:1.5}
+.landing .prob-card,.landing .feat-card,.landing .testi-card,.landing .faq-item{background:#fff;border-color:#dfe8d5;box-shadow:none;backdrop-filter:none}
+.landing .prob-card:hover,.landing .feat-card:hover,.landing .testi-card:hover,.landing .faq-item:hover{border-color:#a9c293;box-shadow:none;transform:none}
+.landing .prob-text,.landing .feat-card p{font-size:15px;color:#637c55;line-height:1.65}
+.landing .feat-card h3{font-size:17px;color:#3d653a}
+.landing .lp-section-label{font-size:13px;letter-spacing:1.4px;color:#57833f}
+.landing .lp-section-title{font-weight:700;color:#324d2f}
+.landing .lp-section-sub{font-size:16px;color:#6d825f}
+.landing .testi-quote{color:#637b55;font-size:15px}.landing .testi-author{color:#4c773d}.landing .testi-role{color:#71895f;font-size:13px}
+.landing .lp-pricing{max-width:870px;scroll-margin-top:100px}
+.landing .price-grid{align-items:start;gap:24px}
+.landing .price-card{background:#fff;border-color:#dbe7cf;box-shadow:none;padding:27px 25px}
+.landing .price-card.pro{background:#f8fcf2;border:2px solid #98b780;transform:none;box-shadow:none}
+.landing .price-card.pro:hover{transform:none}
+.landing .price-badge.free{background:#edf3e5;color:#6d865a;font-size:13px}
+.landing .price-badge.pro-badge{background:#3a7652;color:#fff;font-size:13px}
+.landing .price-name{font-size:24px;color:#426339}
+.landing .price-option.monthly{background:#fff;border-color:#e0eacf}
+.landing .price-option.annual{background:#edf6df;border-color:#c4d8ac}
+.landing .po-label{font-size:13px;color:#6c8752}
+.landing .po-save{font-size:12px;color:#4d7c34;background:#dfedcb}
+.landing .po-price{color:#356c49;-webkit-text-fill-color:#356c49!important;background:none!important;font-size:25px}
+.landing .po-price span{font-size:14px;color:#6f8958;-webkit-text-fill-color:#6f8958}
+.landing .po-sub{font-size:14px;color:#678151;line-height:1.5;margin-top:5px}
+.landing .price-amount{color:#436b36}.landing .price-amount span{color:#718a5e}
+.landing .pf-item,.landing .pf-item.pf-yes{font-size:15px;line-height:1.6;color:#4e6f3f;align-items:flex-start}
+.landing .pf-item .pf-check{color:#5b8c3d}.landing .pf-item .pf-x{color:#8d7353}
+.landing .price-anchor{color:#6b815c;font-size:14px;line-height:1.8;margin-top:25px}
+.landing .lp-price-cta{text-align:center;margin-top:20px}
+.landing .faq-a-inner{color:#617a50;font-size:15px;line-height:1.7}
+.landing .faq-q{font-size:16px;color:#3e6335}
+.landing .faq-item.open .faq-a{max-height:550px}
+.landing .lp-footer{background:#fff;border-color:#e0e9d5;color:#687f59;font-size:13px}
+.landing .lp-footer-links{flex-wrap:wrap}.landing .lp-footer a{color:#4f7a39;font-size:14px}
+.landing a:focus-visible,.landing button:focus-visible,.landing .faq-item:focus-visible{outline:3px solid #247b63;outline-offset:4px}
+@media(max-width:700px){.landing .lp-nav{padding:14px 18px;gap:10px;flex-wrap:wrap}.landing .lp-logo{flex:1}.landing .lang-selector{order:3;flex-basis:100%}.landing .lp-nav-cta{font-size:13px;padding:10px 13px}.landing .lp-hero{padding:35px 20px 30px}.landing .lp-badge{font-size:13px;line-height:1.5;padding:7px 13px}.landing .lp-headline{font-size:39px;letter-spacing:-1.7px}.landing .lp-sub{font-size:16px;line-height:1.7}.landing .lp-hero-actions{flex-direction:column;align-items:stretch;width:100%}.landing .lp-hero-actions>a{width:100%}.landing .lp-public-link{font-size:14px;margin-bottom:22px}.landing .lp-trust-pill{font-size:12px}.landing .feat-grid{grid-template-columns:1fr}.landing .feat-card{padding:23px}.landing .lp-features,.landing .lp-testimonials,.landing .lp-pricing,.landing .lp-faq{padding-left:20px;padding-right:20px}.landing .price-card{padding:24px 20px}.landing .price-grid{gap:18px}.landing .po-top{gap:10px;flex-wrap:wrap}.landing .lp-pricing{scroll-margin-top:150px}.landing .stat-label{font-size:13px}.landing .faq-q{padding:18px}.landing .faq-a-inner{padding:0 18px 18px}}
+@media(prefers-reduced-motion:reduce){.landing *,.landing *:before,.landing *:after{animation:none!important;transition:none!important}.landing .anim-reveal{opacity:1;transform:none}html{scroll-behavior:auto}}

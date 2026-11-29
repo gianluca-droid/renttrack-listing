@@ -1,10 +1,10 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="it">
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta name="theme-color" content="#080E1C"/>
-<meta name="description" content="RentTrack — L'app italiana per gestire affitti, inquilini e cedolini. Gratis su Android."/>
+<meta name="description" content="RentTrack — L'app italiana per gestire affitti, inquilini e cedolini. Disponibile su Android e Web, con lo stesso account."/>
 <title>RentTrack — Gestione Affitti Semplice</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -283,6 +283,7 @@ a{text-decoration:none;color:inherit}
 .lang-btn:hover{background:rgba(255,255,255,.07);color:var(--sub)}
 .lang-btn.active{background:rgba(0,200,255,.12);border-color:rgba(0,200,255,.35);color:var(--text)}
 </style>
+<link rel="stylesheet" href="landing-refresh.css?v=20261129"/>
 </head>
 <body>
 
@@ -301,227 +302,605 @@ a{text-decoration:none;color:inherit}
 <script>
 // ══ LANGUAGE SYSTEM ══════════════════════════
 const LP = {
-  it:{
-    nav_cta:"⭐ Prova Pro",
-    badge:"✨ App italiana per proprietari · Android",
-    h1:"Smetti di perdere tempo",h1a:"con i tuoi affitti",
-    sub:"Cedolini, pagamenti e scadenze — automatici.<br>L'unica app italiana pensata per il proprietario di casa.",
-    t1:"✅ Gratis per sempre",t2:"🔒 Dati in Europa",t3:"🇮🇹 100% Made in Italy",t4:"⭐ 7 giorni Pro gratis",
-    dh:"📊 Dashboard RentTrack",
-    dr1:["Entrate mensili","€ 1.850"],dr2:["Immobili gestiti","3 proprietà"],
-    dr3:["Pagamenti ricevuti","✓ 3/3 pagato"],dr4:["Prossima scadenza","⏰ tra 5 giorni"],dr5:["Cedolini inviati","↑ 3 questo mese"],
-    s1:"per gestire<br>un immobile",s2:"per iniziare,<br>senza scadenze",s3:"Made in Italy,<br>GDPR compliant",s4:"compatibile,<br>nessun browser",
-    p1:"Stanco di gestire tutto su fogli Excel?",p2:"Dimentichi le scadenze dei canoni?",p3:"Perdi ore a generare cedolini a mano?",
-    fl:"⚡ Funzionalità",ft:"Tutto ciò che serve.<br>Niente di superfluo.",
-    fs:"RentTrack si occupa dei compiti ripetitivi al posto tuo. Tu pensi agli immobili, l'app pensa al resto.",
-    f1h:"Cedolini automatici",f1p:"Genera avvisi mensili in un tap. Invia PDF via WhatsApp o email.",
-    f2h:"Traccia i pagamenti",f2p:"Registra incassi e morosità. Storico completo per ogni inquilino.",
-    f3h:"Report finanziari",f3p:"Bilancio entrate/uscite, grafici e export CSV/Excel con un click.",
-    f4h:"Annunci con QR",f4p:"Pubblica annunci con foto, link e QR Code. Annunci Pro in cima.",
-    f5h:"Notifiche scadenze",f5p:"Ti avvisiamo prima delle scadenze cedolini e contratti. Zero dimenticanze.",
-    f6h:"Archivio documenti",f6p:"Carica contratti, ricevute e documenti degli inquilini. Sempre accessibili.",
-    tl:"💬 Recensioni",tt:"Chi lo usa, non torna a Excel",
-    pl:"💎 Prezzi",pt:"Gratis per sempre,<br>Pro quando vuoi",ps:"Inizia gratis senza limiti di tempo. Sblocca le funzioni avanzate con Pro.",
-    fb:"GRATUITO",ff:"€0<span>/sempre</span>",
-    ff1:"Fino a 3 immobili",ff2:"Gestione inquilini e cedolini",ff3:"Annunci con QR Code",
-    fn1:"Invio avvisi al locatario",fn2:"Report finanziari completi",fn3:"Export CSV/Excel",fn4:"Archivio documenti",
-    ps_:"🏆 Risparmia 33%",pya:"Annuale",pmo:"Mensile",
-    pyp:"€39,99<span style='-webkit-text-fill-color:var(--muted)'>/anno</span>",pys:"≈ €3,33/mese · 7 giorni gratis",
-    pmp:"€4,99<span>/mese</span>",pms:"Disdici quando vuoi",
-    pf1:"Immobili illimitati",pf2:"Invio avvisi al locatario",pf3:"Report finanziari completi",
-    pf4:"Export CSV & Excel",pf5:"Archivio documenti",pf6:"⭐ Annunci in cima alla vetrina",pf7:"QR e link senza branding",
-    pn:"💳 Pagamento sicuro via Google Play · <strong>Nessun addebito oggi</strong> · Disdici quando vuoi",
-    fal:"❓ FAQ",fat:"Hai qualche dubbio?",
-    q1:"È davvero gratis?",a1:"Sì, la versione Free è completamente gratuita e senza limiti di tempo. Puoi gestire fino a 3 immobili senza pagare nulla. Il piano Pro aggiunge funzionalità avanzate ed è opzionale.",
-    q2:"I miei dati sono al sicuro?",a2:"Assolutamente. I dati sono cifrati e conservati su server europei (GDPR-compliant). Non condividiamo nulla con terze parti. Puoi eliminare il tuo account in qualsiasi momento.",
-    q3:"Posso provare Pro prima di acquistare?",a3:"Sì! Ogni nuovo abbonamento Pro include 7 giorni di prova gratuita. Puoi disdire prima della scadenza senza alcun addebito.",
-    q4:"Funziona solo su Android?",a4:"Al momento RentTrack è disponibile solo su Android (minimo Android 8.0). Gli annunci sono visitabili da qualsiasi browser tramite link o QR Code.",
-    cta:"📲 Scarica gratis su Google Play",sup:"Supporto",copy:"© 2025 RentTrack · Tutti i diritti riservati"
+  "it": {
+    "nav_cta": "Accedi alla PWA",
+    "badge": "Per proprietari · Android e Web",
+    "h1": "Smetti di perdere tempo",
+    "h1a": "con i tuoi affitti",
+    "sub": "Immobili, inquilini, scadenze e incassi, in un unico posto.<br>Usa lo stesso account sull’app Android e sulla PWA.",
+    "t1": "✅ Gratis per sempre",
+    "t2": "🔒 Dati in Europa",
+    "t3": "🇮🇹 100% Made in Italy",
+    "t4": "7 giorni Pro per gli utenti idonei",
+    "dh": "📊 Dashboard RentTrack",
+    "dr1": [
+      "Entrate mensili",
+      "€ 1.850"
+    ],
+    "dr2": [
+      "Immobili gestiti",
+      "3 proprietà"
+    ],
+    "dr3": [
+      "Pagamenti ricevuti",
+      "✓ 3/3 pagato"
+    ],
+    "dr4": [
+      "Prossima scadenza",
+      "⏰ tra 5 giorni"
+    ],
+    "dr5": [
+      "Cedolini inviati",
+      "↑ 3 questo mese"
+    ],
+    "s1": "su Android e Web,<br>lo stesso account",
+    "s2": "per iniziare,<br>senza scadenze",
+    "s3": "Made in Italy,<br>GDPR compliant",
+    "s4": "dal browser,<br>anche su PC e iPhone",
+    "p1": "Stanco di gestire tutto su fogli Excel?",
+    "p2": "Dimentichi le scadenze dei canoni?",
+    "p3": "Perdi ore a generare cedolini a mano?",
+    "fl": "⚡ Funzionalità",
+    "ft": "Tutto ciò che serve.<br>Niente di superfluo.",
+    "fs": "RentTrack si occupa dei compiti ripetitivi al posto tuo. Tu pensi agli immobili, l'app pensa al resto.",
+    "f1h": "Cedolini automatici",
+    "f1p": "Genera avvisi mensili in un tap. Invia PDF via WhatsApp o email.",
+    "f2h": "Traccia i pagamenti",
+    "f2p": "Registra incassi e morosità. Storico completo per ogni inquilino.",
+    "f3h": "Report finanziari",
+    "f3p": "Bilancio entrate/uscite, grafici e export CSV/Excel con un click.",
+    "f4h": "Annunci con QR",
+    "f4p": "Pubblica annunci consultabili senza registrazione. Condividi link e QR; con Pro puoi metterli in evidenza.",
+    "f5h": "Notifiche scadenze",
+    "f5p": "Controlla le scadenze di affitti e contratti. I promemoria web richiedono un browser compatibile e i permessi di notifica.",
+    "f6h": "Archivio documenti",
+    "f6p": "Con Pro conserva contratti, ricevute e documenti degli inquilini, accessibili con lo stesso account.",
+    "tl": "💬 Recensioni",
+    "tt": "Chi lo usa, non torna a Excel",
+    "pl": "💎 Prezzi",
+    "pt": "Gratis per sempre,<br>Pro quando vuoi",
+    "ps": "Inizia gratis senza limiti di tempo. Sblocca le funzioni avanzate con Pro.",
+    "fb": "GRATUITO",
+    "ff": "€0<span>/sempre</span>",
+    "ff1": "Fino a 3 immobili",
+    "ff2": "Unità, inquilini, scadenze e incassi",
+    "ff3": "Annunci, richieste, link e QR",
+    "fn4": "Archivio documenti",
+    "ps_": "Piano annuale",
+    "pya": "Annuale",
+    "pmo": "Mensile",
+    "pyp": "19,99 €<span>/anno</span>",
+    "pys": "≈ 1,67 €/mese, fatturati annualmente",
+    "pmp": "2,99 €<span>/mese</span>",
+    "pms": "Rinnovo mensile automatico",
+    "pf1": "Tutte le funzioni Free",
+    "pf2": "Immobili senza il limite Free",
+    "pf3": "Archivio documenti e contratti",
+    "pf4": "Annunci in evidenza",
+    "pf5": "Condivisione senza firma RentTrack",
+    "pf6": "Pro anche nella PWA con lo stesso account",
+    "pn": "Prezzi per l’Italia, IVA inclusa. Acquisto e rinnovi tramite Google Play nell’app Android; prezzi, offerte e disponibilità possono variare per paese. Fa fede il riepilogo Google Play prima della conferma.",
+    "fal": "❓ FAQ",
+    "fat": "Hai qualche dubbio?",
+    "q1": "È davvero gratis?",
+    "a1": "Sì, la versione Free è completamente gratuita e senza limiti di tempo. Puoi gestire fino a 3 immobili senza pagare nulla. Il piano Pro aggiunge funzionalità avanzate ed è opzionale.",
+    "q2": "I miei dati sono al sicuro?",
+    "a2": "Assolutamente. I dati sono cifrati e conservati su server europei (GDPR-compliant). Non condividiamo nulla con terze parti. Puoi eliminare il tuo account in qualsiasi momento.",
+    "q3": "Posso provare Pro prima di acquistare?",
+    "a3": "La prova di 7 giorni è disponibile per gli utenti idonei e viene mostrata da Google Play prima della conferma. Al termine, l’abbonamento si rinnova al prezzo indicato se non viene annullato.",
+    "q4": "Posso usarlo anche dal computer o da iPhone?",
+    "a4": "Sì. La PWA su app.renttrack.it funziona dal browser su computer, Android e iPhone e può essere aggiunta alla schermata Home nei browser compatibili. Accedi con lo stesso account RentTrack. Per consultare gli annunci pubblici non serve registrarsi.",
+    "cta": "📲 Scarica gratis su Google Play",
+    "sup": "Supporto",
+    "copy": "© 2026 RentTrack · Tutti i diritti riservati",
+    "free_pdf": "Avvisi e ricevute PDF",
+    "free_reports": "Report ed export CSV/Excel",
+    "q5": "Come acquisto Pro e lo uso sul web?",
+    "a5": "Acquista o ripristina l’abbonamento nell’app Android tramite Google Play, usando lo stesso account RentTrack. Poi apri la PWA e aggiorna il piano da Account, Free e Pro. La PWA non avvia nuovi addebiti.",
+    "web_cta": "Apri l’app web",
+    "public_cta": "Cerchi casa? Esplora gli annunci",
+    "pro_cta": "Acquista Pro nell’app Android",
+    "demo_note": "Anteprima con dati di esempio"
   },
-  en:{
-    nav_cta:"⭐ Try Pro",
-    badge:"✨ App for landlords · Android",
-    h1:"Stop wasting time",h1a:"on your rentals",
-    sub:"Rent notices, payments and deadlines — automated.<br>The only app built for landlords.",
-    t1:"✅ Free forever",t2:"🔒 Data in Europe",t3:"🇮🇹 Made in Italy",t4:"⭐ 7-day Pro trial",
-    dh:"📊 RentTrack Dashboard",
-    dr1:["Monthly income","€ 1,850"],dr2:["Properties managed","3 units"],
-    dr3:["Payments received","✓ 3/3 paid"],dr4:["Next deadline","⏰ in 5 days"],dr5:["Notices sent","↑ 3 this month"],
-    s1:"to manage<br>a property",s2:"to get started,<br>no expiry",s3:"Made in Italy,<br>GDPR compliant",s4:"compatible,<br>no browser needed",
-    p1:"Tired of managing everything in Excel?",p2:"Do you forget rent due dates?",p3:"Hours wasted generating rent notices manually?",
-    fl:"⚡ Features",ft:"Everything you need.<br>Nothing you don't.",
-    fs:"RentTrack handles the repetitive tasks for you. You focus on your properties, the app handles the rest.",
-    f1h:"Automatic rent notices",f1p:"Generate monthly payment notices in one tap. Send PDFs to tenants via WhatsApp or email.",
-    f2h:"Track payments",f2p:"Record income and arrears. Full payment history for every tenant.",
-    f3h:"Financial reports",f3p:"Income/expense balance, monthly charts and CSV/Excel export with one click.",
-    f4h:"Listings with QR",f4p:"Publish listings with photos, share links and QR codes. Pro listings on top.",
-    f5h:"Deadline alerts",f5p:"Get alerted before rent notices and contracts expire. Zero missed deadlines.",
-    f6h:"Document storage",f6p:"Upload contracts, receipts and tenant documents. Always accessible.",
-    tl:"💬 Reviews",tt:"Once you try it, you'll never go back to Excel",
-    pl:"💎 Pricing",pt:"Free forever,<br>Pro when you want",ps:"Start free with no time limit. Unlock advanced features with Pro.",
-    fb:"FREE",ff:"€0<span>/forever</span>",
-    ff1:"Up to 3 properties",ff2:"Tenant & notice management",ff3:"Listings with QR Code",
-    fn1:"Send notices to tenants",fn2:"Full financial reports",fn3:"CSV/Excel export",fn4:"Document storage",
-    ps_:"🏆 Save 33%",pya:"Annual",pmo:"Monthly",
-    pyp:"€39.99<span style='-webkit-text-fill-color:var(--muted)'>/year</span>",pys:"≈ €3.33/mo · 7-day free trial",
-    pmp:"€4.99<span>/mo</span>",pms:"Cancel anytime",
-    pf1:"Unlimited properties",pf2:"Send notices to tenants",pf3:"Full financial reports",
-    pf4:"CSV & Excel export",pf5:"Document storage",pf6:"⭐ Listings at top of showcase",pf7:"QR & link without branding",
-    pn:"💳 Secure payment via Google Play · <strong>No charge today</strong> · Cancel anytime",
-    fal:"❓ FAQ",fat:"Got questions?",
-    q1:"Is it really free?",a1:"Yes, the Free plan is completely free with no time limit. You can manage up to 3 properties without paying anything. Pro adds advanced features and is optional.",
-    q2:"Is my data safe?",a2:"Absolutely. Data is encrypted and stored on European servers (GDPR-compliant). We share nothing with third parties. You can delete your account at any time.",
-    q3:"Can I try Pro before purchasing?",a3:"Yes! Every new Pro subscription includes a 7-day free trial. You can cancel before it expires at no charge.",
-    q4:"Does it only work on Android?",a4:"Currently RentTrack is available only on Android (minimum Android 8.0). Listings can be viewed from any browser via link or QR Code.",
-    cta:"📲 Download free on Google Play",sup:"Support",copy:"© 2025 RentTrack · All rights reserved"
+  "en": {
+    "nav_cta": "Open web app",
+    "badge": "For landlords · Android and Web",
+    "h1": "Stop wasting time",
+    "h1a": "on your rentals",
+    "sub": "Properties, tenants, due dates and rent payments in one place.<br>Use the same account on Android and the web app.",
+    "t1": "✅ Free forever",
+    "t2": "🔒 Data in Europe",
+    "t3": "🇮🇹 Made in Italy",
+    "t4": "7-day Pro trial for eligible users",
+    "dh": "📊 RentTrack Dashboard",
+    "dr1": [
+      "Monthly income",
+      "€ 1,850"
+    ],
+    "dr2": [
+      "Properties managed",
+      "3 units"
+    ],
+    "dr3": [
+      "Payments received",
+      "✓ 3/3 paid"
+    ],
+    "dr4": [
+      "Next deadline",
+      "⏰ in 5 days"
+    ],
+    "dr5": [
+      "Notices sent",
+      "↑ 3 this month"
+    ],
+    "s1": "on Android and Web,<br>the same account",
+    "s2": "to get started,<br>no expiry",
+    "s3": "Made in Italy,<br>GDPR compliant",
+    "s4": "in your browser,<br>also on PC and iPhone",
+    "p1": "Tired of managing everything in Excel?",
+    "p2": "Do you forget rent due dates?",
+    "p3": "Hours wasted generating rent notices manually?",
+    "fl": "⚡ Features",
+    "ft": "Everything you need.<br>Nothing you don't.",
+    "fs": "RentTrack handles the repetitive tasks for you. You focus on your properties, the app handles the rest.",
+    "f1h": "Automatic rent notices",
+    "f1p": "Generate monthly payment notices in one tap. Send PDFs to tenants via WhatsApp or email.",
+    "f2h": "Track payments",
+    "f2p": "Record income and arrears. Full payment history for every tenant.",
+    "f3h": "Financial reports",
+    "f3p": "Income/expense balance, monthly charts and CSV/Excel export with one click.",
+    "f4h": "Listings with QR",
+    "f4p": "Publish listings that anyone can browse without signing up. Share links and QR codes; highlight listings with Pro.",
+    "f5h": "Deadline alerts",
+    "f5p": "Keep track of rent and contract due dates. Web reminders require a compatible browser and notification permission.",
+    "f6h": "Document storage",
+    "f6p": "With Pro, keep contracts, receipts and tenant documents accessible through the same account.",
+    "tl": "💬 Reviews",
+    "tt": "Once you try it, you'll never go back to Excel",
+    "pl": "💎 Pricing",
+    "pt": "Free forever,<br>Pro when you want",
+    "ps": "Start free with no time limit. Unlock advanced features with Pro.",
+    "fb": "FREE",
+    "ff": "€0<span>/forever</span>",
+    "ff1": "Up to 3 properties",
+    "ff2": "Units, tenants, due dates and payments",
+    "ff3": "Listings, inquiries, links and QR codes",
+    "fn4": "Document storage",
+    "ps_": "Annual plan",
+    "pya": "Annual",
+    "pmo": "Monthly",
+    "pyp": "€19.99<span>/year</span>",
+    "pys": "≈ €1.67/month, billed annually",
+    "pmp": "€2.99<span>/month</span>",
+    "pms": "Automatic monthly renewal",
+    "pf1": "All Free features",
+    "pf2": "Properties beyond the Free limit",
+    "pf3": "Document and contract archive",
+    "pf4": "Featured listings",
+    "pf5": "Sharing without the RentTrack signature",
+    "pf6": "Pro on the web app with the same account",
+    "pn": "Prices for Italy, including VAT. Purchase and renewals through Google Play in the Android app; prices, offers and availability may vary by country. Check the Google Play summary before confirming.",
+    "fal": "❓ FAQ",
+    "fat": "Got questions?",
+    "q1": "Is it really free?",
+    "a1": "Yes, the Free plan is completely free with no time limit. You can manage up to 3 properties without paying anything. Pro adds advanced features and is optional.",
+    "q2": "Is my data safe?",
+    "a2": "Absolutely. Data is encrypted and stored on European servers (GDPR-compliant). We share nothing with third parties. You can delete your account at any time.",
+    "q3": "Can I try Pro before purchasing?",
+    "a3": "A 7-day trial is available to eligible users and is shown by Google Play before confirmation. After the trial, the subscription renews at the displayed price unless canceled.",
+    "q4": "Can I use it on a computer or iPhone?",
+    "a4": "Yes. The web app at app.renttrack.it works in browsers on computers, Android and iPhone, and can be added to the Home screen in compatible browsers. Sign in with the same RentTrack account. Public listings do not require registration.",
+    "cta": "📲 Download free on Google Play",
+    "sup": "Support",
+    "copy": "© 2026 RentTrack · All rights reserved",
+    "free_pdf": "PDF notices and receipts",
+    "free_reports": "Reports and CSV/Excel export",
+    "q5": "How do I buy Pro and use it on the web?",
+    "a5": "Purchase or restore the subscription in the Android app through Google Play, using the same RentTrack account. Then open the web app and refresh your plan under Account, Free and Pro. The web app does not start new charges.",
+    "web_cta": "Open the web app",
+    "public_cta": "Looking for a home? Browse listings",
+    "pro_cta": "Get Pro in the Android app",
+    "demo_note": "Preview with sample data"
   },
-  fr:{
-    nav_cta:"⭐ Essayer Pro",
-    badge:"✨ App pour propriétaires · Android",
-    h1:"Arrêtez de perdre du temps",h1a:"avec vos locations",
-    sub:"Quittances, paiements et échéances — automatiques.<br>L'app dédiée aux propriétaires immobiliers.",
-    t1:"✅ Gratuit pour toujours",t2:"🔒 Données en Europe",t3:"🇮🇹 Made in Italy",t4:"⭐ 7 jours Pro offerts",
-    dh:"📊 Tableau de bord RentTrack",
-    dr1:["Revenus mensuels","€ 1 850"],dr2:["Biens gérés","3 logements"],
-    dr3:["Paiements reçus","✓ 3/3 payé"],dr4:["Prochaine échéance","⏰ dans 5 jours"],dr5:["Quittances envoyées","↑ 3 ce mois"],
-    s1:"pour gérer<br>un bien",s2:"pour démarrer,<br>sans expiration",s3:"Made in Italy,<br>conforme RGPD",s4:"compatible,<br>sans navigateur",
-    p1:"Fatigué de tout gérer sur Excel ?",p2:"Oubliez-vous les échéances de loyer ?",p3:"Des heures perdues à générer des quittances manuellement ?",
-    fl:"⚡ Fonctionnalités",ft:"Tout ce qu'il vous faut.<br>Rien de superflu.",
-    fs:"RentTrack gère les tâches répétitives à votre place. Vous vous concentrez sur vos biens, l'app fait le reste.",
-    f1h:"Quittances automatiques",f1p:"Générez des avis de paiement mensuels en un tap. Envoyez des PDF aux locataires via WhatsApp ou email.",
-    f2h:"Suivi des paiements",f2p:"Enregistrez encaissements et impayés. Historique complet pour chaque locataire.",
-    f3h:"Rapports financiers",f3p:"Bilan recettes/dépenses, graphiques mensuels et export CSV/Excel en un clic.",
-    f4h:"Annonces avec QR",f4p:"Publiez des annonces avec photos, partagez des liens et QR codes. Annonces Pro en tête.",
-    f5h:"Alertes d'échéances",f5p:"Soyez alerté avant l'expiration des quittances et contrats. Zéro oubli.",
-    f6h:"Archivage de documents",f6p:"Téléchargez contrats, reçus et documents des locataires. Toujours accessibles.",
-    tl:"💬 Avis",tt:"Ceux qui l'utilisent ne retournent plus à Excel",
-    pl:"💎 Tarifs",pt:"Gratuit pour toujours,<br>Pro quand vous voulez",ps:"Commencez gratuitement sans limite de temps. Débloquez les fonctions avancées avec Pro.",
-    fb:"GRATUIT",ff:"€0<span>/toujours</span>",
-    ff1:"Jusqu'à 3 biens",ff2:"Gestion locataires et quittances",ff3:"Annonces avec QR Code",
-    fn1:"Envoi d'avis aux locataires",fn2:"Rapports financiers complets",fn3:"Export CSV/Excel",fn4:"Archivage de documents",
-    ps_:"🏆 Économisez 33%",pya:"Annuel",pmo:"Mensuel",
-    pyp:"€39,99<span style='-webkit-text-fill-color:var(--muted)'>/an</span>",pys:"≈ €3,33/mois · 7 jours offerts",
-    pmp:"€4,99<span>/mois</span>",pms:"Résiliez quand vous voulez",
-    pf1:"Biens illimités",pf2:"Envoi d'avis aux locataires",pf3:"Rapports financiers complets",
-    pf4:"Export CSV & Excel",pf5:"Archivage de documents",pf6:"⭐ Annonces en tête de vitrine",pf7:"QR et lien sans branding",
-    pn:"💳 Paiement sécurisé via Google Play · <strong>Aucun débit aujourd'hui</strong> · Résiliez quand vous voulez",
-    fal:"❓ FAQ",fat:"Des questions ?",
-    q1:"Est-ce vraiment gratuit ?",a1:"Oui, la version Free est entièrement gratuite et sans limite de temps. Vous pouvez gérer jusqu'à 3 biens sans rien payer. Le plan Pro ajoute des fonctionnalités avancées, optionnel.",
-    q2:"Mes données sont-elles sécurisées ?",a2:"Absolument. Les données sont chiffrées et stockées sur des serveurs européens (conformes RGPD). Nous ne partageons rien avec des tiers. Vous pouvez supprimer votre compte à tout moment.",
-    q3:"Puis-je essayer Pro avant d'acheter ?",a3:"Oui ! Chaque nouvel abonnement Pro inclut 7 jours d'essai gratuit. Vous pouvez annuler avant l'expiration sans frais.",
-    q4:"Fonctionne-t-il uniquement sur Android ?",a4:"Actuellement RentTrack est disponible uniquement sur Android (minimum Android 8.0). Les annonces sont accessibles depuis n'importe quel navigateur via lien ou QR Code.",
-    cta:"📲 Télécharger gratuitement sur Google Play",sup:"Support",copy:"© 2025 RentTrack · Tous droits réservés"
+  "fr": {
+    "nav_cta": "Ouvrir l’app web",
+    "badge": "Pour propriétaires · Android et Web",
+    "h1": "Arrêtez de perdre du temps",
+    "h1a": "avec vos locations",
+    "sub": "Biens, locataires, échéances et loyers au même endroit.<br>Utilisez le même compte sur Android et sur l’app web.",
+    "t1": "✅ Gratuit pour toujours",
+    "t2": "🔒 Données en Europe",
+    "t3": "🇮🇹 Made in Italy",
+    "t4": "Essai Pro de 7 jours si éligible",
+    "dh": "📊 Tableau de bord RentTrack",
+    "dr1": [
+      "Revenus mensuels",
+      "€ 1 850"
+    ],
+    "dr2": [
+      "Biens gérés",
+      "3 logements"
+    ],
+    "dr3": [
+      "Paiements reçus",
+      "✓ 3/3 payé"
+    ],
+    "dr4": [
+      "Prochaine échéance",
+      "⏰ dans 5 jours"
+    ],
+    "dr5": [
+      "Quittances envoyées",
+      "↑ 3 ce mois"
+    ],
+    "s1": "sur Android et Web,<br>le même compte",
+    "s2": "pour démarrer,<br>sans expiration",
+    "s3": "Made in Italy,<br>conforme RGPD",
+    "s4": "dans le navigateur,<br>sur PC et iPhone aussi",
+    "p1": "Fatigué de tout gérer sur Excel ?",
+    "p2": "Oubliez-vous les échéances de loyer ?",
+    "p3": "Des heures perdues à générer des quittances manuellement ?",
+    "fl": "⚡ Fonctionnalités",
+    "ft": "Tout ce qu'il vous faut.<br>Rien de superflu.",
+    "fs": "RentTrack gère les tâches répétitives à votre place. Vous vous concentrez sur vos biens, l'app fait le reste.",
+    "f1h": "Quittances automatiques",
+    "f1p": "Générez des avis de paiement mensuels en un tap. Envoyez des PDF aux locataires via WhatsApp ou email.",
+    "f2h": "Suivi des paiements",
+    "f2p": "Enregistrez encaissements et impayés. Historique complet pour chaque locataire.",
+    "f3h": "Rapports financiers",
+    "f3p": "Bilan recettes/dépenses, graphiques mensuels et export CSV/Excel en un clic.",
+    "f4h": "Annonces avec QR",
+    "f4p": "Publiez des annonces accessibles sans inscription. Partagez liens et QR codes ; mettez-les en avant avec Pro.",
+    "f5h": "Alertes d'échéances",
+    "f5p": "Suivez les échéances des loyers et contrats. Les rappels web nécessitent un navigateur compatible et l’autorisation de notification.",
+    "f6h": "Archivage de documents",
+    "f6p": "Avec Pro, conservez contrats, reçus et documents des locataires accessibles avec le même compte.",
+    "tl": "💬 Avis",
+    "tt": "Ceux qui l'utilisent ne retournent plus à Excel",
+    "pl": "💎 Tarifs",
+    "pt": "Gratuit pour toujours,<br>Pro quand vous voulez",
+    "ps": "Commencez gratuitement sans limite de temps. Débloquez les fonctions avancées avec Pro.",
+    "fb": "GRATUIT",
+    "ff": "€0<span>/toujours</span>",
+    "ff1": "Jusqu'à 3 biens",
+    "ff2": "Unités, locataires, échéances et loyers",
+    "ff3": "Annonces, demandes, liens et QR codes",
+    "fn4": "Archivage de documents",
+    "ps_": "Formule annuelle",
+    "pya": "Annuel",
+    "pmo": "Mensuel",
+    "pyp": "19,99 €<span>/an</span>",
+    "pys": "≈ 1,67 €/mois, facturés annuellement",
+    "pmp": "2,99 €<span>/mois</span>",
+    "pms": "Renouvellement mensuel automatique",
+    "pf1": "Toutes les fonctions Free",
+    "pf2": "Biens au-delà de la limite Free",
+    "pf3": "Archives de documents et contrats",
+    "pf4": "Annonces mises en avant",
+    "pf5": "Partage sans signature RentTrack",
+    "pf6": "Pro aussi sur le web avec le même compte",
+    "pn": "Prix pour l’Italie, TVA incluse. Achat et renouvellements via Google Play dans l’app Android ; prix, offres et disponibilité peuvent varier selon le pays. Consultez le récapitulatif Google Play avant de confirmer.",
+    "fal": "❓ FAQ",
+    "fat": "Des questions ?",
+    "q1": "Est-ce vraiment gratuit ?",
+    "a1": "Oui, la version Free est entièrement gratuite et sans limite de temps. Vous pouvez gérer jusqu'à 3 biens sans rien payer. Le plan Pro ajoute des fonctionnalités avancées, optionnel.",
+    "q2": "Mes données sont-elles sécurisées ?",
+    "a2": "Absolument. Les données sont chiffrées et stockées sur des serveurs européens (conformes RGPD). Nous ne partageons rien avec des tiers. Vous pouvez supprimer votre compte à tout moment.",
+    "q3": "Puis-je essayer Pro avant d'acheter ?",
+    "a3": "L’essai de 7 jours est réservé aux utilisateurs éligibles et affiché par Google Play avant confirmation. Ensuite, l’abonnement est renouvelé au tarif indiqué sauf résiliation.",
+    "q4": "Puis-je l’utiliser sur ordinateur ou iPhone ?",
+    "a4": "Oui. L’app web sur app.renttrack.it fonctionne dans le navigateur sur ordinateur, Android et iPhone et peut être ajoutée à l’écran d’accueil sur les navigateurs compatibles. Utilisez le même compte RentTrack. Les annonces publiques sont accessibles sans inscription.",
+    "cta": "📲 Télécharger gratuitement sur Google Play",
+    "sup": "Support",
+    "copy": "© 2026 RentTrack · Tous droits réservés",
+    "free_pdf": "Avis et reçus PDF",
+    "free_reports": "Rapports et export CSV/Excel",
+    "q5": "Comment acheter Pro et l’utiliser sur le web ?",
+    "a5": "Achetez ou restaurez l’abonnement dans l’app Android via Google Play avec le même compte RentTrack. Ouvrez ensuite l’app web et actualisez le forfait dans Compte, Free et Pro. L’app web ne déclenche aucun nouveau paiement.",
+    "web_cta": "Ouvrir l’app web",
+    "public_cta": "Vous cherchez un logement ? Voir les annonces",
+    "pro_cta": "Acheter Pro dans l’app Android",
+    "demo_note": "Aperçu avec données fictives"
   },
-  es:{
-    nav_cta:"⭐ Probar Pro",
-    badge:"✨ App para propietarios · Android",
-    h1:"Deja de perder tiempo",h1a:"con tus alquileres",
-    sub:"Recibos, pagos y vencimientos — automáticos.<br>La app pensada para propietarios inmobiliarios.",
-    t1:"✅ Gratis para siempre",t2:"🔒 Datos en Europa",t3:"🇮🇹 Made in Italy",t4:"⭐ 7 días Pro gratis",
-    dh:"📊 Panel RentTrack",
-    dr1:["Ingresos mensuales","€ 1.850"],dr2:["Inmuebles gestionados","3 propiedades"],
-    dr3:["Pagos recibidos","✓ 3/3 pagado"],dr4:["Próximo vencimiento","⏰ en 5 días"],dr5:["Recibos enviados","↑ 3 este mes"],
-    s1:"para gestionar<br>una propiedad",s2:"para empezar,<br>sin límite",s3:"Made in Italy,<br>cumple el RGPD",s4:"compatible,<br>sin navegador",
-    p1:"¿Cansado de gestionar todo en Excel?",p2:"¿Olvidas las fechas de cobro del alquiler?",p3:"¿Horas perdidas generando recibos manualmente?",
-    fl:"⚡ Funciones",ft:"Todo lo que necesitas.<br>Nada más.",
-    fs:"RentTrack se encarga de las tareas repetitivas. Tú te centras en tus inmuebles, la app hace el resto.",
-    f1h:"Recibos automáticos",f1p:"Genera avisos de pago mensuales con un toque. Envía PDF a inquilinos por WhatsApp o email.",
-    f2h:"Seguimiento de pagos",f2p:"Registra cobros e impagos. Historial completo de cada inquilino.",
-    f3h:"Informes financieros",f3p:"Balance ingresos/gastos, gráficos mensuales y exportación CSV/Excel en un clic.",
-    f4h:"Anuncios con QR",f4p:"Publica anuncios con fotos, comparte links y códigos QR. Anuncios Pro en primera posición.",
-    f5h:"Alertas de vencimiento",f5p:"La app te avisa antes de que venzan recibos y contratos. Cero olvidos.",
-    f6h:"Archivo de documentos",f6p:"Sube contratos, recibos y documentos de inquilinos. Siempre accesibles.",
-    tl:"💬 Opiniones",tt:"Quien lo usa, no vuelve a Excel",
-    pl:"💎 Precios",pt:"Gratis para siempre,<br>Pro cuando quieras",ps:"Empieza gratis sin límite de tiempo. Desbloquea funciones avanzadas con Pro.",
-    fb:"GRATUITO",ff:"€0<span>/siempre</span>",
-    ff1:"Hasta 3 inmuebles",ff2:"Gestión de inquilinos y recibos",ff3:"Anuncios con código QR",
-    fn1:"Envío de avisos a inquilinos",fn2:"Informes financieros completos",fn3:"Exportación CSV/Excel",fn4:"Archivo de documentos",
-    ps_:"🏆 Ahorra 33%",pya:"Anual",pmo:"Mensual",
-    pyp:"€39,99<span style='-webkit-text-fill-color:var(--muted)'>/año</span>",pys:"≈ €3,33/mes · 7 días gratis",
-    pmp:"€4,99<span>/mes</span>",pms:"Cancela cuando quieras",
-    pf1:"Inmuebles ilimitados",pf2:"Envío de avisos a inquilinos",pf3:"Informes financieros completos",
-    pf4:"Exportación CSV & Excel",pf5:"Archivo de documentos",pf6:"⭐ Anuncios en lo alto del escaparate",pf7:"QR y link sin marca",
-    pn:"💳 Pago seguro via Google Play · <strong>Sin cobro hoy</strong> · Cancela cuando quieras",
-    fal:"❓ FAQ",fat:"¿Tienes dudas?",
-    q1:"¿Es realmente gratis?",a1:"Sí, la versión Free es completamente gratuita y sin límite de tiempo. Puedes gestionar hasta 3 inmuebles sin pagar nada. Pro añade funciones avanzadas y es opcional.",
-    q2:"¿Están seguros mis datos?",a2:"Absolutamente. Los datos están cifrados y almacenados en servidores europeos (conformes con el RGPD). No compartimos nada con terceros. Puedes eliminar tu cuenta en cualquier momento.",
-    q3:"¿Puedo probar Pro antes de comprar?",a3:"¡Sí! Cada nueva suscripción Pro incluye 7 días de prueba gratuita. Puedes cancelar antes del vencimiento sin ningún cargo.",
-    q4:"¿Solo funciona en Android?",a4:"Actualmente RentTrack está disponible solo en Android (mínimo Android 8.0). Los anuncios se pueden visitar desde cualquier navegador mediante link o QR Code.",
-    cta:"📲 Descargar gratis en Google Play",sup:"Soporte",copy:"© 2025 RentTrack · Todos los derechos reservados"
+  "es": {
+    "nav_cta": "Abrir app web",
+    "badge": "Para propietarios · Android y Web",
+    "h1": "Deja de perder tiempo",
+    "h1a": "con tus alquileres",
+    "sub": "Inmuebles, inquilinos, vencimientos y cobros en un solo lugar.<br>Usa la misma cuenta en Android y en la app web.",
+    "t1": "✅ Gratis para siempre",
+    "t2": "🔒 Datos en Europa",
+    "t3": "🇮🇹 Made in Italy",
+    "t4": "7 días de Pro para usuarios elegibles",
+    "dh": "📊 Panel RentTrack",
+    "dr1": [
+      "Ingresos mensuales",
+      "€ 1.850"
+    ],
+    "dr2": [
+      "Inmuebles gestionados",
+      "3 propiedades"
+    ],
+    "dr3": [
+      "Pagos recibidos",
+      "✓ 3/3 pagado"
+    ],
+    "dr4": [
+      "Próximo vencimiento",
+      "⏰ en 5 días"
+    ],
+    "dr5": [
+      "Recibos enviados",
+      "↑ 3 este mes"
+    ],
+    "s1": "en Android y Web,<br>la misma cuenta",
+    "s2": "para empezar,<br>sin límite",
+    "s3": "Made in Italy,<br>cumple el RGPD",
+    "s4": "desde el navegador,<br>también en PC y iPhone",
+    "p1": "¿Cansado de gestionar todo en Excel?",
+    "p2": "¿Olvidas las fechas de cobro del alquiler?",
+    "p3": "¿Horas perdidas generando recibos manualmente?",
+    "fl": "⚡ Funciones",
+    "ft": "Todo lo que necesitas.<br>Nada más.",
+    "fs": "RentTrack se encarga de las tareas repetitivas. Tú te centras en tus inmuebles, la app hace el resto.",
+    "f1h": "Recibos automáticos",
+    "f1p": "Genera avisos de pago mensuales con un toque. Envía PDF a inquilinos por WhatsApp o email.",
+    "f2h": "Seguimiento de pagos",
+    "f2p": "Registra cobros e impagos. Historial completo de cada inquilino.",
+    "f3h": "Informes financieros",
+    "f3p": "Balance ingresos/gastos, gráficos mensuales y exportación CSV/Excel en un clic.",
+    "f4h": "Anuncios con QR",
+    "f4p": "Publica anuncios que se consultan sin registro. Comparte enlaces y QR; destácalos con Pro.",
+    "f5h": "Alertas de vencimiento",
+    "f5p": "Controla vencimientos de alquileres y contratos. Los avisos web requieren un navegador compatible y permiso de notificaciones.",
+    "f6h": "Archivo de documentos",
+    "f6p": "Con Pro, guarda contratos, recibos y documentos de inquilinos accesibles con la misma cuenta.",
+    "tl": "💬 Opiniones",
+    "tt": "Quien lo usa, no vuelve a Excel",
+    "pl": "💎 Precios",
+    "pt": "Gratis para siempre,<br>Pro cuando quieras",
+    "ps": "Empieza gratis sin límite de tiempo. Desbloquea funciones avanzadas con Pro.",
+    "fb": "GRATUITO",
+    "ff": "€0<span>/siempre</span>",
+    "ff1": "Hasta 3 inmuebles",
+    "ff2": "Unidades, inquilinos, vencimientos y cobros",
+    "ff3": "Anuncios, consultas, enlaces y QR",
+    "fn4": "Archivo de documentos",
+    "ps_": "Plan anual",
+    "pya": "Anual",
+    "pmo": "Mensual",
+    "pyp": "19,99 €<span>/año</span>",
+    "pys": "≈ 1,67 €/mes, con facturación anual",
+    "pmp": "2,99 €<span>/mes</span>",
+    "pms": "Renovación mensual automática",
+    "pf1": "Todas las funciones Free",
+    "pf2": "Inmuebles sin el límite Free",
+    "pf3": "Archivo de documentos y contratos",
+    "pf4": "Anuncios destacados",
+    "pf5": "Compartir sin la firma RentTrack",
+    "pf6": "Pro también en la web con la misma cuenta",
+    "pn": "Precios para Italia, IVA incluido. Compra y renovaciones mediante Google Play en la app Android; precios, ofertas y disponibilidad pueden variar por país. Consulta el resumen de Google Play antes de confirmar.",
+    "fal": "❓ FAQ",
+    "fat": "¿Tienes dudas?",
+    "q1": "¿Es realmente gratis?",
+    "a1": "Sí, la versión Free es completamente gratuita y sin límite de tiempo. Puedes gestionar hasta 3 inmuebles sin pagar nada. Pro añade funciones avanzadas y es opcional.",
+    "q2": "¿Están seguros mis datos?",
+    "a2": "Absolutamente. Los datos están cifrados y almacenados en servidores europeos (conformes con el RGPD). No compartimos nada con terceros. Puedes eliminar tu cuenta en cualquier momento.",
+    "q3": "¿Puedo probar Pro antes de comprar?",
+    "a3": "La prueba de 7 días está disponible para usuarios elegibles y Google Play la muestra antes de confirmar. Después se renueva al precio indicado salvo cancelación.",
+    "q4": "¿Puedo usarlo en el ordenador o iPhone?",
+    "a4": "Sí. La app web en app.renttrack.it funciona desde el navegador en ordenadores, Android y iPhone, y puede añadirse a la pantalla de inicio en navegadores compatibles. Usa la misma cuenta RentTrack. Los anuncios públicos no requieren registro.",
+    "cta": "📲 Descargar gratis en Google Play",
+    "sup": "Soporte",
+    "copy": "© 2026 RentTrack · Todos los derechos reservados",
+    "free_pdf": "Avisos y recibos PDF",
+    "free_reports": "Informes y exportación CSV/Excel",
+    "q5": "¿Cómo compro Pro y lo uso en la web?",
+    "a5": "Compra o restaura la suscripción en la app Android mediante Google Play con la misma cuenta RentTrack. Después abre la app web y actualiza el plan en Cuenta, Free y Pro. La app web no inicia nuevos cobros.",
+    "web_cta": "Abrir la app web",
+    "public_cta": "¿Buscas casa? Explora los anuncios",
+    "pro_cta": "Comprar Pro en la app Android",
+    "demo_note": "Vista previa con datos de ejemplo"
   },
-  pt:{
-    nav_cta:"⭐ Experimentar Pro",
-    badge:"✨ App para proprietários · Android",
-    h1:"Pare de perder tempo",h1a:"com seus aluguéis",
-    sub:"Recibos, pagamentos e vencimentos — automáticos.<br>O app feito para proprietários de imóveis.",
-    t1:"✅ Grátis para sempre",t2:"🔒 Dados na Europa",t3:"🇮🇹 Made in Italy",t4:"⭐ 7 dias Pro grátis",
-    dh:"📊 Painel RentTrack",
-    dr1:["Receitas mensais","€ 1.850"],dr2:["Imóveis geridos","3 imóveis"],
-    dr3:["Pagamentos recebidos","✓ 3/3 pago"],dr4:["Próximo vencimento","⏰ em 5 dias"],dr5:["Recibos enviados","↑ 3 este mês"],
-    s1:"para gerir<br>um imóvel",s2:"para começar,<br>sem prazo",s3:"Made in Italy,<br>conforme RGPD",s4:"compatível,<br>sem navegador",
-    p1:"Cansado de gerir tudo em Excel?",p2:"Esquece as datas de cobrança do aluguel?",p3:"Horas perdidas gerando recibos manualmente?",
-    fl:"⚡ Funcionalidades",ft:"Tudo o que precisa.<br>Nada a mais.",
-    fs:"O RentTrack cuida das tarefas repetitivas por você. Foque nos seus imóveis, o app faz o resto.",
-    f1h:"Recibos automáticos",f1p:"Gere avisos de pagamento mensais com um toque. Envie PDFs a inquilinos via WhatsApp ou email.",
-    f2h:"Rastreie pagamentos",f2p:"Registe receitas e atrasos. Histórico completo de cada inquilino.",
-    f3h:"Relatórios financeiros",f3p:"Balanço receitas/despesas, gráficos mensais e exportação CSV/Excel num clique.",
-    f4h:"Anúncios com QR",f4p:"Publique anúncios com fotos, partilhe links e QR codes. Anúncios Pro no topo.",
-    f5h:"Alertas de vencimento",f5p:"Receba alertas antes do vencimento de recibos e contratos. Zero esquecimentos.",
-    f6h:"Arquivo de documentos",f6p:"Carregue contratos, recibos e documentos dos inquilinos. Sempre acessíveis.",
-    tl:"💬 Avaliações",tt:"Quem usa, não volta ao Excel",
-    pl:"💎 Preços",pt2:"Grátis para sempre,<br>Pro quando quiser",ps:"Comece grátis sem limite de tempo. Desbloqueie funções avançadas com Pro.",
-    fb:"GRATUITO",ff:"€0<span>/sempre</span>",
-    ff1:"Até 3 imóveis",ff2:"Gestão de inquilinos e recibos",ff3:"Anúncios com QR Code",
-    fn1:"Envio de avisos a inquilinos",fn2:"Relatórios financeiros completos",fn3:"Exportação CSV/Excel",fn4:"Arquivo de documentos",
-    ps_:"🏆 Poupe 33%",pya:"Anual",pmo:"Mensal",
-    pyp:"€39,99<span style='-webkit-text-fill-color:var(--muted)'>/ano</span>",pys:"≈ €3,33/mês · 7 dias grátis",
-    pmp:"€4,99<span>/mês</span>",pms:"Cancele quando quiser",
-    pf1:"Imóveis ilimitados",pf2:"Envio de avisos a inquilinos",pf3:"Relatórios financeiros completos",
-    pf4:"Exportação CSV & Excel",pf5:"Arquivo de documentos",pf6:"⭐ Anúncios no topo da vitrine",pf7:"QR e link sem branding",
-    pn:"💳 Pagamento seguro via Google Play · <strong>Sem cobrança hoje</strong> · Cancele quando quiser",
-    fal:"❓ FAQ",fat:"Tem dúvidas?",
-    q1:"É mesmo grátis?",a1:"Sim, a versão Free é completamente gratuita e sem limite de tempo. Pode gerir até 3 imóveis sem pagar nada. O plano Pro adiciona funcionalidades avançadas e é opcional.",
-    q2:"Os meus dados estão seguros?",a2:"Com certeza. Os dados são cifrados e armazenados em servidores europeus (conformes com o RGPD). Não partilhamos nada com terceiros. Pode eliminar a sua conta a qualquer momento.",
-    q3:"Posso experimentar o Pro antes de comprar?",a3:"Sim! Cada nova subscrição Pro inclui 7 dias de avaliação gratuita. Pode cancelar antes do fim sem qualquer custo.",
-    q4:"Funciona apenas em Android?",a4:"Atualmente o RentTrack está disponível apenas em Android (mínimo Android 8.0). Os anúncios podem ser visualizados em qualquer navegador via link ou QR Code.",
-    cta:"📲 Transferir grátis no Google Play",sup:"Suporte",copy:"© 2025 RentTrack · Todos os direitos reservados"
+  "pt": {
+    "nav_cta": "Abrir app web",
+    "badge": "Para proprietários · Android e Web",
+    "h1": "Pare de perder tempo",
+    "h1a": "com seus aluguéis",
+    "sub": "Imóveis, inquilinos, prazos e rendas num só lugar.<br>Use a mesma conta no Android e na app web.",
+    "t1": "✅ Grátis para sempre",
+    "t2": "🔒 Dados na Europa",
+    "t3": "🇮🇹 Made in Italy",
+    "t4": "7 dias de Pro para utilizadores elegíveis",
+    "dh": "📊 Painel RentTrack",
+    "dr1": [
+      "Receitas mensais",
+      "€ 1.850"
+    ],
+    "dr2": [
+      "Imóveis geridos",
+      "3 imóveis"
+    ],
+    "dr3": [
+      "Pagamentos recebidos",
+      "✓ 3/3 pago"
+    ],
+    "dr4": [
+      "Próximo vencimento",
+      "⏰ em 5 dias"
+    ],
+    "dr5": [
+      "Recibos enviados",
+      "↑ 3 este mês"
+    ],
+    "s1": "no Android e Web,<br>a mesma conta",
+    "s2": "para começar,<br>sem prazo",
+    "s3": "Made in Italy,<br>conforme RGPD",
+    "s4": "no navegador,<br>também no PC e iPhone",
+    "p1": "Cansado de gerir tudo em Excel?",
+    "p2": "Esquece as datas de cobrança do aluguel?",
+    "p3": "Horas perdidas gerando recibos manualmente?",
+    "fl": "⚡ Funcionalidades",
+    "ft": "Tudo o que precisa.<br>Nada a mais.",
+    "fs": "O RentTrack cuida das tarefas repetitivas por você. Foque nos seus imóveis, o app faz o resto.",
+    "f1h": "Recibos automáticos",
+    "f1p": "Gere avisos de pagamento mensais com um toque. Envie PDFs a inquilinos via WhatsApp ou email.",
+    "f2h": "Rastreie pagamentos",
+    "f2p": "Registe receitas e atrasos. Histórico completo de cada inquilino.",
+    "f3h": "Relatórios financeiros",
+    "f3p": "Balanço receitas/despesas, gráficos mensais e exportação CSV/Excel num clique.",
+    "f4h": "Anúncios com QR",
+    "f4p": "Publique anúncios acessíveis sem registo. Partilhe links e QR; destaque os anúncios com Pro.",
+    "f5h": "Alertas de vencimento",
+    "f5p": "Acompanhe os prazos das rendas e contratos. Os lembretes web requerem um navegador compatível e permissão de notificações.",
+    "f6h": "Arquivo de documentos",
+    "f6p": "Com Pro, guarde contratos, recibos e documentos dos inquilinos acessíveis com a mesma conta.",
+    "tl": "💬 Avaliações",
+    "tt": "Quem usa, não volta ao Excel",
+    "pl": "💎 Preços",
+    "pt2": "Grátis para sempre,<br>Pro quando quiser",
+    "ps": "Comece grátis sem limite de tempo. Desbloqueie funções avançadas com Pro.",
+    "fb": "GRATUITO",
+    "ff": "€0<span>/sempre</span>",
+    "ff1": "Até 3 imóveis",
+    "ff2": "Unidades, inquilinos, prazos e rendas",
+    "ff3": "Anúncios, pedidos, links e QR",
+    "fn4": "Arquivo de documentos",
+    "ps_": "Plano anual",
+    "pya": "Anual",
+    "pmo": "Mensal",
+    "pyp": "19,99 €<span>/ano</span>",
+    "pys": "≈ 1,67 €/mês, com faturação anual",
+    "pmp": "2,99 €<span>/mês</span>",
+    "pms": "Renovação mensal automática",
+    "pf1": "Todas as funções Free",
+    "pf2": "Imóveis sem o limite Free",
+    "pf3": "Arquivo de documentos e contratos",
+    "pf4": "Anúncios em destaque",
+    "pf5": "Partilha sem assinatura RentTrack",
+    "pf6": "Pro também na web com a mesma conta",
+    "pn": "Preços para Itália, IVA incluído. Compra e renovações através do Google Play na app Android; preços, ofertas e disponibilidade podem variar por país. Consulte o resumo do Google Play antes de confirmar.",
+    "fal": "❓ FAQ",
+    "fat": "Tem dúvidas?",
+    "q1": "É mesmo grátis?",
+    "a1": "Sim, a versão Free é completamente gratuita e sem limite de tempo. Pode gerir até 3 imóveis sem pagar nada. O plano Pro adiciona funcionalidades avançadas e é opcional.",
+    "q2": "Os meus dados estão seguros?",
+    "a2": "Com certeza. Os dados são cifrados e armazenados em servidores europeus (conformes com o RGPD). Não partilhamos nada com terceiros. Pode eliminar a sua conta a qualquer momento.",
+    "q3": "Posso experimentar o Pro antes de comprar?",
+    "a3": "A avaliação de 7 dias está disponível para utilizadores elegíveis e é mostrada pelo Google Play antes da confirmação. Depois, a subscrição renova ao preço indicado, salvo cancelamento.",
+    "q4": "Posso usar no computador ou iPhone?",
+    "a4": "Sim. A app web em app.renttrack.it funciona no navegador em computadores, Android e iPhone e pode ser adicionada ao ecrã inicial em navegadores compatíveis. Use a mesma conta RentTrack. Os anúncios públicos não requerem registo.",
+    "cta": "📲 Transferir grátis no Google Play",
+    "sup": "Suporte",
+    "copy": "© 2026 RentTrack · Todos os direitos reservados",
+    "free_pdf": "Avisos e recibos PDF",
+    "free_reports": "Relatórios e exportação CSV/Excel",
+    "q5": "Como compro Pro e uso na web?",
+    "a5": "Compre ou restaure a subscrição na app Android através do Google Play com a mesma conta RentTrack. Depois abra a app web e atualize o plano em Conta, Free e Pro. A app web não inicia novas cobranças.",
+    "web_cta": "Abrir a app web",
+    "public_cta": "Procura casa? Explore os anúncios",
+    "pro_cta": "Comprar Pro na app Android",
+    "demo_note": "Pré-visualização com dados de exemplo"
   },
-  de:{
-    nav_cta:"⭐ Pro testen",
-    badge:"✨ App für Vermieter · Android",
-    h1:"Hören Sie auf, Zeit zu verlieren",h1a:"mit Ihren Mietverhältnissen",
-    sub:"Mietzinsquittungen, Zahlungen und Fristen — automatisch.<br>Die App, die für Vermieter gemacht wurde.",
-    t1:"✅ Dauerhaft kostenlos",t2:"🔒 Daten in Europa",t3:"🇮🇹 Made in Italy",t4:"⭐ 7 Tage Pro gratis",
-    dh:"📊 RentTrack Dashboard",
-    dr1:["Monatliche Einnahmen","€ 1.850"],dr2:["Verwaltete Objekte","3 Objekte"],
-    dr3:["Erhaltene Zahlungen","✓ 3/3 bezahlt"],dr4:["Nächste Fälligkeit","⏰ in 5 Tagen"],dr5:["Gesendete Quittungen","↑ 3 diesen Monat"],
-    s1:"für die Verwaltung<br>eines Objekts",s2:"zum Starten,<br>kein Ablaufdatum",s3:"Made in Italy,<br>DSGVO-konform",s4:"kompatibel,<br>kein Browser nötig",
-    p1:"Müde, alles in Excel zu verwalten?",p2:"Vergessen Sie Mietfälligkeiten?",p3:"Stunden verschwendet, um Quittungen manuell zu erstellen?",
-    fl:"⚡ Funktionen",ft:"Alles was Sie brauchen.<br>Nichts Überflüssiges.",
-    fs:"RentTrack erledigt die Routineaufgaben für Sie. Sie kümmern sich um Ihre Objekte, die App erledigt den Rest.",
-    f1h:"Automatische Quittungen",f1p:"Erstellen Sie monatliche Zahlungsaufforderungen mit einem Tipp. PDFs per WhatsApp oder E-Mail senden.",
-    f2h:"Zahlungen verfolgen",f2p:"Einnahmen und Zahlungsrückstände erfassen. Vollständige Historie für jeden Mieter.",
-    f3h:"Finanzberichte",f3p:"Einnahmen-/Ausgabenbilanz, Monatsdiagramme und CSV/Excel-Export mit einem Klick.",
-    f4h:"Inserate mit QR",f4p:"Inserate mit Fotos veröffentlichen, Links und QR-Codes teilen. Pro-Inserate ganz oben.",
-    f5h:"Fälligkeitswarnungen",f5p:"Warnungen vor Ablauf von Quittungen und Verträgen. Kein Vergessen mehr.",
-    f6h:"Dokumentenarchiv",f6p:"Verträge, Quittungen und Mieterdokumente hochladen. Immer zugänglich.",
-    tl:"💬 Bewertungen",tt:"Wer es nutzt, kehrt nie zu Excel zurück",
-    pl:"💎 Preise",pt:"Dauerhaft kostenlos,<br>Pro wann Sie wollen",ps:"Starten Sie kostenlos ohne Zeitlimit. Schalten Sie erweiterte Funktionen mit Pro frei.",
-    fb:"KOSTENLOS",ff:"€0<span>/immer</span>",
-    ff1:"Bis zu 3 Objekte",ff2:"Mieter- und Quittungsverwaltung",ff3:"Inserate mit QR-Code",
-    fn1:"Zahlungsaufforderungen senden",fn2:"Vollständige Finanzberichte",fn3:"CSV/Excel-Export",fn4:"Dokumentenarchiv",
-    ps_:"🏆 33% sparen",pya:"Jährlich",pmo:"Monatlich",
-    pyp:"€39,99<span style='-webkit-text-fill-color:var(--muted)'>/Jahr</span>",pys:"≈ €3,33/Monat · 7 Tage kostenlos",
-    pmp:"€4,99<span>/Monat</span>",pms:"Jederzeit kündbar",
-    pf1:"Unbegrenzte Objekte",pf2:"Zahlungsaufforderungen senden",pf3:"Vollständige Finanzberichte",
-    pf4:"CSV & Excel-Export",pf5:"Dokumentenarchiv",pf6:"⭐ Inserate ganz oben in der Vitrine",pf7:"QR und Link ohne Branding",
-    pn:"💳 Sichere Zahlung via Google Play · <strong>Heute keine Abbuchung</strong> · Jederzeit kündbar",
-    fal:"❓ FAQ",fat:"Haben Sie Fragen?",
-    q1:"Ist es wirklich kostenlos?",a1:"Ja, die Free-Version ist komplett kostenlos und zeitlich unbegrenzt. Sie können bis zu 3 Objekte verwalten, ohne etwas zu bezahlen. Pro fügt erweiterte Funktionen hinzu und ist optional.",
-    q2:"Sind meine Daten sicher?",a2:"Absolut. Daten sind verschlüsselt und auf europäischen Servern gespeichert (DSGVO-konform). Wir teilen nichts mit Dritten. Sie können Ihr Konto jederzeit löschen.",
-    q3:"Kann ich Pro vor dem Kauf testen?",a3:"Ja! Jedes neue Pro-Abonnement beinhaltet 7 Tage kostenlose Testphase. Sie können vor Ablauf ohne Kosten kündigen.",
-    q4:"Funktioniert es nur auf Android?",a4:"Derzeit ist RentTrack nur auf Android verfügbar (mindestens Android 8.0). Inserate sind über jeden Browser via Link oder QR-Code abrufbar.",
-    cta:"📲 Kostenlos auf Google Play herunterladen",sup:"Support",copy:"© 2025 RentTrack · Alle Rechte vorbehalten"
+  "de": {
+    "nav_cta": "Web-App öffnen",
+    "badge": "Für Vermieter · Android und Web",
+    "h1": "Hören Sie auf, Zeit zu verlieren",
+    "h1a": "mit Ihren Mietverhältnissen",
+    "sub": "Immobilien, Mieter, Fälligkeiten und Zahlungen an einem Ort.<br>Nutzen Sie dasselbe Konto auf Android und in der Web-App.",
+    "t1": "✅ Dauerhaft kostenlos",
+    "t2": "🔒 Daten in Europa",
+    "t3": "🇮🇹 Made in Italy",
+    "t4": "7 Tage Pro-Test für berechtigte Nutzer",
+    "dh": "📊 RentTrack Dashboard",
+    "dr1": [
+      "Monatliche Einnahmen",
+      "€ 1.850"
+    ],
+    "dr2": [
+      "Verwaltete Objekte",
+      "3 Objekte"
+    ],
+    "dr3": [
+      "Erhaltene Zahlungen",
+      "✓ 3/3 bezahlt"
+    ],
+    "dr4": [
+      "Nächste Fälligkeit",
+      "⏰ in 5 Tagen"
+    ],
+    "dr5": [
+      "Gesendete Quittungen",
+      "↑ 3 diesen Monat"
+    ],
+    "s1": "auf Android und Web,<br>dasselbe Konto",
+    "s2": "zum Starten,<br>kein Ablaufdatum",
+    "s3": "Made in Italy,<br>DSGVO-konform",
+    "s4": "im Browser,<br>auch auf PC und iPhone",
+    "p1": "Müde, alles in Excel zu verwalten?",
+    "p2": "Vergessen Sie Mietfälligkeiten?",
+    "p3": "Stunden verschwendet, um Quittungen manuell zu erstellen?",
+    "fl": "⚡ Funktionen",
+    "ft": "Alles was Sie brauchen.<br>Nichts Überflüssiges.",
+    "fs": "RentTrack erledigt die Routineaufgaben für Sie. Sie kümmern sich um Ihre Objekte, die App erledigt den Rest.",
+    "f1h": "Automatische Quittungen",
+    "f1p": "Erstellen Sie monatliche Zahlungsaufforderungen mit einem Tipp. PDFs per WhatsApp oder E-Mail senden.",
+    "f2h": "Zahlungen verfolgen",
+    "f2p": "Einnahmen und Zahlungsrückstände erfassen. Vollständige Historie für jeden Mieter.",
+    "f3h": "Finanzberichte",
+    "f3p": "Einnahmen-/Ausgabenbilanz, Monatsdiagramme und CSV/Excel-Export mit einem Klick.",
+    "f4h": "Inserate mit QR",
+    "f4p": "Veröffentlichen Sie Inserate ohne Registrierungspflicht für Suchende. Teilen Sie Links und QR-Codes; heben Sie Inserate mit Pro hervor.",
+    "f5h": "Fälligkeitswarnungen",
+    "f5p": "Behalten Sie Miet- und Vertragsfristen im Blick. Web-Erinnerungen benötigen einen kompatiblen Browser und die Benachrichtigungsfreigabe.",
+    "f6h": "Dokumentenarchiv",
+    "f6p": "Mit Pro speichern Sie Verträge, Belege und Mieterdokumente, erreichbar über dasselbe Konto.",
+    "tl": "💬 Bewertungen",
+    "tt": "Wer es nutzt, kehrt nie zu Excel zurück",
+    "pl": "💎 Preise",
+    "pt": "Dauerhaft kostenlos,<br>Pro wann Sie wollen",
+    "ps": "Starten Sie kostenlos ohne Zeitlimit. Schalten Sie erweiterte Funktionen mit Pro frei.",
+    "fb": "KOSTENLOS",
+    "ff": "€0<span>/immer</span>",
+    "ff1": "Bis zu 3 Objekte",
+    "ff2": "Einheiten, Mieter, Fälligkeiten und Zahlungen",
+    "ff3": "Inserate, Anfragen, Links und QR-Codes",
+    "fn4": "Dokumentenarchiv",
+    "ps_": "Jahresabo",
+    "pya": "Jährlich",
+    "pmo": "Monatlich",
+    "pyp": "19,99 €<span>/Jahr</span>",
+    "pys": "≈ 1,67 €/Monat, jährlich abgerechnet",
+    "pmp": "2,99 €<span>/Monat</span>",
+    "pms": "Automatische monatliche Verlängerung",
+    "pf1": "Alle Free-Funktionen",
+    "pf2": "Immobilien über das Free-Limit hinaus",
+    "pf3": "Dokumenten- und Vertragsarchiv",
+    "pf4": "Hervorgehobene Inserate",
+    "pf5": "Teilen ohne RentTrack-Signatur",
+    "pf6": "Pro auch im Web mit demselben Konto",
+    "pn": "Preise für Italien inklusive Mehrwertsteuer. Kauf und Verlängerungen über Google Play in der Android-App; Preise, Angebote und Verfügbarkeit können je nach Land variieren. Prüfen Sie die Google-Play-Zusammenfassung vor der Bestätigung.",
+    "fal": "❓ FAQ",
+    "fat": "Haben Sie Fragen?",
+    "q1": "Ist es wirklich kostenlos?",
+    "a1": "Ja, die Free-Version ist komplett kostenlos und zeitlich unbegrenzt. Sie können bis zu 3 Objekte verwalten, ohne etwas zu bezahlen. Pro fügt erweiterte Funktionen hinzu und ist optional.",
+    "q2": "Sind meine Daten sicher?",
+    "a2": "Absolut. Daten sind verschlüsselt und auf europäischen Servern gespeichert (DSGVO-konform). Wir teilen nichts mit Dritten. Sie können Ihr Konto jederzeit löschen.",
+    "q3": "Kann ich Pro vor dem Kauf testen?",
+    "a3": "Der 7-Tage-Test ist für berechtigte Nutzer verfügbar und wird vor der Bestätigung in Google Play angezeigt. Danach verlängert sich das Abo zum angezeigten Preis, sofern es nicht gekündigt wird.",
+    "q4": "Kann ich es am Computer oder iPhone nutzen?",
+    "a4": "Ja. Die Web-App auf app.renttrack.it funktioniert im Browser auf Computern, Android und iPhone und lässt sich in kompatiblen Browsern zum Startbildschirm hinzufügen. Melden Sie sich mit demselben RentTrack-Konto an. Öffentliche Inserate sind ohne Registrierung zugänglich.",
+    "cta": "📲 Kostenlos auf Google Play herunterladen",
+    "sup": "Support",
+    "copy": "© 2026 RentTrack · Alle Rechte vorbehalten",
+    "free_pdf": "Zahlungsmitteilungen und Belege als PDF",
+    "free_reports": "Berichte und CSV-/Excel-Export",
+    "q5": "Wie kaufe ich Pro und nutze es im Web?",
+    "a5": "Kaufen Sie das Abo in der Android-App über Google Play oder stellen Sie es dort wieder her, mit demselben RentTrack-Konto. Öffnen Sie danach die Web-App und aktualisieren Sie den Tarif unter Konto, Free und Pro. Die Web-App löst keine neuen Zahlungen aus.",
+    "web_cta": "Web-App öffnen",
+    "public_cta": "Wohnung gesucht? Inserate ansehen",
+    "pro_cta": "Pro in der Android-App kaufen",
+    "demo_note": "Vorschau mit Beispieldaten"
   }
 };
 
@@ -547,6 +926,7 @@ function renderLS(){
 const SUPABASE_URL = "https://zjqrtuposdrimzjoydgh.supabase.co";
 const ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpqcXJ0dXBvc2RyaW16am95ZGdoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgzMzE5MDMsImV4cCI6MjA5MzkwNzkwM30.dLvc0pPrfIXiBGJSDTnRtNU6FRppFPSr86pLwHD35j4";
 const HEADERS = { "apikey": ANON_KEY, "Authorization": `Bearer ${ANON_KEY}` };
+const WEB_URL = "https://app.renttrack.it/";
 const PLAY_URL = "https://play.google.com/store/apps/details?id=com.gianlucadelfini.renttrack";
 
 const params = new URLSearchParams(window.location.search);
@@ -816,6 +1196,7 @@ function showLanding() {
   app.classList.remove("hidden");
   const T = LP[currentLang] || LP.it;
   const pt = T.pt2 || T.pt;
+  document.querySelector('meta[name="theme-color"]').content = "#ffffff";
   app.innerHTML = `
     <div class="landing">
       <div class="bg-orbs"><div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div></div>
@@ -825,7 +1206,7 @@ function showLanding() {
       <nav class="lp-nav">
         <div class="lp-logo"><img class="lp-logo-mark" src="assets/renttrack-logo.png" alt="RentTrack logo"/><span class="lp-logo-name">RentTrack</span></div>
         ${renderLS()}
-        <a class="lp-nav-cta" href="${PLAY_URL}" target="_blank">${T.nav_cta}</a>
+        <a class="lp-nav-cta" href="${WEB_URL}#accedi">${T.nav_cta}</a>
       </nav>
 
       <!-- HERO -->
@@ -834,6 +1215,8 @@ function showLanding() {
           <div class="lp-badge">${T.badge}</div>
           <h1 class="lp-headline">${T.h1}<br><span class="lp-headline-accent">${T.h1a}</span></h1>
           <p class="lp-sub">${T.sub}</p>
+          <div class="lp-hero-actions"><a class="lp-btn-primary" href="${WEB_URL}#accedi">${T.web_cta}</a><a class="lp-btn-secondary" href="${PLAY_URL}" target="_blank" rel="noopener noreferrer">${T.cta}</a></div>
+          <a class="lp-public-link" href="${WEB_URL}#cerca-casa">${T.public_cta}</a>
           <div class="lp-trust-row">
             <span class="lp-trust-pill">${T.t1}</span>
             <span class="lp-trust-pill">${T.t2}</span>
@@ -843,7 +1226,7 @@ function showLanding() {
         </div>
         <div class="lp-hero-visual">
           <div class="hero-card">
-            <div class="hc-header">${T.dh}</div>
+            <div class="hc-header">${T.dh}</div><p class="hc-demo-note">${T.demo_note}</p>
             <div class="hc-row"><span class="hc-label">${T.dr1[0]}</span><span class="hc-val cyan">${T.dr1[1]}</span></div>
             <div class="hc-row"><span class="hc-label">${T.dr2[0]}</span><span class="hc-val">${T.dr2[1]}</span></div>
             <div class="hc-row"><span class="hc-label">${T.dr3[0]}</span><span class="hc-val"><span class="hc-chip">${T.dr3[1]}</span></span></div>
@@ -855,10 +1238,10 @@ function showLanding() {
 
       <!-- STATS -->
       <div class="lp-stats anim-reveal">
-        <div class="stat-item"><div class="stat-num">5 min</div><div class="stat-label">${T.s1}</div></div>
+        <div class="stat-item"><div class="stat-num">1 account</div><div class="stat-label">${T.s1}</div></div>
         <div class="stat-item"><div class="stat-num">€0</div><div class="stat-label">${T.s2}</div></div>
         <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">${T.s3}</div></div>
-        <div class="stat-item"><div class="stat-num">Android<br>8+</div><div class="stat-label">${T.s4}</div></div>
+        <div class="stat-item"><div class="stat-num">PWA</div><div class="stat-label">${T.s4}</div></div>
       </div>
 
       <!-- PAIN POINTS -->
@@ -907,13 +1290,11 @@ function showLanding() {
             <div class="price-features">
               <div class="pf-item pf-yes"><span class="pf-check">✓</span> ${T.ff1}</div>
               <div class="pf-item pf-yes"><span class="pf-check">✓</span> ${T.ff2}</div>
+              <div class="pf-item pf-yes"><span class="pf-check">✓</span> ${T.free_pdf}</div>
+              <div class="pf-item pf-yes"><span class="pf-check">✓</span> ${T.free_reports}</div>
               <div class="pf-item pf-yes"><span class="pf-check">✓</span> ${T.ff3}</div>
-              <div class="pf-item"><span class="pf-x">✗</span> ${T.fn1}</div>
-              <div class="pf-item"><span class="pf-x">✗</span> ${T.fn2}</div>
-              <div class="pf-item"><span class="pf-x">✗</span> ${T.fn3}</div>
               <div class="pf-item"><span class="pf-x">✗</span> ${T.fn4}</div>
-            </div>
-          </div>
+            </div>     </div>
           <div class="price-card pro">
             <span class="price-badge pro-badge">⭐ PRO</span>
             <div class="price-name" style="color:var(--cyan)">Pro</div>
@@ -936,11 +1317,12 @@ function showLanding() {
               <div class="pf-item pf-yes"><span class="pf-check">✓</span> ${T.pf4}</div>
               <div class="pf-item pf-yes"><span class="pf-check">✓</span> ${T.pf5}</div>
               <div class="pf-item pf-yes"><span class="pf-check">✓</span> ${T.pf6}</div>
-              <div class="pf-item pf-yes"><span class="pf-check">✓</span> ${T.pf7}</div>
+
             </div>
           </div>
         </div>
         <p class="price-anchor">${T.pn}</p>
+        <div class="lp-price-cta"><a class="lp-btn-secondary" href="${PLAY_URL}" target="_blank" rel="noopener noreferrer">${T.pro_cta}</a></div>
       </section>
 
       <!-- FAQ -->
@@ -952,18 +1334,20 @@ function showLanding() {
           <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q"><span>${T.q2}</span><span class="faq-arrow">+</span></div><div class="faq-a"><p class="faq-a-inner">${T.a2}</p></div></div>
           <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q"><span>${T.q3}</span><span class="faq-arrow">+</span></div><div class="faq-a"><p class="faq-a-inner">${T.a3}</p></div></div>
           <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q"><span>${T.q4}</span><span class="faq-arrow">+</span></div><div class="faq-a"><p class="faq-a-inner">${T.a4}</p></div></div>
+          <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q"><span>${T.q5}</span><span class="faq-arrow">+</span></div><div class="faq-a"><p class="faq-a-inner">${T.a5}</p></div></div>
         </div>
       </section>
 
       <!-- FINAL CTA -->
       <section class="lp-final-cta anim-reveal">
-        <a class="lp-btn-primary" href="${PLAY_URL}" target="_blank"><span>📲</span> ${T.cta}</a>
+        <a class="lp-btn-primary" href="${WEB_URL}#accedi">${T.web_cta}</a><a class="lp-public-link" href="${WEB_URL}#cerca-casa">${T.public_cta}</a>
       </section>
 
       <!-- FOOTER -->
       <footer class="lp-footer">
         <div class="lp-footer-links">
           <a href="/privacy.html">Privacy Policy</a>
+          <a href="${WEB_URL}#accedi">${T.web_cta}</a>
           <a href="mailto:support@renttrack.it">${T.sup}</a>
           <a href="${PLAY_URL}" target="_blank">Google Play</a>
         </div>
@@ -996,3 +1380,4 @@ init();
 </script>
 </body>
 </html>
+
