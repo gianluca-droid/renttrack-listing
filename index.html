@@ -4,8 +4,8 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta name="theme-color" content="#080E1C"/>
-<meta name="description" content="RentTrack — L'app italiana per gestire affitti, inquilini e cedolini. Disponibile su Android e Web, con lo stesso account."/>
-<title>RentTrack — Gestione Affitti Semplice</title>
+<meta name="description" content="Gestisci immobili, inquilini, canoni, incassi e scadenze con RentTrack. Avvisi e ricevute PDF, report e annunci. Gratis fino a 3 immobili, su Web e Android."/>
+<title>RentTrack | Gestionale affitti per proprietari su Web e Android</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -904,7 +904,12 @@ const LP = {
   }
 };
 
-let currentLang = localStorage.getItem("renttrack_lang") || navigator.language.slice(0,2).toLowerCase();
+// La landing principale ha una lingua stabile; i visitatori possono scegliere le altre lingue.
+// Gli annunci e le vetrine mantengono il comportamento di localizzazione precedente.
+const landingLocaleParams = new URLSearchParams(window.location.search);
+const defaultLocale = landingLocaleParams.get("id") || landingLocaleParams.get("showcase")
+  ? navigator.language.slice(0,2).toLowerCase() : "it";
+let currentLang = localStorage.getItem("renttrack_lang") || defaultLocale;
 if (!LP[currentLang]) currentLang = "it";
 document.documentElement.lang = currentLang;
 
