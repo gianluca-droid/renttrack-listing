@@ -31,7 +31,9 @@ export function sanitizeGrowthEvent(event, origin, surface) {
     if (typeof event.properties.utm_campaign === 'string' && /^[a-z0-9]$/.test(event.properties.utm_campaign))
         properties.utm_campaign = event.properties.utm_campaign;
     const result = { event: event.event, properties };
-    if (typeof event.timestamp === 'string' && /^\d{4}-\d{2}-\d{2}T[\d:.]+Z$/.test(event.timestamp))
+    if (event.timestamp instanceof Date && Number.isFinite(event.timestamp.getTime()))
+        result.timestamp = event.timestamp.toISOString();
+    else if (typeof event.timestamp === 'string' && /^\d{4}-\d{2}-\d{2}T[\d:.]+Z$/.test(event.timestamp))
         result.timestamp = event.timestamp;
     if (typeof event.uuid === 'string' && randomId.test(event.uuid))
         result.uuid = event.uuid;
