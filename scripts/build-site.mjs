@@ -9,6 +9,8 @@ const origin = 'https://renttrack.it';
 const play = 'https://play.google.com/store/apps/details?id=com.gianlucadelfini.renttrack';
 const instagram = 'https://www.instagram.com/gianlucadelfini2026/';
 const logo = `${origin}/assets/renttrack-logo.png`;
+const growth = JSON.parse(await readFile(path.join(root, 'growth-config.json'), 'utf8'));
+function growthScript(html) { return growth.enabled ? html.replace('</body>', '<script type="module" src="/assets/growth/entry.js"></script>\n</body>') : html; }
 const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const plain = value => String(value).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
 const json = value => JSON.stringify(value).replace(/</g, '\\u003c');
@@ -99,9 +101,10 @@ const graph = { '@context': 'https://schema.org', '@graph': [
   { '@type': 'FAQPage', mainEntity: [1,2,3,4,5].map(i => ({ '@type': 'Question', name: plain(translations.it[`q${i}`]), acceptedAnswer: { '@type': 'Answer', text: plain(translations.it[`a${i}`]) } })) },
 ] };
 index = index.replace('</head>', `<script id="landing-structured-data" type="application/ld+json">${json(graph)}</script>\n<noscript><style>.landing .faq-a{max-height:none}.landing .faq-arrow{display:none}</style></noscript>\n</head>`);
-await writeFile(path.join(out, 'index.html'), index);
+await writeFile(path.join(out, 'index.html'), growthScript(index));
 
 let privacy = await readFile(path.join(root, 'privacy.html'), 'utf8');
+privacy = privacy.replace('const GROWTH_ANALYTICS_ENABLED = false;', `const GROWTH_ANALYTICS_ENABLED = ${Boolean(growth.enabled)};`);
 const privacyRendered = render(privacy, 'privacy.html');
 for (const id of ['main-content', 'footer-content', 'lang-sel']) privacy = privacy.replace(new RegExp(`(<(?:main|footer|div)[^>]*id="${id}"[^>]*>)(</(?:main|footer|div)>)`), (_, a, b) => a + privacyRendered.elements.get(id).innerHTML + b);
 const privacyTitle = 'Privacy e trattamento dei dati | RentTrack';
@@ -109,11 +112,11 @@ const privacyDescription = 'Informativa RentTrack: dati di account, immobili e i
 privacy = privacy.replace('<title>Privacy Policy — RentTrack</title>', `<title>${privacyTitle}</title>`)
   .replace('<meta name="description" content="Privacy Policy — RentTrack"/>', `<meta name="description" content="${privacyDescription}"/>`);
 privacy = addHead(privacy, { title: privacyTitle, description: privacyDescription, url: `${origin}/privacy.html` });
-await writeFile(path.join(out, 'privacy.html'), privacy);
+await writeFile(path.join(out, 'privacy.html'), growthScript(privacy));
 
 function infoPage(title, description, content) {
-  return `<!doctype html><html lang="it"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>${title}</title><meta name="description" content="${esc(description)}"/>${head({title, description, url: `${origin}/${content.slug}.html`})}<style>
-*{box-sizing:border-box}body{margin:0;background:#f5f7f3;color:#24352d;font:16px/1.7 system-ui,sans-serif}header,main,footer{max-width:820px;margin:auto;padding:24px}header{border-bottom:1px solid #dce5dc}a{color:#126c60}h1{font-size:clamp(30px,5vw,44px);line-height:1.2}h2{font-size:22px}main{min-height:65vh}nav,footer{display:flex;gap:20px;flex-wrap:wrap}.card{background:white;border:1px solid #dce5dc;border-radius:16px;padding:24px;margin:24px 0}.button{display:inline-block;background:#126c60;color:white;border-radius:12px;padding:12px 20px;text-decoration:none}a:focus-visible{outline:3px solid #126c60;outline-offset:4px}</style></head><body><header><nav><a href="/">RentTrack</a><a href="/chi-siamo.html">Chi siamo</a><a href="/contatti.html">Contatti</a></nav></header><main>${content.html}</main><footer><a href="/">Gestionale affitti RentTrack</a><a href="/privacy.html">Informativa privacy</a><a href="${instagram}" rel="noopener noreferrer">Instagram</a><a href="${play}" rel="noopener noreferrer">Google Play</a></footer></body></html>`;
+  return growthScript(`<!doctype html><html lang="it"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>${title}</title><meta name="description" content="${esc(description)}"/>${head({title, description, url: `${origin}/${content.slug}.html`})}<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f3;color:#24352d;font:16px/1.7 system-ui,sans-serif}header,main,footer{max-width:820px;margin:auto;padding:24px}header{border-bottom:1px solid #dce5dc}a{color:#126c60}h1{font-size:clamp(30px,5vw,44px);line-height:1.2}h2{font-size:22px}main{min-height:65vh}nav,footer{display:flex;gap:20px;flex-wrap:wrap}.card{background:white;border:1px solid #dce5dc;border-radius:16px;padding:24px;margin:24px 0}.button{display:inline-block;background:#126c60;color:white;border-radius:12px;padding:12px 20px;text-decoration:none}a:focus-visible{outline:3px solid #126c60;outline-offset:4px}</style></head><body><header><nav><a href="/">RentTrack</a><a href="/chi-siamo.html">Chi siamo</a><a href="/contatti.html">Contatti</a></nav></header><main>${content.html}</main><footer><a href="/">Gestionale affitti RentTrack</a><a href="/privacy.html">Informativa privacy</a><a href="${instagram}" rel="noopener noreferrer">Instagram</a><a href="${play}" rel="noopener noreferrer">Google Play</a></footer></body></html>`);
 }
 await writeFile(path.join(out, 'chi-siamo.html'), infoPage('Chi sviluppa RentTrack | Gestionale affitti', 'RentTrack è sviluppato da Gianluca Delfini. Scopri il gestionale per organizzare immobili, inquilini, incassi e scadenze su Android e Web.', {
   slug: 'chi-siamo', html: `<h1>Chi sviluppa RentTrack</h1><p id="gianluca"><strong>Gianluca Delfini</strong> è lo sviluppatore di RentTrack.</p><p>RentTrack aiuta i proprietari privati a organizzare immobili, inquilini, canoni, incassi registrati e scadenze. Include avvisi e ricevute PDF, report e annunci condivisibili.</p><div class="card"><h2>Android e Web, lo stesso account</h2><p>L’app Android è disponibile su Google Play. La versione Web funziona dal browser anche su PC e iPhone. Puoi provare la demo con dati di esempio prima di inserire i tuoi dati.</p><p>Il piano Free include fino a 3 immobili. Pro costa in Italia 2,99 € al mese oppure 19,99 € all’anno, IVA inclusa, e si acquista nell’app Android tramite Google Play.</p><a class="button" href="https://app.renttrack.it/">Apri RentTrack sul Web</a></div><h2>Informazioni e assistenza</h2><p>Per domande o segnalazioni visita la <a href="/contatti.html">pagina dei contatti</a>. Le modalità di trattamento dei dati sono descritte nell’<a href="/privacy.html">informativa privacy</a>.</p>`,
@@ -124,3 +127,12 @@ await writeFile(path.join(out, 'contatti.html'), infoPage('Contatti e assistenza
 const pages = ['/', '/privacy.html', '/chi-siamo.html', '/contatti.html'];
 await writeFile(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(p => `  <url><loc>${origin}${p}</loc><lastmod>2026-12-04</lastmod></url>`).join('\n')}\n</urlset>\n`);
 console.log(`Built ${pages.length} static pages; landing and privacy are readable without JavaScript.`);
+// GitHub Pages cannot send a 302 from static hosting. Serve reserved
+// HeyCatch short paths as small noindex redirect pages, even without JS.
+for (const character of 'abcdefghijklmnopqrstuvwxyz0123456789') {
+  const target = `${origin}/?utm_source=heycatch&utm_campaign=${character}`;
+  const dir = path.join(out, character);
+  await mkdir(dir, { recursive: true });
+  await writeFile(path.join(dir, 'index.html'), `<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0;url=${esc(target)}"><link rel="canonical" href="${origin}/"><title>Apri RentTrack</title></head><body><a href="${esc(target)}">Apri RentTrack</a></body></html>`);
+}
+console.log(`HeyCatch analytics: ${growth.enabled ? 'enabled with visitor consent' : 'OFF pending owner approval'}. 36 short-link redirects prepared.`);

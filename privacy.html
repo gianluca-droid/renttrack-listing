@@ -55,11 +55,20 @@ footer a{color:#475569}
 <footer id="footer-content"></footer>
 
 <script>
+const GROWTH_ANALYTICS_ENABLED = false;
+const GROWTH_INFO = {
+  it: { title: 'Statistiche facoltative HeyCatch', body: 'Solo dopo il consenso, HeyCatch riceve un identificatore casuale della sessione, pagine pubbliche visitate e azioni generiche, come apertura della demo, richiesta di registrazione e consultazione dei piani. Il tracciamento non include nomi, email, identificativi di account, dati di immobili o inquilini, importi, documenti, testi dei moduli o parametri privati degli URL. Per attribuire le visite conserviamo solo codici di canale predefiniti e una campagna composta da una lettera o cifra. La raccolta dell’indirizzo IP per le statistiche è disattivata. Il fornitore riceve comunque l’indirizzo IP necessario alla connessione tecnica. L’identificatore viene conservato nel sessionStorage del browser per la sessione; la scelta è conservata localmente finché non viene modificata o cancellata. Puoi rifiutare o revocare il consenso con “Preferenze statistiche”, senza limitare le funzioni di RentTrack. I dati già inviati possono essere oggetto di richiesta all’assistenza. Le misurazioni non indicano persone uniche né acquisti Android confermati.' },
+  en: { title: 'Optional HeyCatch analytics', body: 'Only after consent, HeyCatch receives a random session identifier, visited public pages and general actions such as opening the demo, requesting registration and viewing plans. Tracking excludes names, emails, account IDs, property and tenant data, amounts, documents, form text and private URL parameters. Attribution retains only predefined channel codes and a campaign consisting of one letter or digit. Statistical IP collection is disabled; the provider still receives the IP needed for the technical connection. The identifier stays in browser sessionStorage for the session; your choice is stored locally until changed or cleared. Reject or withdraw consent through “Analytics preferences” without limiting RentTrack features. Contact support about previously sent data. These measurements do not establish unique people or confirmed Android purchases.' },
+  fr: { title: 'Statistiques facultatives HeyCatch', body: 'Après accord uniquement, HeyCatch reçoit un identifiant aléatoire de session, les pages publiques visitées et des actions générales : démo, demande d’inscription et consultation des offres. Aucun nom, email, identifiant de compte, donnée de bien ou locataire, montant, document, texte de formulaire ou paramètre privé d’URL n’est transmis. Seuls des codes de canal prédéfinis et une campagne composée d’une lettre ou d’un chiffre servent à attribuer les visites. La collecte statistique de l’IP est désactivée ; le fournisseur reçoit l’IP nécessaire à la connexion technique. L’identifiant reste dans sessionStorage pour la session ; le choix reste local jusqu’à modification ou suppression. Vous pouvez refuser ou retirer l’accord dans les préférences statistiques sans limiter RentTrack. Contactez l’assistance pour les données déjà envoyées. Ces mesures ne prouvent ni personnes uniques ni achats Android confirmés.' },
+  es: { title: 'Estadísticas opcionales de HeyCatch', body: 'Solo con consentimiento, HeyCatch recibe un identificador aleatorio de sesión, páginas públicas visitadas y acciones generales como abrir la demo, solicitar registro o consultar planes. Se excluyen nombres, emails, identificadores de cuenta, datos de inmuebles e inquilinos, importes, documentos, formularios y parámetros privados de URL. La atribución conserva solo códigos de canal predefinidos y una campaña de una letra o cifra. No se conserva la IP para estadísticas; el proveedor recibe la IP necesaria para la conexión técnica. El identificador permanece en sessionStorage durante la sesión; la elección se guarda localmente hasta cambiarla o borrarla. Puedes rechazar o retirar el consentimiento en las preferencias sin limitar RentTrack. Contacta con soporte sobre datos ya enviados. Estas medidas no acreditan personas únicas ni compras Android confirmadas.' },
+  pt: { title: 'Estatísticas opcionais HeyCatch', body: 'Só após consentimento, o HeyCatch recebe um identificador aleatório de sessão, páginas públicas visitadas e ações gerais, como abrir a demo, pedir registo e consultar planos. Excluem-se nomes, emails, IDs de conta, dados de imóveis e inquilinos, valores, documentos, texto de formulários e parâmetros privados de URL. A atribuição conserva apenas códigos de canal predefinidos e uma campanha de uma letra ou algarismo. A recolha estatística de IP está desativada; o fornecedor recebe o IP necessário à ligação técnica. O identificador fica em sessionStorage durante a sessão; a escolha fica localmente até ser alterada ou apagada. Pode recusar ou retirar o consentimento nas preferências sem limitar o RentTrack. Contacte o suporte sobre dados já enviados. Estas medidas não demonstram pessoas únicas nem compras Android confirmadas.' },
+  de: { title: 'Optionale HeyCatch-Statistiken', body: 'Nur nach Zustimmung erhält HeyCatch eine zufällige Sitzungskennung, besuchte öffentliche Seiten und allgemeine Aktionen wie Demoaufruf, Registrierungsanfrage und Tarifansicht. Namen, E-Mails, Kontokennungen, Immobilien- und Mieterdaten, Beträge, Dokumente, Formulartexte und private URL-Parameter werden ausgeschlossen. Zur Zuordnung werden nur vorgegebene Kanalcodes und eine Kampagne aus einem Buchstaben oder einer Ziffer verwendet. Die statistische IP-Erfassung ist deaktiviert; der Anbieter erhält die technisch notwendige Verbindungs-IP. Die Kennung bleibt für die Sitzung im sessionStorage; die Auswahl bleibt lokal bis zur Änderung oder Löschung. Ablehnung oder Widerruf in den Statistikeinstellungen schränken RentTrack nicht ein. Für bereits gesendete Daten kontaktieren Sie den Support. Diese Messungen belegen weder eindeutige Personen noch bestätigte Android-Käufe.' },
+};
 const PP = {
   it:{
     sub:"Gestione Affitti",
     title:"Informativa sulla Privacy",
-    updated:"Ultimo aggiornamento: 29 novembre 2026",
+    updated:"Ultimo aggiornamento: 4 dicembre 2026",
     intro:"La presente Privacy Policy descrive come <strong>RentTrack - Gestione Affitti</strong> raccoglie, utilizza e protegge i dati personali degli utenti, in conformità al Regolamento Europeo sulla Protezione dei Dati (GDPR - Reg. UE 2016/679).",
     s1:"👤 Titolare del trattamento",
     s1c:"<strong>Gianluca Delfini</strong><br/>Email: <a href='mailto:support@renttrack.it'>support@renttrack.it</a><br/>Sito web: <a href='https://renttrack.it'>renttrack.it</a>",
@@ -87,7 +96,7 @@ const PP = {
   en:{
     sub:"Rental Management",
     title:"Privacy Policy",
-    updated:"Last updated: 29 November 2026",
+    updated:"Last updated: 4 December 2026",
     intro:"This Privacy Policy describes how <strong>RentTrack - Rental Management</strong> collects, uses and protects users' personal data, in compliance with the European General Data Protection Regulation (GDPR - EU Reg. 2016/679).",
     s1:"👤 Data Controller",
     s1c:"<strong>Gianluca Delfini</strong><br/>Email: <a href='mailto:support@renttrack.it'>support@renttrack.it</a><br/>Website: <a href='https://renttrack.it'>renttrack.it</a>",
@@ -115,7 +124,7 @@ const PP = {
   fr:{
     sub:"Gestion Locative",
     title:"Politique de Confidentialité",
-    updated:"Dernière mise à jour : 29 novembre 2026",
+    updated:"Dernière mise à jour : 4 décembre 2026",
     intro:"Cette Politique de Confidentialité décrit comment <strong>RentTrack - Gestion Locative</strong> collecte, utilise et protège les données personnelles des utilisateurs, conformément au Règlement Général sur la Protection des Données (RGPD - Rég. UE 2016/679).",
     s1:"👤 Responsable du traitement",
     s1c:"<strong>Gianluca Delfini</strong><br/>Email : <a href='mailto:support@renttrack.it'>support@renttrack.it</a><br/>Site web : <a href='https://renttrack.it'>renttrack.it</a>",
@@ -143,7 +152,7 @@ const PP = {
   es:{
     sub:"Gestión de Alquileres",
     title:"Política de Privacidad",
-    updated:"Última actualización: 29 de noviembre de 2026",
+    updated:"Última actualización: 4 de diciembre de 2026",
     intro:"Esta Política de Privacidad describe cómo <strong>RentTrack - Gestión de Alquileres</strong> recopila, utiliza y protege los datos personales de los usuarios, de conformidad con el Reglamento General de Protección de Datos (RGPD - Reg. UE 2016/679).",
     s1:"👤 Responsable del tratamiento",
     s1c:"<strong>Gianluca Delfini</strong><br/>Email: <a href='mailto:support@renttrack.it'>support@renttrack.it</a><br/>Sitio web: <a href='https://renttrack.it'>renttrack.it</a>",
@@ -171,7 +180,7 @@ const PP = {
   pt:{
     sub:"Gestão de Arrendamentos",
     title:"Política de Privacidade",
-    updated:"Última atualização: 29 de novembro de 2026",
+    updated:"Última atualização: 4 de dezembro de 2026",
     intro:"Esta Política de Privacidade descreve como o <strong>RentTrack - Gestão de Arrendamentos</strong> recolhe, utiliza e protege os dados pessoais dos utilizadores, em conformidade com o Regulamento Geral sobre a Proteção de Dados (RGPD - Reg. UE 2016/679).",
     s1:"👤 Responsável pelo tratamento",
     s1c:"<strong>Gianluca Delfini</strong><br/>Email: <a href='mailto:support@renttrack.it'>support@renttrack.it</a><br/>Website: <a href='https://renttrack.it'>renttrack.it</a>",
@@ -199,7 +208,7 @@ const PP = {
   de:{
     sub:"Mietverwaltung",
     title:"Datenschutzerklärung",
-    updated:"Zuletzt aktualisiert: 29. November 2026",
+    updated:"Zuletzt aktualisiert: 4. Dezember 2026",
     intro:"Diese Datenschutzerklärung beschreibt, wie <strong>RentTrack - Mietverwaltung</strong> personenbezogene Daten der Nutzer erhebt, verwendet und schützt, in Übereinstimmung mit der Datenschutz-Grundverordnung (DSGVO - EU-Verordnung 2016/679).",
     s1:"👤 Verantwortlicher",
     s1c:"<strong>Gianluca Delfini</strong><br/>E-Mail: <a href='mailto:support@renttrack.it'>support@renttrack.it</a><br/>Website: <a href='https://renttrack.it'>renttrack.it</a>",
@@ -290,6 +299,7 @@ function renderSel(){
 function render(){
   const T = PP[lang] || PP.it;
   const analytics = ANALYTICS_INFO[lang] || ANALYTICS_INFO.it;
+  const growth = GROWTH_INFO[lang] || GROWTH_INFO.it;
   document.getElementById("header-sub").textContent = T.sub;
   document.getElementById("main-content").innerHTML = `
     <h1>${T.title}</h1>
@@ -311,6 +321,7 @@ function render(){
     <h2>${analytics.title}</h2>
     <p>${analytics.body}</p>
     <p><a href="https://developers.cloudflare.com/web-analytics/about/" target="_blank" rel="noopener noreferrer">${analytics.details}</a> · <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">${analytics.privacy}</a></p>
+    ${GROWTH_ANALYTICS_ENABLED ? `<h2>${growth.title}</h2><p>${growth.body}</p>` : ''}
     <h2>${T.s6}</h2>
     <p>${T.s6p}</p>
     <ul>${T.s6l.map(i=>`<li>${i}</li>`).join("")}</ul>

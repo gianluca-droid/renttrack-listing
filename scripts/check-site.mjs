@@ -4,6 +4,7 @@ import vm from 'node:vm';
 import { render } from './build-site.mjs';
 
 const pages = ['index', 'privacy', 'chi-siamo', 'contatti'];
+const config = JSON.parse(await readFile(new URL('../growth-config.json', import.meta.url), 'utf8'));
 const titles = new Set();
 for (const page of pages) {
   const html = await readFile(new URL(`../dist/${page}.html`, import.meta.url), 'utf8');
@@ -16,8 +17,18 @@ for (const page of pages) {
   assert(html.includes('rel="canonical"'), `${page}: canonical`);
   assert(html.includes('property="og:image"'), `${page}: social preview`);
   assert(staticHtml.includes('href="/contatti.html"') || page === 'privacy', `${page}: contact navigation`);
+  assert.equal((html.match(/src="\/assets\/growth\/entry\.js"/g) || []).length, config.enabled ? 1 : 0, `${page}: analytics follows activation flag exactly once`);
+  if (page === 'privacy' && config.enabled) {
+    assert(staticHtml.includes('Statistiche facoltative HeyCatch'), 'privacy: optional analytics disclosure is readable without JavaScript');
+    assert(staticHtml.includes('codici di canale predefiniti'), 'privacy: limited channel attribution is disclosed');
+  }
 }
 const home = await readFile(new URL('../dist/index.html', import.meta.url), 'utf8');
+assert.equal(home.includes('src="/assets/growth/entry.js"'), config.enabled === true, 'analytics script follows owner activation flag');
+for (const character of 'abcdefghijklmnopqrstuvwxyz0123456789') {
+  const redirect = await readFile(new URL(`../dist/${character}/index.html`, import.meta.url), 'utf8');
+  assert(redirect.includes('noindex,follow') && redirect.includes(`utm_campaign=${character}`));
+}
 const graph = JSON.parse(home.match(/<script id="landing-structured-data"[^>]*>(.*?)<\/script>/s)[1]);
 assert(graph['@graph'].some(n => n['@type'] === 'SoftwareApplication'));
 assert(graph['@graph'].find(n => n['@type'] === 'FAQPage').mainEntity.every(n => n.name && n.acceptedAnswer.text && n.name !== 'undefined'));
