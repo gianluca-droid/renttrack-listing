@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
 import { render } from './build-site.mjs';
 
-const pages = ['index', 'privacy', 'chi-siamo', 'contatti'];
+const pages = ['index', 'privacy', 'chi-siamo', 'contatti', 'blog', 'blog/pagamenti-parziali-affitto'];
 const config = JSON.parse(await readFile(new URL('../growth-config.json', import.meta.url), 'utf8'));
 const titles = new Set();
 for (const page of pages) {
@@ -25,6 +25,34 @@ for (const page of pages) {
 }
 const home = await readFile(new URL('../dist/index.html', import.meta.url), 'utf8');
 assert.equal(home.includes('src="/assets/growth/entry.js"'), config.enabled === true, 'analytics script follows owner activation flag');
+assert(home.includes('href="/blog.html"'), 'home: blog is discoverable in the landing navigation');
+const blog = await readFile(new URL('../dist/blog.html', import.meta.url), 'utf8');
+const article = await readFile(new URL('../dist/blog/pagamenti-parziali-affitto.html', import.meta.url), 'utf8');
+const articleData = JSON.parse(await readFile(new URL('../content/blog/pagamenti-parziali-affitto.json', import.meta.url), 'utf8'));
+assert(blog.includes('href="/blog/pagamenti-parziali-affitto.html"'), 'blog: article is linked');
+assert(article.includes('<meta property="og:type" content="article"/>'), 'article: correct social preview type');
+assert(article.includes('href="https://app.renttrack.it/?demo=1"'), 'article: existing demo link is active');
+assert.equal((article.match(/<h2\b/g) || []).length, articleData.sections.length, 'article: all saved sections are rendered');
+for (const [, id] of article.matchAll(/href="#([^"]+)"/g)) assert(article.includes(`id="${id}"`), `article: table of contents target ${id}`);
+const articleSchema = JSON.parse(article.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+assert.equal(articleSchema['@type'], 'Article');
+assert.equal(articleSchema.headline, articleData.title);
+assert.equal(articleSchema.datePublished, articleData.published);
+assert.equal(articleSchema.url, 'https://renttrack.it/blog/pagamenti-parziali-affitto.html');
+const sitemap = await readFile(new URL('../dist/sitemap.xml', import.meta.url), 'utf8');
+assert.equal((sitemap.match(/<loc>/g) || []).length, pages.length, 'sitemap: all six public pages');
+for (const pathname of ['/blog.html', '/blog/pagamenti-parziali-affitto.html']) assert(sitemap.includes(`<loc>https://renttrack.it${pathname}</loc>`), `sitemap: ${pathname}`);
+const privacyCode = (await readFile(new URL('../assets/growth/privacy.js', import.meta.url), 'utf8')).replace('export const ', 'const ').replace('export function ', 'function ');
+const privacyContext = vm.createContext({ URL });
+vm.runInContext(privacyCode, privacyContext);
+for (const pathname of ['/blog.html', '/blog/pagamenti-parziali-affitto.html']) {
+  privacyContext.input = { event: '$pageview', properties: { $current_url: `https://renttrack.it${pathname}?email=private@example.test#private` } };
+  const sanitized = vm.runInContext("sanitizeGrowthEvent(input, 'https://renttrack.it', 'landing')", privacyContext);
+  assert.equal(sanitized.properties.$pathname, pathname, 'analytics: only public blog pathname retained');
+  assert.equal(sanitized.properties.$current_url, `https://renttrack.it${pathname}`, 'analytics: blog query and fragment excluded');
+}
+privacyContext.input = { event: '$pageview', properties: { $current_url: 'https://renttrack.it/blog/private-document.html?id=private' } };
+assert.equal(vm.runInContext("sanitizeGrowthEvent(input, 'https://renttrack.it', 'landing').properties.$pathname", privacyContext), '/', 'analytics: arbitrary blog paths remain excluded');
 for (const character of 'abcdefghijklmnopqrstuvwxyz0123456789') {
   const redirect = await readFile(new URL(`../dist/${character}/index.html`, import.meta.url), 'utf8');
   assert(redirect.includes('noindex,follow') && redirect.includes(`utm_campaign=${character}`));
@@ -47,4 +75,4 @@ for (const search of ['?id=missing', '?showcase=missing']) {
   assert(result.elements.get('app').innerHTML.length > 0, `${search}: unavailable state rendered`);
   assert(!result.elements.get('app').innerHTML.includes('lp-headline'), `${search}: no landing leak`);
 }
-console.log('PASS: 4 static pages, metadata, structured data, 6 languages, listing/showcase fallback routes. No external requests.');
+console.log('PASS: 6 static pages, blog links and article metadata, sitemap, public-path analytics allowlist, 6 languages, listing/showcase fallback routes. No external requests.');

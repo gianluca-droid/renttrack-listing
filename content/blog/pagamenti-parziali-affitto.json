@@ -1,0 +1,59 @@
+{
+  "title": "Pagamenti parziali affitto: incassi e residuo",
+  "slug": "pagamenti-parziali-affitto",
+  "description": "Come registrare un pagamento parziale dell’affitto, distinguere canone e incasso e controllare il residuo con esempi pratici e RentTrack.",
+  "published": "2026-12-04",
+  "sections": [
+    {
+      "heading": "Un pagamento ricevuto non significa sempre canone saldato",
+      "paragraphs": [
+        "Un inquilino versa una parte del canone oggi e il resto in un secondo momento. Per tenere la situazione sotto controllo servono tre informazioni distinte: quanto era dovuto, quanto è stato effettivamente ricevuto e quanto manca. Un semplice appunto come “pagato” perde proprio questa distinzione.",
+        "Conviene quindi registrare ogni versamento separatamente e collegarlo alla scadenza corretta. Gli esempi di questa guida sono inventati: mostrano il metodo di registrazione, non dati di utenti o risultati ottenuti da clienti."
+      ]
+    },
+    {
+      "heading": "Come calcolare il residuo",
+      "paragraphs": [
+        "Se il canone dovuto è 750 euro e ricevi 400 euro, rimangono 350 euro. Quando arrivano altri 200 euro, l’incassato complessivo sale a 600 euro e il residuo scende a 150 euro. Un ultimo versamento di 150 euro porta il totale ricevuto a 750 euro e il residuo a zero.",
+        "Non modificare il canone dovuto per farlo coincidere con il primo versamento: cambiare 750 in 400 farebbe scomparire dal controllo i 350 euro ancora attesi. Sono gli incassi a cambiare."
+      ]
+    },
+    {
+      "heading": "Prima di salvare un incasso",
+      "paragraphs": [
+        "Controlla immobile, unità, inquilino e periodo dell’avviso. Due canoni dello stesso importo possono appartenere a mesi diversi. Per ogni versamento annota importo effettivamente ricevuto, data del pagamento, metodo e riferimento disponibile.",
+        "La data del pagamento e il periodo del canone sono informazioni diverse: un versamento ricevuto a luglio può riguardare un avviso di giugno."
+      ]
+    },
+    {
+      "heading": "Come registrarlo in RentTrack",
+      "paragraphs": [
+        "Nella versione Web, apri Affitti e poi Scadenze. Individua l’avviso corretto e scegli “Registra incasso”. La finestra mostra il residuo e permette di inserire importo, data del pagamento, metodo e riferimento.",
+        "Il campo importo propone tutto il residuo disponibile. Se attendi 750 euro ma ne hai ricevuti solo 400, sostituisci 750 con 400 prima di confermare. Per il versamento successivo, torna sullo stesso avviso e registra soltanto la nuova somma ricevuta.",
+        "Dopo il salvataggio controlla il residuo aggiornato. Registrare un incasso non esegue un bonifico e non verifica automaticamente il conto bancario."
+      ]
+    },
+    {
+      "heading": "Controllare lo storico",
+      "paragraphs": [
+        "Nella scheda dell’avviso trovi totale, importo ancora da incassare e scadenza. La sezione “Voci e pagamenti” mostra gli incassi collegati. Dopo i primi due versamenti dell’esempio devi ritrovare 600 euro ricevuti e 150 euro ancora da incassare.",
+        "La sezione Incassi raccoglie i movimenti registrati. Per i pagamenti collegati a un avviso è disponibile la ricevuta PDF. Un avviso può avere ancora un residuo anche quando una parte è già stata versata: controlla l’importo, non soltanto l’etichetta dello stato."
+      ]
+    },
+    {
+      "heading": "Gli errori da evitare",
+      "paragraphs": [
+        "Dopo aver già registrato 400 euro, se arrivano altri 200 devi aggiungere 200, non 600. Controlla anche di associare il pagamento al mese corretto: un errore può lasciare aperta una scadenza già coperta e ridurne un’altra.",
+        "Il totale degli incassi del mese e i canoni dovuti nello stesso mese sono due letture diverse. Gli incassi seguono la data dei pagamenti; il residuo riguarda gli avvisi a cui sono collegati. Prima di correggere un dato, confronta entrambe le viste."
+      ]
+    },
+    {
+      "heading": "Prova la demo",
+      "paragraphs": [
+        "RentTrack è disponibile su Android e dal browser, anche su PC e iPhone, usando lo stesso account. Il piano Free consente di iniziare fino a 3 immobili, non 3 unità.",
+        "Prima di inserire i tuoi dati puoi esplorare la demo senza registrazione. È di sola lettura e contiene dati di esempio: osserva le schermate di scadenze, incassi e residui.",
+        "Apri la demo: https://app.renttrack.it/?demo=1"
+      ]
+    }
+  ]
+}

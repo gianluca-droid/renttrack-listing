@@ -10,7 +10,7 @@ export function sanitizeGrowthEvent(event, origin, surface) {
     if (surface === 'landing' && typeof event.properties.$current_url === 'string') {
         try {
             const url = new URL(event.properties.$current_url);
-            if (['/', '/privacy.html', '/chi-siamo.html', '/contatti.html'].includes(url.pathname))
+            if (['/', '/privacy.html', '/chi-siamo.html', '/contatti.html', '/blog.html', '/blog/pagamenti-parziali-affitto.html'].includes(url.pathname))
                 pathname = url.pathname;
         }
         catch { /* Drop non-URL input. */ }

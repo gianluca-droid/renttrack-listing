@@ -2,6 +2,7 @@ import { readFile, writeFile, mkdir, cp } from 'node:fs/promises';
 import vm from 'node:vm';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { buildBlogPages } from './build-blog.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, 'dist');
@@ -40,9 +41,9 @@ export function render(source, name, options = {}) {
 
 const logoBytes = await readFile(path.join(root, 'assets/renttrack-logo.png'));
 const width = logoBytes.readUInt32BE(16), height = logoBytes.readUInt32BE(20);
-function head({ title, description, url }) {
+function head({ title, description, url, type = 'website' }) {
   return `<link rel="canonical" href="${url}"/>
-<meta property="og:type" content="website"/>
+<meta property="og:type" content="${type}"/>
 <meta property="og:locale" content="it_IT"/>
 <meta property="og:site_name" content="RentTrack"/>
 <meta property="og:title" content="${esc(title)}"/>
@@ -115,8 +116,8 @@ privacy = addHead(privacy, { title: privacyTitle, description: privacyDescriptio
 await writeFile(path.join(out, 'privacy.html'), growthScript(privacy));
 
 function infoPage(title, description, content) {
-  return growthScript(`<!doctype html><html lang="it"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>${title}</title><meta name="description" content="${esc(description)}"/>${head({title, description, url: `${origin}/${content.slug}.html`})}<style>
-*{box-sizing:border-box}body{margin:0;background:#f5f7f3;color:#24352d;font:16px/1.7 system-ui,sans-serif}header,main,footer{max-width:820px;margin:auto;padding:24px}header{border-bottom:1px solid #dce5dc}a{color:#126c60}h1{font-size:clamp(30px,5vw,44px);line-height:1.2}h2{font-size:22px}main{min-height:65vh}nav,footer{display:flex;gap:20px;flex-wrap:wrap}.card{background:white;border:1px solid #dce5dc;border-radius:16px;padding:24px;margin:24px 0}.button{display:inline-block;background:#126c60;color:white;border-radius:12px;padding:12px 20px;text-decoration:none}a:focus-visible{outline:3px solid #126c60;outline-offset:4px}</style></head><body><header><nav><a href="/">RentTrack</a><a href="/chi-siamo.html">Chi siamo</a><a href="/contatti.html">Contatti</a></nav></header><main>${content.html}</main><footer><a href="/">Gestionale affitti RentTrack</a><a href="/privacy.html">Informativa privacy</a><a href="${instagram}" rel="noopener noreferrer">Instagram</a><a href="${play}" rel="noopener noreferrer">Google Play</a></footer></body></html>`);
+  return growthScript(`<!doctype html><html lang="it"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>${esc(title)}</title><meta name="description" content="${esc(description)}"/>${head({title, description, url: `${origin}/${content.slug}.html`, type: content.type})}${content.structuredData ? `<script type="application/ld+json">${json(content.structuredData)}</script>` : ''}<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f3;color:#24352d;font:16px/1.7 system-ui,sans-serif}header,main,footer{max-width:820px;margin:auto;padding:24px}header{border-bottom:1px solid #dce5dc}a{color:#126c60;overflow-wrap:anywhere}h1{font-size:clamp(30px,5vw,44px);line-height:1.2}h2{font-size:22px;scroll-margin-top:24px}main{min-height:65vh}header nav,footer{display:flex;gap:20px;flex-wrap:wrap}header nav a{display:inline-flex;align-items:center;min-height:44px}.card{background:white;border:1px solid #dce5dc;border-radius:16px;padding:24px;margin:24px 0}.button{display:inline-block;background:#126c60;color:white;border-radius:12px;padding:12px 20px;text-decoration:none}.eyebrow,.article-date{color:#627269;font-size:14px}.article-toc ol{margin:12px 0 0;padding-left:22px}.article-toc li+li{margin-top:8px}article section{margin-top:32px}a:focus-visible{outline:3px solid #126c60;outline-offset:4px}@media(max-width:480px){header,main,footer{padding:20px}.card{padding:20px}header nav,footer{gap:12px}}</style></head><body><header><nav aria-label="Navigazione principale"><a href="/">RentTrack</a><a href="/blog.html">Blog</a><a href="/chi-siamo.html">Chi siamo</a><a href="/contatti.html">Contatti</a></nav></header><main>${content.html}</main><footer><a href="/">Gestionale affitti RentTrack</a><a href="/blog.html">Blog</a><a href="/privacy.html">Informativa privacy</a><a href="${instagram}" rel="noopener noreferrer">Instagram</a><a href="${play}" rel="noopener noreferrer">Google Play</a></footer></body></html>`);
 }
 await writeFile(path.join(out, 'chi-siamo.html'), infoPage('Chi sviluppa RentTrack | Gestionale affitti', 'RentTrack è sviluppato da Gianluca Delfini. Scopri il gestionale per organizzare immobili, inquilini, incassi e scadenze su Android e Web.', {
   slug: 'chi-siamo', html: `<h1>Chi sviluppa RentTrack</h1><p id="gianluca"><strong>Gianluca Delfini</strong> è lo sviluppatore di RentTrack.</p><p>RentTrack aiuta i proprietari privati a organizzare immobili, inquilini, canoni, incassi registrati e scadenze. Include avvisi e ricevute PDF, report e annunci condivisibili.</p><div class="card"><h2>Android e Web, lo stesso account</h2><p>L’app Android è disponibile su Google Play. La versione Web funziona dal browser anche su PC e iPhone. Puoi provare la demo con dati di esempio prima di inserire i tuoi dati.</p><p>Il piano Free include fino a 3 immobili. Pro costa in Italia 2,99 € al mese oppure 19,99 € all’anno, IVA inclusa, e si acquista nell’app Android tramite Google Play.</p><a class="button" href="https://app.renttrack.it/">Apri RentTrack sul Web</a></div><h2>Informazioni e assistenza</h2><p>Per domande o segnalazioni visita la <a href="/contatti.html">pagina dei contatti</a>. Le modalità di trattamento dei dati sono descritte nell’<a href="/privacy.html">informativa privacy</a>.</p>`,
@@ -124,7 +125,8 @@ await writeFile(path.join(out, 'chi-siamo.html'), infoPage('Chi sviluppa RentTra
 await writeFile(path.join(out, 'contatti.html'), infoPage('Contatti e assistenza RentTrack | Supporto', 'Contatta l’assistenza RentTrack per domande sul gestionale affitti, segnalazioni sul funzionamento e richieste relative alla privacy.', {
   slug: 'contatti', html: `<h1>Contatti e assistenza RentTrack</h1><p>Per domande sul funzionamento di RentTrack o per segnalare un problema, scrivi a <a href="mailto:support@renttrack.it">support@renttrack.it</a>.</p><div class="card"><h2>Come descrivere un problema</h2><p>Indica se usi Android o la versione Web, il passaggio in cui si verifica il problema e il messaggio visualizzato. Evita di inviare password, documenti o dati degli inquilini.</p><h2>Richieste sui dati personali</h2><p>Puoi usare lo stesso indirizzo per le richieste descritte nell’<a href="/privacy.html">informativa privacy</a>.</p></div><p><a href="/chi-siamo.html">Scopri chi sviluppa RentTrack</a> oppure <a href="https://app.renttrack.it/">apri la versione Web</a>.</p>`,
 }));
-const pages = ['/', '/privacy.html', '/chi-siamo.html', '/contatti.html'];
+const blogPaths = await buildBlogPages({ root, out, origin, org, logo, infoPage });
+const pages = ['/', '/privacy.html', '/chi-siamo.html', '/contatti.html', ...blogPaths];
 await writeFile(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(p => `  <url><loc>${origin}${p}</loc><lastmod>2026-12-04</lastmod></url>`).join('\n')}\n</urlset>\n`);
 console.log(`Built ${pages.length} static pages; landing and privacy are readable without JavaScript.`);
 // GitHub Pages cannot send a 302 from static hosting. Serve reserved
