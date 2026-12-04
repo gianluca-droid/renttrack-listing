@@ -355,8 +355,10 @@ const LP = {
     "f5p": "Controlla le scadenze di affitti e contratti. I promemoria web richiedono un browser compatibile e i permessi di notifica.",
     "f6h": "Archivio documenti",
     "f6p": "Con Pro conserva contratti, ricevute e documenti degli inquilini, accessibili con lo stesso account.",
-    "tl": "💬 Recensioni",
-    "tt": "Chi lo usa, non torna a Excel",
+    "trust_downloads": "500+ download su Google Play",
+    "trust_founder_heading": "Chi sviluppa RentTrack",
+    "trust_founder": "Gianluca Delfini, sviluppatore di RentTrack.",
+    "trust_store": "Apri la scheda Google Play",
     "pl": "💎 Prezzi",
     "pt": "Gratis per sempre,<br>Pro quando vuoi",
     "ps": "Inizia gratis senza limiti di tempo. Sblocca le funzioni avanzate con Pro.",
@@ -455,8 +457,10 @@ const LP = {
     "f5p": "Keep track of rent and contract due dates. Web reminders require a compatible browser and notification permission.",
     "f6h": "Document storage",
     "f6p": "With Pro, keep contracts, receipts and tenant documents accessible through the same account.",
-    "tl": "💬 Reviews",
-    "tt": "Once you try it, you'll never go back to Excel",
+    "trust_downloads": "500+ downloads on Google Play",
+    "trust_founder_heading": "Who develops RentTrack",
+    "trust_founder": "Gianluca Delfini, developer of RentTrack.",
+    "trust_store": "View the Google Play listing",
     "pl": "💎 Pricing",
     "pt": "Free forever,<br>Pro when you want",
     "ps": "Start free with no time limit. Unlock advanced features with Pro.",
@@ -555,8 +559,10 @@ const LP = {
     "f5p": "Suivez les échéances des loyers et contrats. Les rappels web nécessitent un navigateur compatible et l’autorisation de notification.",
     "f6h": "Archivage de documents",
     "f6p": "Avec Pro, conservez contrats, reçus et documents des locataires accessibles avec le même compte.",
-    "tl": "💬 Avis",
-    "tt": "Ceux qui l'utilisent ne retournent plus à Excel",
+    "trust_downloads": "500+ téléchargements sur Google Play",
+    "trust_founder_heading": "Qui développe RentTrack",
+    "trust_founder": "Gianluca Delfini, développeur de RentTrack.",
+    "trust_store": "Voir la fiche Google Play",
     "pl": "💎 Tarifs",
     "pt": "Gratuit pour toujours,<br>Pro quand vous voulez",
     "ps": "Commencez gratuitement sans limite de temps. Débloquez les fonctions avancées avec Pro.",
@@ -655,8 +661,10 @@ const LP = {
     "f5p": "Controla vencimientos de alquileres y contratos. Los avisos web requieren un navegador compatible y permiso de notificaciones.",
     "f6h": "Archivo de documentos",
     "f6p": "Con Pro, guarda contratos, recibos y documentos de inquilinos accesibles con la misma cuenta.",
-    "tl": "💬 Opiniones",
-    "tt": "Quien lo usa, no vuelve a Excel",
+    "trust_downloads": "500+ descargas en Google Play",
+    "trust_founder_heading": "Quién desarrolla RentTrack",
+    "trust_founder": "Gianluca Delfini, desarrollador de RentTrack.",
+    "trust_store": "Ver la ficha de Google Play",
     "pl": "💎 Precios",
     "pt": "Gratis para siempre,<br>Pro cuando quieras",
     "ps": "Empieza gratis sin límite de tiempo. Desbloquea funciones avanzadas con Pro.",
@@ -755,8 +763,10 @@ const LP = {
     "f5p": "Acompanhe os prazos das rendas e contratos. Os lembretes web requerem um navegador compatível e permissão de notificações.",
     "f6h": "Arquivo de documentos",
     "f6p": "Com Pro, guarde contratos, recibos e documentos dos inquilinos acessíveis com a mesma conta.",
-    "tl": "💬 Avaliações",
-    "tt": "Quem usa, não volta ao Excel",
+    "trust_downloads": "500+ downloads no Google Play",
+    "trust_founder_heading": "Quem desenvolve RentTrack",
+    "trust_founder": "Gianluca Delfini, desenvolvedor do RentTrack.",
+    "trust_store": "Ver a página no Google Play",
     "pl": "💎 Preços",
     "pt2": "Grátis para sempre,<br>Pro quando quiser",
     "ps": "Comece grátis sem limite de tempo. Desbloqueie funções avançadas com Pro.",
@@ -855,8 +865,10 @@ const LP = {
     "f5p": "Behalten Sie Miet- und Vertragsfristen im Blick. Web-Erinnerungen benötigen einen kompatiblen Browser und die Benachrichtigungsfreigabe.",
     "f6h": "Dokumentenarchiv",
     "f6p": "Mit Pro speichern Sie Verträge, Belege und Mieterdokumente, erreichbar über dasselbe Konto.",
-    "tl": "💬 Bewertungen",
-    "tt": "Wer es nutzt, kehrt nie zu Excel zurück",
+    "trust_downloads": "500+ Downloads bei Google Play",
+    "trust_founder_heading": "Wer RentTrack entwickelt",
+    "trust_founder": "Gianluca Delfini, Entwickler von RentTrack.",
+    "trust_store": "Google-Play-Eintrag ansehen",
     "pl": "💎 Preise",
     "pt": "Dauerhaft kostenlos,<br>Pro wann Sie wollen",
     "ps": "Starten Sie kostenlos ohne Zeitlimit. Schalten Sie erweiterte Funktionen mit Pro frei.",
@@ -1227,6 +1239,7 @@ function showLanding() {
             <span class="lp-trust-pill">${T.t2}</span>
             <span class="lp-trust-pill">${T.t3}</span>
             <span class="lp-trust-pill">${T.t4}</span>
+            <a class="lp-trust-pill" href="${PLAY_URL}" target="_blank" rel="noopener noreferrer">${T.trust_downloads}</a>
           </div>
         </div>
         <div class="lp-hero-visual">
@@ -1271,15 +1284,11 @@ function showLanding() {
         </div>
       </section>
 
-      <!-- TESTIMONIALS -->
+      <!-- VERIFIED TRUST SIGNALS -->
       <section class="lp-testimonials anim-reveal">
-        <p class="lp-section-label">${T.tl}</p>
-        <h2 class="lp-section-title">${T.tt}</h2>
-        <div class="testi-grid">
-          <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-quote">"Finalmente ho smesso di usare Excel. Con RentTrack gestisco 2 appartamenti in 5 minuti al mese."</p><div><div class="testi-author">Marco R.</div><div class="testi-role">Proprietario · Torino</div></div></div>
-          <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-quote">"I cedolini li genera da soli e li invia in un tap. Prima ci mettevo un'ora ogni mese."</p><div><div class="testi-author">Laura M.</div><div class="testi-role">Proprietaria · Milano</div></div></div>
-          <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-quote">"Mi avvisa quando un inquilino è in ritardo. Semplice, precisa e completamente italiana."</p><div><div class="testi-author">Roberto F.</div><div class="testi-role">Proprietario · Roma</div></div></div>
-        </div>
+        <h2 class="lp-section-title">${T.trust_founder_heading}</h2>
+        <p class="lp-section-sub">${T.trust_founder}</p>
+        <p class="lp-section-sub">${T.trust_downloads}. <a href="${PLAY_URL}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">${T.trust_store}</a></p>
       </section>
 
       <!-- PRICING -->
