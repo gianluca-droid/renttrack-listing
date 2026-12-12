@@ -950,12 +950,46 @@ const params = new URLSearchParams(window.location.search);
 const id = params.get("id");
 const showcaseSlug = params.get("showcase");
 
+function setPublicPageMeta({ title, description, url, indexable }) {
+  document.title = title;
+  const summary = String(description || "").replace(/\s+/g, " ").trim().slice(0, 160);
+  for (const [selector, value] of [
+    ['meta[name="description"]', summary],
+    ['meta[property="og:title"]', title],
+    ['meta[property="og:description"]', summary],
+    ['meta[name="twitter:title"]', title],
+    ['meta[name="twitter:description"]', summary]
+  ]) {
+    const meta = document.querySelector(selector);
+    if (meta) meta.content = value;
+  }
+  let robots = document.querySelector('meta[name="robots"]');
+  if (!robots) {
+    robots = document.createElement('meta');
+    robots.setAttribute('name', 'robots');
+    document.head.appendChild(robots);
+  }
+  robots.content = indexable ? 'index,follow' : 'noindex,follow';
+  let canonical = document.querySelector('link[rel="canonical"]');
+  const socialUrl = document.querySelector('meta[property="og:url"]');
+  if (indexable) {
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute('href', url);
+    if (socialUrl) socialUrl.content = url;
+  } else {
+    canonical?.remove();
+    socialUrl?.remove();
+  }
+}
+
 async function init() {
   if (id || showcaseSlug) {
     document.getElementById("app").classList.add("hidden");
     document.getElementById("loading").classList.remove("hidden");
-    const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.href = `https://renttrack.it/?${showcaseSlug ? "showcase=" + encodeURIComponent(showcaseSlug) : "id=" + encodeURIComponent(id)}`;
     document.getElementById("landing-structured-data")?.remove();
   }
   // Priorità: showcase > id singolo > landing
@@ -968,12 +1002,30 @@ async function init() {
     ]);
     const listings = await lr.json();
     const photos = await pr.json();
-    if (!listings || listings.length === 0) { show(renderUnavailable()); return; }
+    if (!listings || listings.length === 0) {
+      setPublicPageMeta({ title: 'Annuncio non disponibile — RentTrack', description: 'Questo annuncio non è disponibile.', indexable: false });
+      show(renderUnavailable()); return;
+    }
     const l = listings[0];
-    if (!l.is_active) { show(renderUnavailable()); return; }
-    document.title = `${l.title} — RentTrack`;
+    if (!l.is_active) {
+      setPublicPageMeta({ title: 'Annuncio non disponibile — RentTrack', description: 'Questo annuncio non è disponibile.', indexable: false });
+      show(renderUnavailable()); return;
+    }
+    setPublicPageMeta({
+      title: `${l.title} — RentTrack`,
+      description: l.description || [l.title, l.city, l.zone].filter(Boolean).join(' · '),
+      url: 'https://renttrack.it/?id=' + encodeURIComponent(id),
+      indexable: true
+    });
     show(renderListing(l, photos || []));
   } catch(e) {
+    const validId = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
+    setPublicPageMeta({
+      title: 'Annuncio — RentTrack',
+      description: 'Consulta i dettagli dell’annuncio pubblico RentTrack.',
+      url: 'https://renttrack.it/?id=' + encodeURIComponent(id),
+      indexable: validId
+    });
     show(renderError("Errore nel caricamento dell'annuncio."));
   }
 }
@@ -1113,15 +1165,29 @@ async function showShowcase(slug) {
       fetchShowcaseProfile(slug),
       fetchShowcaseListings(slug)
     ]);
-    if (!profile) { show(renderShowcaseNotFound()); return; }
+    if (!profile) {
+      setPublicPageMeta({ title: 'Vetrina non trovata — RentTrack', description: 'Questa vetrina non è disponibile.', indexable: false });
+      show(renderShowcaseNotFound()); return;
+    }
     const displayName = profile.display_name || profile.displayName || "Vetrina";
-    document.title = `${displayName} — Vetrina RentTrack`;
+    setPublicPageMeta({
+      title: `${displayName} — Vetrina RentTrack`,
+      description: profile.bio || `Scopri gli annunci pubblici di ${displayName} su RentTrack.`,
+      url: 'https://renttrack.it/?showcase=' + encodeURIComponent(slug),
+      indexable: profile.is_active !== false
+    });
     if (!listings || listings.length === 0) {
       show(renderShowcaseEmpty(profile));
     } else {
       show(renderShowcase(profile, listings));
     }
   } catch(e) {
+    setPublicPageMeta({
+      title: 'Vetrina — RentTrack',
+      description: 'Consulta gli annunci della vetrina pubblica RentTrack.',
+      url: 'https://renttrack.it/?showcase=' + encodeURIComponent(slug),
+      indexable: !slug.includes('${')
+    });
     show(renderError("Errore nel caricamento della vetrina."));
   }
 }
@@ -1155,16 +1221,19 @@ function renderShowcase(profile, listings) {
       ? `<div class="sc-card-img"><img src="${esc(cover)}" alt="${esc(l.title)}" loading="lazy"/></div>`
       : `<div class="sc-card-img" style="color:var(--muted);font-size:13px">—</div>`;
 
-    // Fix 4: encodeURIComponent sull'id nel href
-    return `<a class="sc-card" href="/?id=${encodeURIComponent(String(listingId))}" style="${delay}">
-      ${imgHtml}
+    // Keep the existing destination, without exposing an unevaluated href in the script source.
+    const card = document.createElement('a');
+    card.setAttribute('class', 'sc-card');
+    card.setAttribute('href', '/?id=' + encodeURIComponent(String(listingId)));
+    card.setAttribute('style', delay);
+    card.innerHTML = `${imgHtml}
       <div class="sc-card-body">
         ${price ? `<div class="sc-card-price">${price}</div>` : ""}
         <div class="sc-card-title">${esc(l.title)}</div>
         ${loc ? `<div class="sc-card-loc">${loc}</div>` : ""}
         ${availBadge}
-      </div>
-    </a>`;
+      </div>`;
+    return card.outerHTML;
   }).join("");
 
 
@@ -1215,6 +1284,12 @@ function renderShowcaseNotFound() {
 }
 
 function showLanding() {
+  setPublicPageMeta({
+    title: 'RentTrack | Gestionale affitti per proprietari',
+    description: 'Gestisci immobili, inquilini, canoni, incassi e scadenze con RentTrack. Avvisi e ricevute PDF, report e annunci. Gratis fino a 3 immobili, su Web e Android.',
+    url: 'https://renttrack.it/',
+    indexable: true
+  });
   document.getElementById("loading").classList.add("hidden");
   const app = document.getElementById("app");
   app.classList.remove("hidden");

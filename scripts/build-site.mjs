@@ -19,8 +19,35 @@ const json = value => JSON.stringify(value).replace(/</g, '\\u003c');
 // Render the same templates visitors use. No network, analytics or browser is run.
 export function render(source, name, options = {}) {
   const elements = new Map();
+  function createElement(tagName) {
+    const attributes = new Map();
+    const node = {
+      innerHTML: '', textContent: '',
+      classList: { add() {}, remove() {} },
+      setAttribute(name, value) { attributes.set(name, String(value)); },
+      getAttribute(name) { return attributes.get(name) ?? null; },
+      remove() { for (const [key, value] of elements) if (value === node) elements.delete(key); },
+      get outerHTML() { return `<${tagName}${[...attributes].map(([key, value]) => ` ${key}="${esc(value)}"`).join('')}>${node.innerHTML}</${tagName}>`; },
+    };
+    for (const attribute of ['name', 'rel', 'href', 'content']) {
+      Object.defineProperty(node, attribute, { get() { return node.getAttribute(attribute) || ''; }, set(value) { node.setAttribute(attribute, value); } });
+    }
+    return node;
+  }
+  function registerHeadNode(node) {
+    if (node.name) elements.set(`meta[name="${node.name}"]`, node);
+    if (node.getAttribute('property')) elements.set(`meta[property="${node.getAttribute('property')}"]`, node);
+    if (node.rel) elements.set(`link[rel="${node.rel}"]`, node);
+    return node;
+  }
+  const headSource = source.slice(0, source.indexOf('</head>'));
+  for (const match of headSource.matchAll(/<(meta|link)\b([^>]*)>/gi)) {
+    const node = createElement(match[1]);
+    for (const attribute of match[2].matchAll(/([\w:-]+)\s*=\s*(["'])(.*?)\2/g)) node.setAttribute(attribute[1], attribute[3]);
+    registerHeadNode(node);
+  }
   function element(id) {
-    if (!elements.has(id)) elements.set(id, { innerHTML: '', textContent: '', content: '', remove() {}, classList: { add() {}, remove() {} } });
+    if (!elements.has(id)) elements.set(id, createElement('div'));
     return elements.get(id);
   }
   const context = vm.createContext({
@@ -28,21 +55,23 @@ export function render(source, name, options = {}) {
     navigator: { language: options.language || 'it-IT' },
     localStorage: { getItem() { return null; }, setItem() {} },
     window: { location: { search: options.search || '' } },
-    document: { documentElement: { lang: 'it' }, getElementById: element, querySelector: element, querySelectorAll() { return []; } },
+    document: { title: source.match(/<title>(.*?)<\/title>/s)?.[1] || '', documentElement: { lang: 'it' }, head: { appendChild: registerHeadNode }, createElement, getElementById: element, querySelector: selector => elements.get(selector) || null, querySelectorAll() { return []; } },
     IntersectionObserver: class { observe() {} },
     fetch: options.fetch || (() => { throw new Error('Prerender must never make network requests'); }),
   });
+  const pending = [];
   for (const match of source.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
     if (/\bsrc\s*=|application\/ld\+json/i.test(match[1])) continue;
-    vm.runInContext(match[2], context, { filename: name, timeout: 5000 });
+    const result = vm.runInContext(match[2], context, { filename: name, timeout: 5000 });
+    if (result?.then) pending.push(result);
   }
-  return { elements, context };
+  return { elements, context, ready: Promise.all(pending) };
 }
 
 const logoBytes = await readFile(path.join(root, 'assets/renttrack-logo.png'));
 const width = logoBytes.readUInt32BE(16), height = logoBytes.readUInt32BE(20);
-function head({ title, description, url, type = 'website' }) {
-  return `<link rel="canonical" href="${url}"/>
+function head({ title, description, url, type = 'website', includeCanonical = true }) {
+  return `${includeCanonical ? `<link rel="canonical" href="${url}"/>` : ''}
 <meta property="og:type" content="${type}"/>
 <meta property="og:locale" content="it_IT"/>
 <meta property="og:site_name" content="RentTrack"/>
@@ -87,7 +116,8 @@ const homeMeta = {
   description: 'Gestisci immobili, inquilini, canoni, incassi e scadenze con RentTrack. Avvisi e ricevute PDF, report e annunci. Gratis fino a 3 immobili, su Web e Android.',
   url: `${origin}/`,
 };
-index = addHead(index, homeMeta);
+// This HTML also serves listing/showcase queries; their canonical is selected at runtime.
+index = addHead(index, { ...homeMeta, includeCanonical: false });
 const org = { '@type': 'Organization', '@id': `${origin}/#renttrack`, name: 'RentTrack', url: `${origin}/`, logo, sameAs: [instagram, play] };
 const graph = { '@context': 'https://schema.org', '@graph': [
   org,
